@@ -1,0 +1,263 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
+
+import '../data/mock_data.dart';
+import '../data/models.dart';
+
+/// Overridden in `main()` with the loaded instance.
+final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider not overridden'));
+
+const _uuid = Uuid();
+
+// ---------------------------------------------------------------------------
+// Settings: onboarding, login, theme
+// ---------------------------------------------------------------------------
+
+class Settings {
+  const Settings({required this.onboardingSeen, required this.loggedIn, required this.darkMode});
+  final bool onboardingSeen;
+  final bool loggedIn;
+  final bool darkMode;
+
+  Settings copyWith({bool? onboardingSeen, bool? loggedIn, bool? darkMode}) => Settings(
+    onboardingSeen: onboardingSeen ?? this.onboardingSeen,
+    loggedIn: loggedIn ?? this.loggedIn,
+    darkMode: darkMode ?? this.darkMode,
+  );
+}
+
+class SettingsNotifier extends Notifier<Settings> {
+  SharedPreferences get _p => ref.read(prefsProvider);
+
+  @override
+  Settings build() => Settings(
+    onboardingSeen: _p.getBool('onboardingSeen') ?? false,
+    loggedIn: _p.getBool('loggedIn') ?? false,
+    darkMode: _p.getBool('darkMode') ?? true,
+  );
+
+  void finishOnboarding() {
+    _p.setBool('onboardingSeen', true);
+    state = state.copyWith(onboardingSeen: true);
+  }
+
+  void logIn() {
+    _p.setBool('loggedIn', true);
+    state = state.copyWith(loggedIn: true, onboardingSeen: true);
+  }
+
+  void logOut() {
+    _p.setBool('loggedIn', false);
+    state = state.copyWith(loggedIn: false);
+  }
+
+  void setDarkMode(bool on) {
+    _p.setBool('darkMode', on);
+    state = state.copyWith(darkMode: on);
+  }
+}
+
+final settingsProvider = NotifierProvider<SettingsNotifier, Settings>(SettingsNotifier.new);
+
+// ---------------------------------------------------------------------------
+// Restaurants (simulated network load so the shimmer state is real)
+// ---------------------------------------------------------------------------
+
+final restaurantsProvider = FutureProvider<List<Restaurant>>((ref) async {
+  await Future<void>.delayed(const Duration(milliseconds: 1200));
+  return MockData.restaurants;
+});
+
+// ---------------------------------------------------------------------------
+// Favorites
+// ---------------------------------------------------------------------------
+
+class FavoritesNotifier extends Notifier<List<String>> {
+  SharedPreferences get _p => ref.read(prefsProvider);
+
+  @override
+  List<String> build() =>
+      _p.getStringList('favorites') ??
+      const ['colombo-kottu', 'appa-co', 'sweet-lanka', 'slice-street', 'burger-bros', 'biryani-bay'];
+
+  bool isFav(String id) => state.contains(id);
+
+  void toggle(String id) => _save(state.contains(id) ? [...state.where((x) => x != id)] : [...state, id]);
+  void remove(String id) => _save([...state.where((x) => x != id)]);
+
+  void _save(List<String> next) {
+    state = next;
+    _p.setStringList('favorites', next);
+  }
+}
+
+final favoritesProvider = NotifierProvider<FavoritesNotifier, List<String>>(FavoritesNotifier.new);
+
+// ---------------------------------------------------------------------------
+// Cart
+// ---------------------------------------------------------------------------
+
+class CartState {
+  const CartState({this.restaurantId, this.items = const [], this.promoCode});
+  final String? restaurantId;
+  final List<CartItem> items;
+  final String? promoCode;
+
+  static const validCode = 'YUM20';
+
+  bool get isEmpty => items.isEmpty;
+  Restaurant? get restaurant => restaurantId == null ? null : MockData.restaurant(restaurantId!);
+  int get count => items.fold(0, (t, i) => t + i.qty);
+  int get subtotal => items.fold(0, (t, i) => t + i.lineTotal);
+  int get deliveryFee => isEmpty ? 0 : (restaurant?.deliveryFee ?? 0);
+  int get serviceFee => isEmpty ? 0 : MockData.serviceFee;
+  int get discount => promoCode == validCode ? (subtotal * 0.2).round().clamp(0, 500) : 0;
+  int get total => subtotal + deliveryFee + serviceFee - discount;
+
+  CartState copyWith({String? restaurantId, List<CartItem>? items, String? promoCode, bool clearPromo = false}) => CartState(
+    restaurantId: restaurantId ?? this.restaurantId,
+    items: items ?? this.items,
+    promoCode: clearPromo ? null : (promoCode ?? this.promoCode),
+  );
+}
+
+class CartNotifier extends Notifier<CartState> {
+  SharedPreferences get _p => ref.read(prefsProvider);
+
+  @override
+  CartState build() {
+    final raw = _p.getString('cart');
+    if (raw == null) return const CartState();
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      final items = (j['items'] as List).map((e) {
+        final m = e as Map<String, dynamic>;
+        final dish = MockData.dish(m['dish'] as String);
+        final sizeId = m['size'] as String?;
+        final addonIds = (m['addons'] as List).cast<String>();
+        return CartItem(
+          key: m['key'] as String,
+          dish: dish,
+          qty: m['qty'] as int,
+          size: sizeId == null ? null : dish.sizes.firstWhere((s) => s.id == sizeId),
+          addons: dish.addons.where((a) => addonIds.contains(a.id)).toList(),
+          note: m['note'] as String? ?? '',
+        );
+      }).toList();
+      return CartState(
+        restaurantId: items.isEmpty ? null : j['restaurantId'] as String?,
+        items: items,
+        promoCode: j['promo'] as String?,
+      );
+    } catch (_) {
+      return const CartState();
+    }
+  }
+
+  void _set(CartState next) {
+    state = next;
+    _p.setString(
+      'cart',
+      jsonEncode({
+        'restaurantId': next.restaurantId,
+        'promo': next.promoCode,
+        'items': next.items.map((i) => i.toJson()).toList(),
+      }),
+    );
+  }
+
+  /// True when adding [dish] would replace a cart from another kitchen.
+  bool conflictsWith(Dish dish) => !state.isEmpty && state.restaurantId != dish.restaurantId;
+
+  void add(Dish dish, {int qty = 1, DishOption? size, List<DishOption> addons = const [], String note = ''}) {
+    final base = conflictsWith(dish) ? const CartState() : state;
+    final addonIds = addons.map((a) => a.id).toSet();
+    final idx = base.items.indexWhere(
+      (i) =>
+          i.dish.id == dish.id &&
+          i.size?.id == size?.id &&
+          i.note == note &&
+          i.addons.map((a) => a.id).toSet().containsAll(addonIds) &&
+          i.addons.length == addons.length,
+    );
+    final items = [...base.items];
+    if (idx >= 0) {
+      items[idx] = items[idx].copyWith(qty: items[idx].qty + qty);
+    } else {
+      items.add(CartItem(key: _uuid.v4(), dish: dish, qty: qty, size: size, addons: addons, note: note));
+    }
+    _set(base.copyWith(restaurantId: dish.restaurantId, items: items));
+  }
+
+  void setQty(String key, int qty) {
+    if (qty <= 0) return remove(key);
+    _set(state.copyWith(items: [for (final i in state.items) i.key == key ? i.copyWith(qty: qty) : i]));
+  }
+
+  void remove(String key) {
+    final items = state.items.where((i) => i.key != key).toList();
+    _set(items.isEmpty ? const CartState() : state.copyWith(items: items));
+  }
+
+  /// Returns true if the code was valid.
+  bool applyPromo(String code) {
+    final ok = code.trim().toUpperCase() == CartState.validCode;
+    _set(ok ? state.copyWith(promoCode: CartState.validCode) : state.copyWith(clearPromo: true));
+    return ok;
+  }
+
+  void clear() => _set(const CartState());
+
+  /// Re-adds the lines of a past order.
+  void reorder(Order order) {
+    _set(const CartState());
+    for (final line in order.lines) {
+      final dish = MockData.dish(line.dishId);
+      add(dish, qty: line.qty, size: dish.sizes.isEmpty ? null : dish.sizes.first);
+    }
+  }
+}
+
+final cartProvider = NotifierProvider<CartNotifier, CartState>(CartNotifier.new);
+
+// ---------------------------------------------------------------------------
+// Orders
+// ---------------------------------------------------------------------------
+
+class OrdersNotifier extends Notifier<List<Order>> {
+  @override
+  List<Order> build() => MockData.seedOrders();
+
+  Order place({required CartState cart, required PaymentMethod payment}) {
+    final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
+    final id = 'YL-${digits.padRight(5, '7').substring(0, 5)}';
+    final order = Order(
+      id: id,
+      restaurantId: cart.restaurantId!,
+      lines: [for (final i in cart.items) OrderLine(dishId: i.dish.id, name: i.dish.name, qty: i.qty, price: i.unitPrice)],
+      total: cart.total,
+      placedAt: DateTime.now(),
+      status: OrderStatus.placed,
+      payment: payment,
+      address: MockData.homeAddress,
+    );
+    state = [order, ...state];
+    return order;
+  }
+
+  void setStatus(String id, OrderStatus status) {
+    state = [for (final o in state) o.id == id ? o.copyWith(status: status) : o];
+  }
+
+  Order? byId(String id) {
+    for (final o in state) {
+      if (o.id == id) return o;
+    }
+    return null;
+  }
+}
+
+final ordersProvider = NotifierProvider<OrdersNotifier, List<Order>>(OrdersNotifier.new);
