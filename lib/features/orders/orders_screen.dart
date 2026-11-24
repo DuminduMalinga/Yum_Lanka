@@ -1,0 +1,313 @@
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/router/app_router.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/format.dart';
+import '../../core/widgets/common.dart';
+import '../../data/mock_data.dart';
+import '../../data/models.dart';
+import '../../state/app_state.dart';
+
+class OrdersScreen extends ConsumerStatefulWidget {
+  const OrdersScreen({super.key});
+
+  @override
+  ConsumerState<OrdersScreen> createState() => _OrdersScreenState();
+}
+
+class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerProviderStateMixin {
+  late final _tabs = TabController(length: 2, vsync: this, initialIndex: _hasActive ? 0 : 1);
+
+  bool get _hasActive => ref.read(ordersProvider).any((o) => o.status.isActive);
+
+  @override
+  void initState() {
+    super.initState();
+    _tabs.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  Future<void> _reorder(Order o) async {
+    final cart = ref.read(cartProvider);
+    if (!cart.isEmpty && cart.restaurantId != o.restaurantId) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('Start a new cart?', style: AppText.heading(20)),
+          content: Text(
+            'Your cart has items from ${cart.restaurant?.name}. Reordering will clear them.',
+            style: AppText.body(14, color: context.c.textSecondary, height: 1.5),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep cart')),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(
+                'New cart',
+                style: AppText.body(14, weight: FontWeight.w700, color: context.c.accent),
+              ),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    ref.read(cartProvider.notifier).reorder(o);
+    if (!mounted) return;
+    showYLSnack(context, 'Added ${o.itemCount} items to your cart');
+    context.push(Routes.cart);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final orders = ref.watch(ordersProvider);
+    final active = orders.where((o) => o.status.isActive).toList();
+    final past = orders.where((o) => !o.status.isActive).toList();
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          const Positioned(left: -200, top: -190, child: Glow(size: Size(480, 380), opacity: .22)),
+          SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  child: Text('My orders', style: AppText.heading(28, letterSpacing: -.5)),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                  child: SegmentedTabs(
+                    labels: ['Active (${active.length})', 'Past'],
+                    index: _tabs.index,
+                    onChanged: (i) => _tabs.animateTo(i),
+                  ),
+                ),
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabs,
+                    children: [
+                      _OrderList(
+                        orders: active,
+                        empty: const EmptyState(
+                          icon: Icons.delivery_dining_outlined,
+                          title: 'No active orders',
+                          message: 'When you place an order, you can track it here.',
+                        ),
+                        onReorder: _reorder,
+                      ),
+                      _OrderList(
+                        orders: past,
+                        empty: const EmptyState(
+                          icon: Icons.receipt_long_outlined,
+                          title: 'No past orders yet',
+                          message: 'Your delivered orders will show up here.',
+                        ),
+                        onReorder: _reorder,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OrderList extends StatelessWidget {
+  const _OrderList({required this.orders, required this.empty, required this.onReorder});
+  final List<Order> orders;
+  final Widget empty;
+  final ValueChanged<Order> onReorder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (orders.isEmpty) return Center(child: SingleChildScrollView(child: empty));
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+      itemCount: orders.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, i) => _OrderCard(
+        order: orders[i],
+        onReorder: () => onReorder(orders[i]),
+      ).animate(delay: (60 * i).ms).fadeIn(duration: 300.ms).slideY(begin: .12, end: 0),
+    );
+  }
+}
+
+class _OrderCard extends StatelessWidget {
+  const _OrderCard({required this.order, required this.onReorder});
+  final Order order;
+  final VoidCallback onReorder;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    final r = MockData.restaurant(order.restaurantId);
+    final (chipBg, chipFg) = switch (order.status) {
+      OrderStatus.delivered => (Brand.success.withValues(alpha: .14), Brand.success),
+      OrderStatus.cancelled => (Brand.danger.withValues(alpha: .16), Brand.dangerText),
+      _ => (Brand.orange.withValues(alpha: .16), context.c.accent),
+    };
+    return CardBox(
+      radius: 22,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              DishThumb(r.image, size: 56, radius: 14),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            r.name,
+                            style: AppText.body(15, weight: FontWeight.w600),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                          decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(999)),
+                          child: Text(
+                            order.status.label,
+                            style: AppText.body(11, weight: FontWeight.w700, color: chipFg),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text('${orderDate(order.placedAt)} · #${order.id}', style: AppText.body(12, color: c.textMuted)),
+                    const SizedBox(height: 3),
+                    Text(
+                      order.itemsLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(13, color: c.textSecondary),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Divider(height: 1, color: c.border),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Total', style: AppText.body(11, color: c.textMuted)),
+                    Text(rs(order.total), style: AppText.heading(16)),
+                  ],
+                ),
+              ),
+              if (order.status.isActive)
+                PrimaryButton(
+                  label: 'Track',
+                  icon: Icons.location_on_outlined,
+                  height: 42,
+                  fontSize: 14,
+                  onPressed: () => context.push(Routes.tracking(order.id)),
+                )
+              else ...[
+                OutlinePill(label: 'Details', height: 42, fontSize: 14, onPressed: () => _details(context, r)),
+                const SizedBox(width: 8),
+                Pressable(
+                  onTap: onReorder,
+                  haptic: true,
+                  scale: .9,
+                  child: Container(
+                    height: 42,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: Brand.orange.withValues(alpha: .14),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: Brand.orange.withValues(alpha: .5)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.replay_rounded, size: 18, color: context.c.accent),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Reorder',
+                          style: AppText.body(14, weight: FontWeight.w700, color: context.c.accent),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _details(BuildContext context, Restaurant r) {
+    final c = context.c;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(r.name, style: AppText.heading(20, weight: FontWeight.w600)),
+              const SizedBox(height: 2),
+              Text('${orderDate(order.placedAt)} · #${order.id}', style: AppText.body(13, color: c.textMuted)),
+              const SizedBox(height: 16),
+              for (final l in order.lines)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text('${l.qty} × ${l.name}', style: AppText.body(14))),
+                      Text(rs(l.price * l.qty), style: AppText.body(14, color: c.textSecondary)),
+                    ],
+                  ),
+                ),
+              Divider(color: c.border, height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text('Total · ${order.payment.short}', style: AppText.body(15, weight: FontWeight.w600)),
+                  ),
+                  Text(rs(order.total), style: AppText.heading(17)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text('Delivered to ${order.address}', style: AppText.body(13, color: c.textSecondary)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
