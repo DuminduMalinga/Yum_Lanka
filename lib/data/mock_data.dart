@@ -9,6 +9,15 @@ abstract final class MockData {
   static const homeAddress = '24/3 Flower Road, Colombo 03';
   static const serviceFee = 250;
 
+  /// Placeholder contact details sent with an order until there are real accounts.
+  static const customer = Customer(
+    name: userName,
+    email: userEmail,
+    phone: userPhone,
+    address: homeAddress,
+    city: 'Colombo',
+  );
+
   static const categories = [
     FoodCategory('all', 'All', FoodImages.riceCurry),
     FoodCategory('kottu', 'Kottu', FoodImages.kottu),

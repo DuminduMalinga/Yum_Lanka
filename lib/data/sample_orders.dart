@@ -43,7 +43,7 @@ List<Order> sampleOrders() {
       total: 4430,
       placedAt: now.subtract(const Duration(days: 5, hours: 6)),
       status: OrderStatus.delivered,
-      payment: PaymentMethod.card,
+      payment: PaymentMethod.online,
       address: MockData.homeAddress,
     ),
     Order(

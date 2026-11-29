@@ -258,11 +258,24 @@ enum OrderStatus {
 
 enum PaymentMethod {
   cash('Cash on delivery', 'Cash'),
-  card('Credit / debit card', 'Card');
+  online('Pay online with PayHere', 'PayHere');
 
   const PaymentMethod(this.label, this.short);
   final String label;
   final String short;
+}
+
+/// As reported by the server. Only a verified PayHere notification can make it [paid].
+enum PaymentStatus {
+  cod('Pay on delivery'),
+  pending('Payment pending'),
+  paid('Paid'),
+  cancelled('Payment cancelled'),
+  failed('Payment failed'),
+  chargedback('Payment reversed');
+
+  const PaymentStatus(this.label);
+  final String label;
 }
 
 @immutable
@@ -272,6 +285,15 @@ class OrderLine {
   final String name;
   final int qty;
   final int price;
+
+  factory OrderLine.fromJson(Map<String, dynamic> json) => OrderLine(
+    dishId: json['dishId'] as String,
+    name: json['name'] as String,
+    qty: json['qty'] as int,
+    price: json['price'] as int,
+  );
+
+  Map<String, Object?> toJson() => {'dishId': dishId, 'name': name, 'qty': qty, 'price': price};
 }
 
 @immutable
@@ -290,7 +312,30 @@ class Order {
     required this.address,
     this.latitude,
     this.longitude,
+    this.paymentStatus = PaymentStatus.cod,
+    this.accessToken,
+    this.checkoutUrl,
   });
+
+  /// Reads both the server's order and the copy saved on this device.
+  factory Order.fromJson(Map<String, dynamic> json) => Order(
+    id: json['id'] as String,
+    restaurantId: json['restaurantId'] as String,
+    restaurantName: json['restaurantName'] as String,
+    restaurantImage: json['restaurantImage'] as String,
+    etaMinutes: json['etaMinutes'] as int,
+    latitude: (json['latitude'] as num?)?.toDouble(),
+    longitude: (json['longitude'] as num?)?.toDouble(),
+    lines: [for (final l in json['lines'] as List) OrderLine.fromJson(l as Map<String, dynamic>)],
+    total: json['total'] as int,
+    placedAt: DateTime.parse(json['placedAt'] as String).toLocal(),
+    status: OrderStatus.values.byName(json['status'] as String),
+    payment: PaymentMethod.values.byName((json['payment'] ?? json['paymentMethod']) as String),
+    paymentStatus: PaymentStatus.values.byName(json['paymentStatus'] as String),
+    address: json['address'] as String,
+    accessToken: json['accessToken'] as String?,
+    checkoutUrl: json['checkoutUrl'] as String?,
+  );
 
   final String id;
   final String restaurantId;
@@ -307,12 +352,44 @@ class Order {
   final OrderStatus status;
   final PaymentMethod payment;
   final String address;
+  final PaymentStatus paymentStatus;
+
+  /// Proof that this device placed the order; null for orders that were never sent to a server.
+  final String? accessToken;
+
+  /// The server page that sends the customer to PayHere.
+  final String? checkoutUrl;
+
+  /// An online order isn't confirmed until the server says it is paid.
+  bool get awaitingPayment => payment == PaymentMethod.online && accessToken != null && paymentStatus != PaymentStatus.paid;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'restaurantId': restaurantId,
+    'restaurantName': restaurantName,
+    'restaurantImage': restaurantImage,
+    'etaMinutes': etaMinutes,
+    'latitude': latitude,
+    'longitude': longitude,
+    'lines': [for (final l in lines) l.toJson()],
+    'total': total,
+    'placedAt': placedAt.toUtc().toIso8601String(),
+    'status': status.name,
+    'payment': payment.name,
+    'paymentStatus': paymentStatus.name,
+    'address': address,
+    'accessToken': accessToken,
+    'checkoutUrl': checkoutUrl,
+  };
 
   String get etaLabel => '${etaMinutes - 5}–${etaMinutes + 5} min';
   int get itemCount => lines.fold(0, (t, l) => t + l.qty);
   String get itemsLabel => lines.map((l) => l.qty > 1 ? '${l.name} ×${l.qty}' : l.name).join(', ');
 
-  Order copyWith({OrderStatus? status}) => Order(
+  Order copyWith({OrderStatus? status, PaymentStatus? paymentStatus}) => Order(
+    paymentStatus: paymentStatus ?? this.paymentStatus,
+    accessToken: accessToken,
+    checkoutUrl: checkoutUrl,
     id: id,
     restaurantId: restaurantId,
     restaurantName: restaurantName,
@@ -327,4 +404,17 @@ class Order {
     payment: payment,
     address: address,
   );
+}
+
+/// Contact and delivery details sent with an order.
+@immutable
+class Customer {
+  const Customer({required this.name, required this.email, required this.phone, required this.address, required this.city});
+  final String name;
+  final String email;
+  final String phone;
+  final String address;
+  final String city;
+
+  Map<String, Object?> toJson() => {'name': name, 'email': email, 'phone': phone, 'address': address, 'city': city};
 }
