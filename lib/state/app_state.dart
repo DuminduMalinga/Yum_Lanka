@@ -84,13 +84,31 @@ final catalogProvider = FutureProvider<Catalog>(
   retry: (retryCount, error) => null,
 );
 
-// ---------------------------------------------------------------------------
-// Restaurants (simulated network load so the shimmer state is real)
-// ---------------------------------------------------------------------------
+/// The chosen district, or null for the whole country. Persisted.
+class DistrictNotifier extends Notifier<String?> {
+  SharedPreferences get _p => ref.read(prefsProvider);
 
-final restaurantsProvider = FutureProvider<List<Restaurant>>((ref) async {
-  await Future<void>.delayed(const Duration(milliseconds: 1200));
-  return MockData.restaurants;
+  @override
+  String? build() => _p.getString('district');
+
+  void select(String? district) {
+    state = district;
+    district == null ? _p.remove('district') : _p.setString('district', district);
+  }
+}
+
+final districtProvider = NotifierProvider<DistrictNotifier, String?>(DistrictNotifier.new);
+
+/// Restaurants in the chosen district. To reload, refresh or invalidate [catalogProvider].
+final restaurantsProvider = Provider<AsyncValue<List<Restaurant>>>((ref) {
+  final district = ref.watch(districtProvider);
+  return ref
+      .watch(catalogProvider)
+      .whenData(
+        (catalog) => district == null
+            ? catalog.restaurants
+            : catalog.restaurants.where((r) => r.district == district).toList(),
+      );
 });
 
 // ---------------------------------------------------------------------------
