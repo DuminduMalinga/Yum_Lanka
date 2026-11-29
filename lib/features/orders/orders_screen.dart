@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
+import '../../data/catalog.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
@@ -36,6 +37,18 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
   }
 
   Future<void> _reorder(Order o) async {
+    final Catalog catalog;
+    try {
+      catalog = await ref.read(catalogProvider.future);
+    } catch (_) {
+      ref.invalidate(catalogProvider);
+      if (mounted) _warn('Couldn’t load the menu. Try again.');
+      return;
+    }
+    if (!mounted) return;
+    if (!o.lines.any((l) => catalog.dish(l.dishId)?.restaurantId == o.restaurantId)) {
+      return _warn('These dishes are no longer available');
+    }
     final cart = ref.read(cartProvider);
     if (!cart.isEmpty && cart.restaurantId != o.restaurantId) {
       final ok = await showDialog<bool>(
@@ -60,11 +73,15 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
       );
       if (ok != true) return;
     }
-    ref.read(cartProvider.notifier).reorder(o);
     if (!mounted) return;
-    showYLSnack(context, 'Added ${o.itemCount} items to your cart');
+    final added = ref.read(cartProvider.notifier).reorder(o, catalog);
+    final missing = o.itemCount - added;
+    showYLSnack(context, missing == 0 ? 'Added $added items to your cart' : 'Added $added items · $missing no longer available');
     context.push(Routes.cart);
   }
+
+  void _warn(String message) =>
+      showYLSnack(context, message, icon: Icons.error_outline_rounded, iconColor: Brand.dangerText);
 
   @override
   Widget build(BuildContext context) {

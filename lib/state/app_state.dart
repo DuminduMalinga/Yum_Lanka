@@ -8,6 +8,7 @@ import '../data/catalog.dart';
 import '../data/catalog_repository.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/sample_orders.dart';
 
 /// Overridden in `main()` with the loaded instance.
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider not overridden'));
@@ -119,9 +120,10 @@ class FavoritesNotifier extends Notifier<List<String>> {
   SharedPreferences get _p => ref.read(prefsProvider);
 
   @override
-  List<String> build() =>
-      _p.getStringList('favorites') ??
-      const ['colombo-kottu', 'appa-co', 'sweet-lanka', 'slice-street', 'burger-bros', 'biryani-bay'];
+  List<String> build() => _p.getStringList(_key) ?? const ['nuga-gama', 'balaji-dosai', 'pedlars-inn-cafe'];
+
+  /// A new key, so ids saved against the old sample data are not carried over.
+  static const _key = 'favoriteIds';
 
   bool isFav(String id) => state.contains(id);
 
@@ -130,7 +132,7 @@ class FavoritesNotifier extends Notifier<List<String>> {
 
   void _save(List<String> next) {
     state = next;
-    _p.setStringList('favorites', next);
+    _p.setStringList(_key, next);
   }
 }
 
@@ -263,13 +265,20 @@ class CartNotifier extends Notifier<CartState> {
 
   void clear() => _set(const CartState());
 
-  /// Re-adds the lines of a past order.
-  void reorder(Order order) {
+  /// Re-adds the lines of a past order that are still on the menu, at current prices and
+  /// in the first size. Returns the number of items added; at zero the cart is untouched.
+  int reorder(Order order, Catalog catalog) {
+    final restaurant = catalog.restaurant(order.restaurantId);
+    final available = [
+      for (final line in order.lines)
+        if (catalog.dish(line.dishId) case final dish? when dish.restaurantId == order.restaurantId) (dish, line.qty),
+    ];
+    if (restaurant == null || available.isEmpty) return 0;
     _set(const CartState());
-    for (final line in order.lines) {
-      final dish = MockData.dish(line.dishId);
-      add(MockData.restaurant(order.restaurantId), dish, qty: line.qty, size: dish.sizes.isEmpty ? null : dish.sizes.first);
+    for (final (dish, qty) in available) {
+      add(restaurant, dish, qty: qty, size: dish.sizes.firstOrNull);
     }
+    return available.fold(0, (total, line) => total + line.$2);
   }
 }
 
@@ -281,7 +290,7 @@ final cartProvider = NotifierProvider<CartNotifier, CartState>(CartNotifier.new)
 
 class OrdersNotifier extends Notifier<List<Order>> {
   @override
-  List<Order> build() => MockData.seedOrders();
+  List<Order> build() => sampleOrders();
 
   Order place({required CartState cart, required PaymentMethod payment}) {
     final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
