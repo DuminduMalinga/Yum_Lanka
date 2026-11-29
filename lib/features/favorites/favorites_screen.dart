@@ -8,7 +8,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
@@ -45,7 +44,11 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final favs = ref.watch(favoritesProvider).map(MockData.restaurant).toList();
+    final catalog = ref.watch(catalogProvider);
+    // Ids the catalog doesn't know are kept in storage but not shown.
+    final favs = [
+      for (final id in ref.watch(favoritesProvider)) ?catalog.value?.restaurant(id),
+    ];
 
     return Scaffold(
       body: Stack(
@@ -70,7 +73,22 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                 Expanded(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 350),
-                    child: favs.isEmpty
+                    child: !catalog.hasValue
+                        ? Center(
+                            key: const ValueKey('unavailable'),
+                            child: catalog.isLoading
+                                ? const CircularProgressIndicator(color: Brand.orange)
+                                : SingleChildScrollView(
+                                    child: EmptyState(
+                                      icon: Icons.wifi_off_rounded,
+                                      title: 'Couldn’t load favorites',
+                                      message: 'Check your connection and try again.',
+                                      actionLabel: 'Retry',
+                                      onAction: () => ref.invalidate(catalogProvider),
+                                    ),
+                                  ),
+                          )
+                        : favs.isEmpty
                         ? Center(
                             key: const ValueKey('empty'),
                             child: SingleChildScrollView(

@@ -12,6 +12,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/district_picker.dart';
 import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
@@ -35,6 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final c = context.c;
     final restaurants = ref.watch(restaurantsProvider);
     final cartCount = ref.watch(cartProvider.select((s) => s.count));
+    final district = ref.watch(districtProvider);
 
     return Scaffold(
       body: Stack(
@@ -45,7 +47,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: RefreshIndicator(
               color: Brand.orange,
               backgroundColor: c.surface,
-              onRefresh: () => ref.refresh(restaurantsProvider.future),
+              onRefresh: () => ref.refresh(catalogProvider.future),
               child: CustomScrollView(
                 slivers: [
                   // Top bar
@@ -206,6 +208,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
+                  // District
+                  const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(20, 14, 20, 0),
+                      child: Align(alignment: Alignment.centerLeft, child: DistrictPill()),
+                    ),
+                  ),
                   // Categories
                   SliverToBoxAdapter(
                     child: SizedBox(
@@ -245,9 +254,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           skipLoadingOnRefresh: false,
                           loading: () => const _FeaturedSkeleton(key: ValueKey('loading')),
                           error: (e, _) =>
-                              _LoadError(key: const ValueKey('error'), onRetry: () => ref.invalidate(restaurantsProvider)),
+                              _LoadError(key: const ValueKey('error'), onRetry: () => ref.invalidate(catalogProvider)),
                           data: (all) {
-                            final list = _filter(all);
+                            // The six best rated; the full list is below.
+                            final list = ([..._filter(all)]..sort((a, b) => b.rating.compareTo(a.rating))).take(6).toList();
                             if (list.isEmpty) {
                               return Center(
                                 key: const ValueKey('none'),
@@ -255,7 +265,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               );
                             }
                             return ListView.separated(
-                              key: ValueKey('featured-$_cat'),
+                              key: ValueKey('featured-$_cat-$district'),
                               padding: const EdgeInsets.symmetric(horizontal: 20),
                               scrollDirection: Axis.horizontal,
                               itemCount: list.length,
@@ -277,8 +287,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
-                  // Nearby
-                  const SliverToBoxAdapter(child: _SectionTitle(title: 'Nearby')),
+                  // All kitchens
+                  SliverToBoxAdapter(child: _SectionTitle(title: district == null ? 'All kitchens' : 'Kitchens in $district')),
                   ...restaurants.when(
                     skipLoadingOnRefresh: false,
                     loading: () => [
@@ -293,7 +303,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                     error: (_, _) => const [SliverToBoxAdapter(child: SizedBox.shrink())],
                     data: (all) {
-                      final list = _filter(all).reversed.toList();
+                      final list = _filter(all);
                       return [
                         SliverList.separated(
                           itemCount: list.length,
@@ -307,7 +317,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 heroTag: tag,
                                 onTap: () => _openRestaurant(list[i], tag),
                               ),
-                            ).animate(delay: (60 * i).ms).fadeIn(duration: 350.ms).slideY(begin: .15, end: 0);
+                            ).animate(delay: (60 * (i < 6 ? i : 0)).ms).fadeIn(duration: 350.ms).slideY(begin: .15, end: 0);
                           },
                         ),
                       ];
@@ -540,17 +550,18 @@ class _Promo {
   final String? sticker;
 }
 
+// Promos point at restaurants in the sample catalog.
 const _promos = [
   _Promo(
     kicker: 'Tonight only',
     title: 'Kottu Night',
     accent: 'Combo',
     image: FoodImages.kottu,
-    restaurantId: 'colombo-kottu',
+    restaurantId: 'little-paradise-anuradhapura',
     sticker: '20%',
   ),
-  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', image: FoodImages.hoppers, restaurantId: 'appa-co'),
-  _Promo(kicker: 'Use code YUM20', title: 'Something', accent: 'sweet', image: FoodImages.dessert, restaurantId: 'sweet-lanka'),
+  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', image: FoodImages.hoppers, restaurantId: 'saruketha-kurunegala'),
+  _Promo(kicker: 'Use code YUM20', title: 'Something', accent: 'sweet', image: FoodImages.dessert, restaurantId: 'pedlars-inn-cafe'),
 ];
 
 class _PromoCarousel extends StatefulWidget {

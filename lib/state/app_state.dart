@@ -8,6 +8,7 @@ import '../data/catalog.dart';
 import '../data/catalog_repository.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/sample_orders.dart';
 
 /// Overridden in `main()` with the loaded instance.
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider not overridden'));
@@ -84,13 +85,31 @@ final catalogProvider = FutureProvider<Catalog>(
   retry: (retryCount, error) => null,
 );
 
-// ---------------------------------------------------------------------------
-// Restaurants (simulated network load so the shimmer state is real)
-// ---------------------------------------------------------------------------
+/// The chosen district, or null for the whole country. Persisted.
+class DistrictNotifier extends Notifier<String?> {
+  SharedPreferences get _p => ref.read(prefsProvider);
 
-final restaurantsProvider = FutureProvider<List<Restaurant>>((ref) async {
-  await Future<void>.delayed(const Duration(milliseconds: 1200));
-  return MockData.restaurants;
+  @override
+  String? build() => _p.getString('district');
+
+  void select(String? district) {
+    state = district;
+    district == null ? _p.remove('district') : _p.setString('district', district);
+  }
+}
+
+final districtProvider = NotifierProvider<DistrictNotifier, String?>(DistrictNotifier.new);
+
+/// Restaurants in the chosen district. To reload, refresh or invalidate [catalogProvider].
+final restaurantsProvider = Provider<AsyncValue<List<Restaurant>>>((ref) {
+  final district = ref.watch(districtProvider);
+  return ref
+      .watch(catalogProvider)
+      .whenData(
+        (catalog) => district == null
+            ? catalog.restaurants
+            : catalog.restaurants.where((r) => r.district == district).toList(),
+      );
 });
 
 // ---------------------------------------------------------------------------
@@ -101,9 +120,10 @@ class FavoritesNotifier extends Notifier<List<String>> {
   SharedPreferences get _p => ref.read(prefsProvider);
 
   @override
-  List<String> build() =>
-      _p.getStringList('favorites') ??
-      const ['colombo-kottu', 'appa-co', 'sweet-lanka', 'slice-street', 'burger-bros', 'biryani-bay'];
+  List<String> build() => _p.getStringList(_key) ?? const ['nuga-gama', 'balaji-dosai', 'pedlars-inn-cafe'];
+
+  /// A new key, so ids saved against the old sample data are not carried over.
+  static const _key = 'favoriteIds';
 
   bool isFav(String id) => state.contains(id);
 
@@ -112,7 +132,7 @@ class FavoritesNotifier extends Notifier<List<String>> {
 
   void _save(List<String> next) {
     state = next;
-    _p.setStringList('favorites', next);
+    _p.setStringList(_key, next);
   }
 }
 
@@ -123,15 +143,17 @@ final favoritesProvider = NotifierProvider<FavoritesNotifier, List<String>>(Favo
 // ---------------------------------------------------------------------------
 
 class CartState {
-  const CartState({this.restaurantId, this.items = const [], this.promoCode});
-  final String? restaurantId;
+  const CartState({this.restaurant, this.items = const [], this.promoCode});
+
+  /// A snapshot taken when the first item was added, so the cart restores offline.
+  final Restaurant? restaurant;
   final List<CartItem> items;
   final String? promoCode;
 
   static const validCode = 'YUM20';
 
   bool get isEmpty => items.isEmpty;
-  Restaurant? get restaurant => restaurantId == null ? null : MockData.restaurant(restaurantId!);
+  String? get restaurantId => restaurant?.id;
   int get count => items.fold(0, (t, i) => t + i.qty);
   int get subtotal => items.fold(0, (t, i) => t + i.lineTotal);
   int get deliveryFee => isEmpty ? 0 : (restaurant?.deliveryFee ?? 0);
@@ -139,8 +161,8 @@ class CartState {
   int get discount => promoCode == validCode ? (subtotal * 0.2).round().clamp(0, 500) : 0;
   int get total => subtotal + deliveryFee + serviceFee - discount;
 
-  CartState copyWith({String? restaurantId, List<CartItem>? items, String? promoCode, bool clearPromo = false}) => CartState(
-    restaurantId: restaurantId ?? this.restaurantId,
+  CartState copyWith({Restaurant? restaurant, List<CartItem>? items, String? promoCode, bool clearPromo = false}) => CartState(
+    restaurant: restaurant ?? this.restaurant,
     items: items ?? this.items,
     promoCode: clearPromo ? null : (promoCode ?? this.promoCode),
   );
@@ -157,7 +179,7 @@ class CartNotifier extends Notifier<CartState> {
       final j = jsonDecode(raw) as Map<String, dynamic>;
       final items = (j['items'] as List).map((e) {
         final m = e as Map<String, dynamic>;
-        final dish = MockData.dish(m['dish'] as String);
+        final dish = Dish.fromJson(m['dish'] as Map<String, dynamic>);
         final sizeId = m['size'] as String?;
         final addonIds = (m['addons'] as List).cast<String>();
         return CartItem(
@@ -169,12 +191,14 @@ class CartNotifier extends Notifier<CartState> {
           note: m['note'] as String? ?? '',
         );
       }).toList();
+      if (items.isEmpty) return const CartState();
       return CartState(
-        restaurantId: items.isEmpty ? null : j['restaurantId'] as String?,
+        restaurant: Restaurant.fromJson(j['restaurant'] as Map<String, dynamic>),
         items: items,
         promoCode: j['promo'] as String?,
       );
     } catch (_) {
+      // Unreadable data, including carts saved in the old ids-only format.
       return const CartState();
     }
   }
@@ -184,7 +208,7 @@ class CartNotifier extends Notifier<CartState> {
     _p.setString(
       'cart',
       jsonEncode({
-        'restaurantId': next.restaurantId,
+        'restaurant': next.restaurant?.toJson(),
         'promo': next.promoCode,
         'items': next.items.map((i) => i.toJson()).toList(),
       }),
@@ -194,7 +218,15 @@ class CartNotifier extends Notifier<CartState> {
   /// True when adding [dish] would replace a cart from another kitchen.
   bool conflictsWith(Dish dish) => !state.isEmpty && state.restaurantId != dish.restaurantId;
 
-  void add(Dish dish, {int qty = 1, DishOption? size, List<DishOption> addons = const [], String note = ''}) {
+  void add(
+    Restaurant restaurant,
+    Dish dish, {
+    int qty = 1,
+    DishOption? size,
+    List<DishOption> addons = const [],
+    String note = '',
+  }) {
+    assert(dish.restaurantId == restaurant.id, '${dish.id} is not on the menu of ${restaurant.id}');
     final base = conflictsWith(dish) ? const CartState() : state;
     final addonIds = addons.map((a) => a.id).toSet();
     final idx = base.items.indexWhere(
@@ -211,7 +243,7 @@ class CartNotifier extends Notifier<CartState> {
     } else {
       items.add(CartItem(key: _uuid.v4(), dish: dish, qty: qty, size: size, addons: addons, note: note));
     }
-    _set(base.copyWith(restaurantId: dish.restaurantId, items: items));
+    _set(base.copyWith(restaurant: restaurant, items: items));
   }
 
   void setQty(String key, int qty) {
@@ -233,13 +265,20 @@ class CartNotifier extends Notifier<CartState> {
 
   void clear() => _set(const CartState());
 
-  /// Re-adds the lines of a past order.
-  void reorder(Order order) {
+  /// Re-adds the lines of a past order that are still on the menu, at current prices and
+  /// in the first size. Returns the number of items added; at zero the cart is untouched.
+  int reorder(Order order, Catalog catalog) {
+    final restaurant = catalog.restaurant(order.restaurantId);
+    final available = [
+      for (final line in order.lines)
+        if (catalog.dish(line.dishId) case final dish? when dish.restaurantId == order.restaurantId) (dish, line.qty),
+    ];
+    if (restaurant == null || available.isEmpty) return 0;
     _set(const CartState());
-    for (final line in order.lines) {
-      final dish = MockData.dish(line.dishId);
-      add(dish, qty: line.qty, size: dish.sizes.isEmpty ? null : dish.sizes.first);
+    for (final (dish, qty) in available) {
+      add(restaurant, dish, qty: qty, size: dish.sizes.firstOrNull);
     }
+    return available.fold(0, (total, line) => total + line.$2);
   }
 }
 
@@ -251,14 +290,20 @@ final cartProvider = NotifierProvider<CartNotifier, CartState>(CartNotifier.new)
 
 class OrdersNotifier extends Notifier<List<Order>> {
   @override
-  List<Order> build() => MockData.seedOrders();
+  List<Order> build() => sampleOrders();
 
   Order place({required CartState cart, required PaymentMethod payment}) {
     final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
     final id = 'YL-${digits.padRight(5, '7').substring(0, 5)}';
+    final kitchen = cart.restaurant!;
     final order = Order(
       id: id,
-      restaurantId: cart.restaurantId!,
+      restaurantId: kitchen.id,
+      restaurantName: kitchen.name,
+      restaurantImage: kitchen.image,
+      etaMinutes: kitchen.etaMinutes,
+      latitude: kitchen.latitude,
+      longitude: kitchen.longitude,
       lines: [for (final i in cart.items) OrderLine(dishId: i.dish.id, name: i.dish.name, qty: i.qty, price: i.unitPrice)],
       total: cart.total,
       placedAt: DateTime.now(),

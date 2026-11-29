@@ -13,7 +13,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../state/app_state.dart';
 
 class ConfirmationScreen extends ConsumerStatefulWidget {
@@ -65,8 +64,7 @@ class _ConfirmationScreenState extends ConsumerState<ConfirmationScreen> with Ti
         ),
       );
     }
-    final r = MockData.restaurant(order.restaurantId);
-    final eta = order.placedAt.add(Duration(minutes: r.etaMinutes + 5));
+    final eta = order.placedAt.add(Duration(minutes: order.etaMinutes + 5));
 
     return PopScope(
       canPop: false,
@@ -141,7 +139,7 @@ class _ConfirmationScreenState extends ConsumerState<ConfirmationScreen> with Ti
                             Text('Order placed!', style: AppText.heading(30, letterSpacing: -.5)),
                             const SizedBox(height: 8),
                             Text(
-                              '${r.name} has your order and is firing up the hot plate.',
+                              '${order.restaurantName} has your order and is firing up the hot plate.',
                               textAlign: TextAlign.center,
                               style: AppText.body(15, color: c.textSecondary, height: 1.5),
                             ),
@@ -194,7 +192,7 @@ class _ConfirmationScreenState extends ConsumerState<ConfirmationScreen> with Ti
                                         Expanded(
                                           child: _Info(
                                             label: 'Estimated delivery',
-                                            value: r.etaLabel,
+                                            value: order.etaLabel,
                                             sub: 'Around ${DateFormat('h:mm a').format(eta)}',
                                           ),
                                         ),

@@ -38,6 +38,8 @@ class _CartScreenState extends ConsumerState<CartScreen> {
   }
 
   void _remove(CartItem item) {
+    // Read first: removing the last line empties the cart, restaurant included.
+    final restaurant = ref.read(cartProvider).restaurant!;
     ref.read(cartProvider.notifier).remove(item.key);
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
@@ -49,7 +51,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
           textColor: context.c.accent,
           onPressed: () => ref
               .read(cartProvider.notifier)
-              .add(item.dish, qty: item.qty, size: item.size, addons: item.addons, note: item.note),
+              .add(restaurant, item.dish, qty: item.qty, size: item.size, addons: item.addons, note: item.note),
         ),
       ),
     );

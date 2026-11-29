@@ -235,7 +235,7 @@ class CartItem {
 
   Map<String, Object?> toJson() => {
     'key': key,
-    'dish': dish.id,
+    'dish': dish.toJson(),
     'qty': qty,
     'size': size?.id,
     'addons': addons.map((a) => a.id).toList(),
@@ -279,16 +279,28 @@ class Order {
   const Order({
     required this.id,
     required this.restaurantId,
+    required this.restaurantName,
+    required this.restaurantImage,
+    required this.etaMinutes,
     required this.lines,
     required this.total,
     required this.placedAt,
     required this.status,
     required this.payment,
     required this.address,
+    this.latitude,
+    this.longitude,
   });
 
   final String id;
   final String restaurantId;
+
+  /// Kept on the order, so history still displays if the catalog changes.
+  final String restaurantName;
+  final String restaurantImage;
+  final int etaMinutes;
+  final double? latitude;
+  final double? longitude;
   final List<OrderLine> lines;
   final int total;
   final DateTime placedAt;
@@ -296,12 +308,18 @@ class Order {
   final PaymentMethod payment;
   final String address;
 
+  String get etaLabel => '${etaMinutes - 5}–${etaMinutes + 5} min';
   int get itemCount => lines.fold(0, (t, l) => t + l.qty);
   String get itemsLabel => lines.map((l) => l.qty > 1 ? '${l.name} ×${l.qty}' : l.name).join(', ');
 
   Order copyWith({OrderStatus? status}) => Order(
     id: id,
     restaurantId: restaurantId,
+    restaurantName: restaurantName,
+    restaurantImage: restaurantImage,
+    etaMinutes: etaMinutes,
+    latitude: latitude,
+    longitude: longitude,
     lines: lines,
     total: total,
     placedAt: placedAt,

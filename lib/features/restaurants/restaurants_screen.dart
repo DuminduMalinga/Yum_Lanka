@@ -9,7 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
+import '../../core/widgets/district_picker.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
@@ -54,11 +54,11 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
     super.dispose();
   }
 
-  List<Restaurant> _apply(List<Restaurant> all) {
+  List<Restaurant> _apply(List<Restaurant> all, List<Dish> dishes) {
     final q = _query.text.trim().toLowerCase();
     final dishMatches = q.isEmpty
         ? <String>{}
-        : MockData.dishes.where((d) => d.name.toLowerCase().contains(q)).map((d) => d.restaurantId).toSet();
+        : dishes.where((d) => d.name.toLowerCase().contains(q)).map((d) => d.restaurantId).toSet();
     final list = all.where((r) {
       if (widget.initialCategory != 'all' && !r.categories.contains(widget.initialCategory)) return false;
       if (q.isNotEmpty &&
@@ -67,7 +67,7 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
           !dishMatches.contains(r.id)) {
         return false;
       }
-      if (_filters.cuisines.isNotEmpty && !_filters.cuisines.any(r.categories.contains)) return false;
+      if (_filters.cuisines.isNotEmpty && !_filters.cuisines.any(r.cuisines.contains)) return false;
       if (_filters.minRating4 && r.rating < 4.0) return false;
       if (_filters.freeDelivery && !r.freeDelivery) return false;
       return true;
@@ -96,6 +96,8 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
   Widget build(BuildContext context) {
     final c = context.c;
     final async = ref.watch(restaurantsProvider);
+    final dishes = ref.watch(catalogProvider).value?.dishes ?? const <Dish>[];
+    final district = ref.watch(districtProvider);
     return Scaffold(
       body: Stack(
         children: [
@@ -106,7 +108,7 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
               children: [
                 ScreenHeader(
                   title: 'Restaurants',
-                  subtitle: 'Delivering to ${MockData.deliveryFeeLabelArea}',
+                  subtitle: district ?? allDistrictsLabel,
                   onBack: () => context.canPop() ? context.pop() : context.go(Routes.home),
                   trailing: CircleIconButton(
                     icon: Icons.tune_rounded,
@@ -156,6 +158,10 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
                     ),
                   ),
                 ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+                  child: Align(alignment: Alignment.centerLeft, child: DistrictPill()),
+                ),
                 // Sort chips
                 SizedBox(
                   height: 60,
@@ -180,6 +186,7 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
                 ),
                 Expanded(
                   child: async.when(
+                    skipLoadingOnRefresh: false,
                     loading: () => ListView.separated(
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                       itemCount: 5,
@@ -192,18 +199,18 @@ class _RestaurantsScreenState extends ConsumerState<RestaurantsScreen> {
                         title: 'Couldn’t load kitchens',
                         message: 'Check your connection and try again.',
                         actionLabel: 'Retry',
-                        onAction: () => ref.invalidate(restaurantsProvider),
+                        onAction: () => ref.invalidate(catalogProvider),
                       ),
                     ),
                     data: (all) {
-                      final list = _apply(all);
+                      final list = _apply(all, dishes);
                       if (list.isEmpty) {
                         return SingleChildScrollView(
                           padding: const EdgeInsets.only(top: 40),
                           child: EmptyState(
                             icon: Icons.search_off_rounded,
                             title: 'No restaurants found',
-                            message: 'Try removing a filter or searching a nearby area.',
+                            message: 'Try removing a filter or choosing another district.',
                             actionLabel: 'Clear filters',
                             onAction: () => setState(() {
                               _filters = const _Filters();
@@ -282,15 +289,15 @@ class _SortChip extends StatelessWidget {
   }
 }
 
-class _FilterSheet extends StatefulWidget {
+class _FilterSheet extends ConsumerStatefulWidget {
   const _FilterSheet({required this.initial});
   final _Filters initial;
 
   @override
-  State<_FilterSheet> createState() => _FilterSheetState();
+  ConsumerState<_FilterSheet> createState() => _FilterSheetState();
 }
 
-class _FilterSheetState extends State<_FilterSheet> {
+class _FilterSheetState extends ConsumerState<_FilterSheet> {
   late Set<String> _cuisines = {...widget.initial.cuisines};
   late bool _rating = widget.initial.minRating4;
   late bool _free = widget.initial.freeDelivery;
@@ -298,6 +305,8 @@ class _FilterSheetState extends State<_FilterSheet> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
+    final catalog = ref.watch(catalogProvider).value;
+    final cuisines = {for (final r in catalog?.restaurants ?? const <Restaurant>[]) ...r.cuisines}.toList()..sort();
     return Container(
       padding: EdgeInsets.fromLTRB(20, 12, 20, 20 + MediaQuery.paddingOf(context).bottom),
       decoration: BoxDecoration(
@@ -345,7 +354,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final cuisine in MockData.cuisines)
+              for (final cuisine in cuisines)
                 _CuisineChip(
                   label: cuisine,
                   selected: _cuisines.contains(cuisine),
