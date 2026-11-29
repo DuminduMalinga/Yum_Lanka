@@ -256,9 +256,15 @@ class OrdersNotifier extends Notifier<List<Order>> {
   Order place({required CartState cart, required PaymentMethod payment}) {
     final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
     final id = 'YL-${digits.padRight(5, '7').substring(0, 5)}';
+    final kitchen = cart.restaurant!;
     final order = Order(
       id: id,
-      restaurantId: cart.restaurantId!,
+      restaurantId: kitchen.id,
+      restaurantName: kitchen.name,
+      restaurantImage: kitchen.image,
+      etaMinutes: kitchen.etaMinutes,
+      latitude: kitchen.latitude,
+      longitude: kitchen.longitude,
       lines: [for (final i in cart.items) OrderLine(dishId: i.dish.id, name: i.dish.name, qty: i.qty, price: i.unitPrice)],
       total: cart.total,
       placedAt: DateTime.now(),

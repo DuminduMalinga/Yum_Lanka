@@ -15,18 +15,14 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
-/// Galle Road (kitchen) to Flower Road (home), Colombo 03.
-const _route = [
-  LatLng(6.9147, 79.8486),
-  LatLng(6.9121, 79.8497),
-  LatLng(6.9114, 79.8528),
-  LatLng(6.9101, 79.8541),
-  LatLng(6.9097, 79.8567),
-];
+/// Used when a kitchen has no coordinates: Colombo 03.
+const _fallbackKitchen = LatLng(6.9147, 79.8486);
+
+/// An illustrative path from the kitchen. It does not follow real roads.
+const _routeOffsets = [(0.0, 0.0), (-0.0026, 0.0011), (-0.0033, 0.0042), (-0.0046, 0.0055), (-0.0050, 0.0081)];
 
 const _riderName = 'Kasun Perera';
 const _riderPhone = '+94771234567';
@@ -46,6 +42,12 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   int _secs = _tripSeconds;
 
   Order? get _order => ref.read(ordersProvider.notifier).byId(widget.orderId);
+
+  late final List<LatLng> _route = () {
+    final lat = _order?.latitude, lng = _order?.longitude;
+    final kitchen = lat == null || lng == null ? _fallbackKitchen : LatLng(lat, lng);
+    return [for (final (dLat, dLng) in _routeOffsets) LatLng(kitchen.latitude + dLat, kitchen.longitude + dLng)];
+  }();
 
   @override
   void initState() {
@@ -126,7 +128,6 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       );
     }
 
-    final r = MockData.restaurant(order.restaurantId);
     final step = switch (order.status) {
       OrderStatus.placed => 0,
       OrderStatus.preparing => 1,
@@ -137,7 +138,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     final rider = _along(frac);
     final mm = _secs ~/ 60, ss = (_secs % 60).toString().padLeft(2, '0');
     final etaLabel = step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in' : 'Estimated arrival');
-    final eta = step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : r.etaLabel);
+    final eta = step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : order.etaLabel);
     final status = [
       'We’ve received your order',
       'The kitchen is preparing your food',
@@ -154,7 +155,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           SizedBox(
             height: mapHeight + 40,
             child: Semantics(
-              label: 'Map showing the rider on the way from ${r.name} to your home',
+              label: 'Map showing the rider on the way from ${order.restaurantName} to your home',
               child: Stack(
                 children: [
                   // Offline fallback art under the tiles.
@@ -192,7 +193,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                             width: 150,
                             height: 80,
                             alignment: Alignment.topCenter,
-                            child: _PlaceMarker(label: r.name, icon: Icons.storefront_rounded, filled: true),
+                            child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
                           ),
                           Marker(
                             point: _route.last,

@@ -406,6 +406,9 @@ abstract final class MockData {
       Order(
         id: 'YL-41877',
         restaurantId: 'appa-co',
+        restaurantName: 'Appa & Co.',
+        restaurantImage: FoodImages.hoppers,
+        etaMinutes: 20,
         lines: [l('ap-egg-hoppers', 4), l('ap-plain-hoppers', 2), l('ap-lunu-miris', 1)],
         total: 1520,
         placedAt: now.subtract(const Duration(days: 2, hours: 11)),
@@ -416,6 +419,9 @@ abstract final class MockData {
       Order(
         id: 'YL-40112',
         restaurantId: 'biryani-bay',
+        restaurantName: 'Biryani Bay',
+        restaurantImage: FoodImages.biryani,
+        etaMinutes: 35,
         lines: [l('bb-chicken-biryani', 1), l('bb-mutton-biryani', 1), l('bb-raita', 1)],
         total: 4280,
         placedAt: now.subtract(const Duration(days: 5, hours: 6)),
@@ -426,6 +432,9 @@ abstract final class MockData {
       Order(
         id: 'YL-39654',
         restaurantId: 'hela-rasa',
+        restaurantName: 'Hela Rasa Kitchen',
+        restaurantImage: FoodImages.riceCurry,
+        etaMinutes: 30,
         lines: [l('hr-chicken-rice', 2)],
         total: 2600,
         placedAt: now.subtract(const Duration(days: 8, hours: 7)),

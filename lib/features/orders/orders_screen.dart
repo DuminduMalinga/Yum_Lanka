@@ -8,7 +8,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
@@ -157,7 +156,6 @@ class _OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final r = MockData.restaurant(order.restaurantId);
     final (chipBg, chipFg) = switch (order.status) {
       OrderStatus.delivered => (Brand.success.withValues(alpha: .14), Brand.success),
       OrderStatus.cancelled => (Brand.danger.withValues(alpha: .16), Brand.dangerText),
@@ -169,7 +167,7 @@ class _OrderCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              DishThumb(r.image, size: 56, radius: 14),
+              DishThumb(order.restaurantImage, size: 56, radius: 14),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -179,7 +177,7 @@ class _OrderCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            r.name,
+                            order.restaurantName,
                             style: AppText.body(15, weight: FontWeight.w600),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -233,7 +231,7 @@ class _OrderCard extends StatelessWidget {
                   onPressed: () => context.push(Routes.tracking(order.id)),
                 )
               else ...[
-                OutlinePill(label: 'Details', height: 42, fontSize: 14, onPressed: () => _details(context, r)),
+                OutlinePill(label: 'Details', height: 42, fontSize: 14, onPressed: () => _details(context)),
                 const SizedBox(width: 8),
                 Pressable(
                   onTap: onReorder,
@@ -267,7 +265,7 @@ class _OrderCard extends StatelessWidget {
     );
   }
 
-  void _details(BuildContext context, Restaurant r) {
+  void _details(BuildContext context) {
     final c = context.c;
     showModalBottomSheet<void>(
       context: context,
@@ -279,7 +277,7 @@ class _OrderCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(r.name, style: AppText.heading(20, weight: FontWeight.w600)),
+              Text(order.restaurantName, style: AppText.heading(20, weight: FontWeight.w600)),
               const SizedBox(height: 2),
               Text('${orderDate(order.placedAt)} · #${order.id}', style: AppText.body(13, color: c.textMuted)),
               const SizedBox(height: 16),
