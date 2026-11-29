@@ -47,3 +47,12 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 
 ## Later
 Real login, server-side orders, addresses, favorites and pricing, status polling, API hosting, release APK.
+
+## 8. Payments (PayHere sandbox)
+- [x] Price and save orders on the server
+- [x] Signed sandbox checkout and verified payment notifications
+- [x] Remove card fields from the app; add a payment screen
+- [x] Keep orders after restart
+- [x] Check the flow on the emulator with a locally signed notification
+- [ ] Register a public domain in PayHere and add the merchant settings to `backend/.env`
+- [ ] Pay with a sandbox test card and confirm PayHere notifies the server
