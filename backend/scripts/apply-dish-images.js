@@ -9,7 +9,7 @@ const LARGE_BYTES = 300 * 1024;
 const jsonPath = path('assets/data/restaurants.json');
 const raw = readFileSync(jsonPath, 'utf8');
 const catalog = JSON.parse(raw);
-const files = readdirSync(path(FOLDER)).filter((name) => name !== 'README.md' && !name.startsWith('.'));
+const files = readdirSync(path(FOLDER)).filter((name) => !name.endsWith('.md') && !name.startsWith('.'));
 
 const result = applyDishImages(catalog, files);
 
