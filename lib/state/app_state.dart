@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../data/catalog.dart';
+import '../data/catalog_repository.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 
@@ -61,6 +63,26 @@ class SettingsNotifier extends Notifier<Settings> {
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, Settings>(SettingsNotifier.new);
+
+// ---------------------------------------------------------------------------
+// Catalog: restaurants and menus
+// ---------------------------------------------------------------------------
+
+/// Set with `--dart-define=API_URL=http://localhost:3000`. Empty means the bundled sample data.
+const apiUrl = String.fromEnvironment('API_URL');
+
+final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {
+  if (apiUrl.isEmpty) return AssetCatalogRepository();
+  final repository = ApiCatalogRepository(apiUrl);
+  ref.onDispose(repository.close);
+  return repository;
+});
+
+/// No automatic retry: a failure goes to the screen, which offers its own Retry button.
+final catalogProvider = FutureProvider<Catalog>(
+  (ref) => ref.watch(catalogRepositoryProvider).load(),
+  retry: (retryCount, error) => null,
+);
 
 // ---------------------------------------------------------------------------
 // Restaurants (simulated network load so the shimmer state is real)

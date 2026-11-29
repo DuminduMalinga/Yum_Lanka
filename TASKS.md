@@ -25,10 +25,10 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] Endpoint tests
 
 ## 5. Flutter data layer
-- [ ] Add `http`
-- [ ] Model JSON parsing and location fields
-- [ ] Asset and API catalog repositories
-- [ ] `catalogProvider`
+- [x] Add `http`
+- [x] Model JSON parsing and location fields
+- [x] Asset and API catalog repositories
+- [x] `catalogProvider`
 
 ## 6. Connect the screens
 - [ ] Replace restaurant and dish mock data in screens and state

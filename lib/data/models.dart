@@ -37,7 +37,37 @@ class Restaurant {
     required this.area,
     required this.categories,
     this.badge,
+    this.cuisines = const [],
+    this.district = '',
+    this.province = '',
+    this.address = '',
+    this.phone = '',
+    this.latitude,
+    this.longitude,
   });
+
+  factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    cuisine: json['cuisine'] as String,
+    image: json['image'] as String,
+    rating: (json['rating'] as num).toDouble(),
+    reviews: json['reviews'] as int,
+    etaMinutes: json['etaMinutes'] as int,
+    deliveryFee: json['deliveryFee'] as int,
+    priceLevel: json['priceLevel'] as int,
+    minOrder: json['minOrder'] as int,
+    area: json['area'] as String,
+    categories: {...(json['categories'] as List).cast<String>()},
+    badge: json['badge'] as String?,
+    cuisines: (json['cuisines'] as List? ?? const []).cast<String>(),
+    district: json['district'] as String? ?? '',
+    province: json['province'] as String? ?? '',
+    address: json['address'] as String? ?? '',
+    phone: json['phone'] as String? ?? '',
+    latitude: (json['latitude'] as num?)?.toDouble(),
+    longitude: (json['longitude'] as num?)?.toDouble(),
+  );
 
   final String id;
   final String name;
@@ -54,8 +84,43 @@ class Restaurant {
   final int priceLevel;
   final int minOrder;
   final String area;
+  /// Category chip ids, such as `kottu` or `desserts`.
   final Set<String> categories;
   final String? badge;
+
+  /// Labels used by the cuisine filter, such as `Sri Lankan`.
+  final List<String> cuisines;
+  final String district;
+  final String province;
+  final String address;
+  final String phone;
+
+  /// Approximate; town level in the sample data.
+  final double? latitude;
+  final double? longitude;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'cuisine': cuisine,
+    'image': image,
+    'rating': rating,
+    'reviews': reviews,
+    'etaMinutes': etaMinutes,
+    'deliveryFee': deliveryFee,
+    'priceLevel': priceLevel,
+    'minOrder': minOrder,
+    'area': area,
+    'categories': categories.toList(),
+    'badge': badge,
+    'cuisines': cuisines,
+    'district': district,
+    'province': province,
+    'address': address,
+    'phone': phone,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 
   bool get freeDelivery => deliveryFee == 0;
   String get etaLabel => '${etaMinutes - 5}–${etaMinutes + 5} min';
@@ -66,10 +131,19 @@ class Restaurant {
 @immutable
 class DishOption {
   const DishOption(this.id, this.label, this.price);
+
+  factory DishOption.fromJson(Map<String, dynamic> json) =>
+      DishOption(json['id'] as String, json['label'] as String, json['price'] as int);
+
   final String id;
   final String label;
   final int price;
+
+  Map<String, Object?> toJson() => {'id': id, 'label': label, 'price': price};
 }
+
+List<DishOption> _options(Object? json) =>
+    [for (final o in json as List? ?? const []) DishOption.fromJson(o as Map<String, dynamic>)];
 
 @immutable
 class Dish {
@@ -89,6 +163,23 @@ class Dish {
     this.addons = const [],
   });
 
+  /// [restaurantId] is needed for menu entries, which are nested under their restaurant.
+  factory Dish.fromJson(Map<String, dynamic> json, {String? restaurantId}) => Dish(
+    id: json['id'] as String,
+    restaurantId: restaurantId ?? json['restaurantId'] as String,
+    name: json['name'] as String,
+    description: json['description'] as String,
+    price: json['price'] as int,
+    image: json['image'] as String,
+    section: json['section'] as String,
+    spicy: json['spicy'] as bool? ?? false,
+    bestseller: json['bestseller'] as bool? ?? false,
+    rating: (json['rating'] as num).toDouble(),
+    ratingCount: json['ratingCount'] as int,
+    sizes: _options(json['sizes']),
+    addons: _options(json['addons']),
+  );
+
   final String id;
   final String restaurantId;
   final String name;
@@ -102,6 +193,22 @@ class Dish {
   final int ratingCount;
   final List<DishOption> sizes;
   final List<DishOption> addons;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'restaurantId': restaurantId,
+    'name': name,
+    'description': description,
+    'price': price,
+    'image': image,
+    'section': section,
+    'spicy': spicy,
+    'bestseller': bestseller,
+    'rating': rating,
+    'ratingCount': ratingCount,
+    'sizes': [for (final o in sizes) o.toJson()],
+    'addons': [for (final o in addons) o.toJson()],
+  };
 }
 
 @immutable
