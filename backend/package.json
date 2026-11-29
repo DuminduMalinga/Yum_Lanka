@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test",
     "seed:build": "node scripts/build-seed.js",
+    "images:apply": "node scripts/apply-dish-images.js && node scripts/build-seed.js",
     "db:load": "node --env-file-if-exists=.env scripts/load-db.js"
   },
   "dependencies": {

@@ -32,7 +32,7 @@ class Glow extends StatelessWidget {
   }
 }
 
-/// Cut-out dish illustration.
+/// Cut-out dish picture: an SVG drawing, or a PNG or WebP photo.
 class FoodImage extends StatelessWidget {
   const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel});
   final String asset;
@@ -41,12 +41,30 @@ class FoodImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
+    if (asset.toLowerCase().endsWith('.svg')) {
+      return SvgPicture.asset(
+        asset,
+        width: size,
+        height: size,
+        semanticsLabel: semanticLabel,
+        excludeFromSemantics: semanticLabel == null,
+      );
+    }
+    return Image.asset(
       asset,
       width: size,
       height: size,
-      semanticsLabel: semanticLabel,
+      fit: BoxFit.contain,
+      // Decode near the size shown, so a list of large photos doesn't fill memory.
+      cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
+      filterQuality: FilterQuality.medium,
+      semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
+      // For example, a catalog from the API that names a picture this build doesn't include.
+      errorBuilder: (context, _, _) => SizedBox.square(
+        dimension: size,
+        child: Icon(Icons.restaurant_rounded, size: size * .4, color: context.c.textMuted),
+      ),
     );
   }
 }
