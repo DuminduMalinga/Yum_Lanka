@@ -31,18 +31,18 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] `catalogProvider`
 
 ## 6. Connect the screens
-- [ ] Replace restaurant and dish mock data in screens and state
-- [ ] Loading, error, not-found and empty-menu states
-- [ ] Cart snapshot restore
-- [ ] Safe reorder
-- [ ] Update old sample IDs
-- [ ] District selector
-- [ ] Sample-data disclaimer
+- [x] Replace restaurant and dish mock data in screens and state
+- [x] Loading, error, not-found and empty-menu states
+- [x] Cart snapshot restore
+- [x] Safe reorder
+- [x] Update old sample IDs
+- [x] District selector
+- [x] Sample-data disclaimer
 
 ## 7. Verify
-- [ ] Analyze and tests pass
-- [ ] Database counts match the JSON
-- [ ] Web build works against the local API
+- [x] Analyze and tests pass
+- [x] Database counts match the JSON
+- [x] Web build works against the local API
 
 ## Later
 Real login, server-side orders, addresses, favorites and pricing, status polling, API hosting, release APK.
