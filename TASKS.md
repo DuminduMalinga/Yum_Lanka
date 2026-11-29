@@ -20,9 +20,9 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] Create the Neon project and load both files
 
 ## 4. API
-- [ ] `/health`, `/restaurants`, `/restaurants/:id`, `/catalog`
-- [ ] Error handling, `.env.example` and README
-- [ ] Endpoint tests
+- [x] `/health`, `/restaurants`, `/restaurants/:id`, `/catalog`
+- [x] Error handling, `.env.example` and README
+- [x] Endpoint tests
 
 ## 5. Flutter data layer
 - [ ] Add `http`
