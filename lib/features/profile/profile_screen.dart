@@ -186,10 +186,9 @@ class ProfileScreen extends ConsumerWidget {
                           applicationVersion: '1.0.0',
                           applicationIcon: const AppLogoMark(size: 44),
                           applicationLegalese:
-                                'Sri Lankan flavours, delivered hot.
-
-Restaurant names come from public listings. Menus, prices, ratings '
-                                'and delivery times are sample data for demonstration.',
+                              'Sri Lankan flavours, delivered hot.\n\n'
+                              'Restaurant names come from public listings. Menus, prices, ratings '
+                              'and delivery times are sample data for demonstration.',
                         ),
                       ),
                     ],
