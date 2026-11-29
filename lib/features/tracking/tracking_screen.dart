@@ -60,7 +60,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
 
   void _advance() {
     final o = _order;
-    if (o == null || !o.status.isActive) return _timer?.cancel();
+    if (o == null || !o.status.isActive || o.awaitingPayment) return _timer?.cancel();
     final notifier = ref.read(ordersProvider.notifier);
     setState(() {
       _tick++;

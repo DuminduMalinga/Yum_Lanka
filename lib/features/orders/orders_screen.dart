@@ -204,7 +204,7 @@ class _OrderCard extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                           decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(999)),
                           child: Text(
-                            order.status.label,
+                            order.awaitingPayment ? order.paymentStatus.label : order.status.label,
                             style: AppText.body(11, weight: FontWeight.w700, color: chipFg),
                           ),
                         ),
@@ -239,7 +239,15 @@ class _OrderCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (order.status.isActive)
+              if (order.status.isActive && order.awaitingPayment)
+                PrimaryButton(
+                  label: 'Pay',
+                  icon: Icons.lock_outline_rounded,
+                  height: 42,
+                  fontSize: 14,
+                  onPressed: () => context.push(Routes.confirmed(order.id)),
+                )
+              else if (order.status.isActive)
                 PrimaryButton(
                   label: 'Track',
                   icon: Icons.location_on_outlined,

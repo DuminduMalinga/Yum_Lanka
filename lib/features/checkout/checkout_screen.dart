@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +10,7 @@ import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/mock_data.dart';
 import '../../data/models.dart';
+import '../../data/order_repository.dart';
 import '../../state/app_state.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
@@ -26,33 +26,6 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   TimeOfDay? _scheduled;
   bool _summaryOpen = false;
   bool _placing = false;
-  final _num = TextEditingController();
-  final _exp = TextEditingController();
-  final _cvv = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    for (final c in [_num, _exp, _cvv]) {
-      c.addListener(() => setState(() {}));
-    }
-  }
-
-  @override
-  void dispose() {
-    _num.dispose();
-    _exp.dispose();
-    _cvv.dispose();
-    super.dispose();
-  }
-
-  bool get _cardOk {
-    final digits = _num.text.replaceAll(RegExp(r'\D'), '');
-    final exp = RegExp(r'^(0[1-9]|1[0-2])/\d{2}$').hasMatch(_exp.text);
-    return digits.length >= 15 && exp && RegExp(r'^\d{3,4}$').hasMatch(_cvv.text);
-  }
-
-  bool get _valid => _pay == PaymentMethod.cash || _cardOk;
 
   Future<void> _pickTime() async {
     final now = TimeOfDay.now();
@@ -80,17 +53,26 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     if (cart.isEmpty) return;
     setState(() => _placing = true);
     HapticFeedback.mediumImpact();
-    await Future<void>.delayed(const Duration(milliseconds: 900));
-    if (!mounted) return;
-    final order = ref.read(ordersProvider.notifier).place(cart: cart, payment: _pay);
-    ref.read(cartProvider.notifier).clear();
-    context.go(Routes.confirmed(order.id));
+    try {
+      final order = await ref.read(ordersProvider.notifier).submit(cart: cart, payment: _pay);
+      if (mounted) context.go(Routes.confirmed(order.id));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _placing = false);
+      showYLSnack(
+        context,
+        e is OrderException ? e.message : 'Couldn’t place the order. Try again.',
+        icon: Icons.error_outline_rounded,
+        iconColor: Brand.dangerText,
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
     final cart = ref.watch(cartProvider);
+    final onlineAvailable = ref.watch(orderRepositoryProvider) != null;
     if (cart.isEmpty && !_placing) {
       return Scaffold(
         body: SafeArea(
@@ -198,59 +180,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       for (final m in PaymentMethod.values)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: _PaymentCard(method: m, selected: _pay == m, onTap: () => setState(() => _pay = m)),
+                          child: _PaymentCard(
+                            method: m,
+                            selected: _pay == m,
+                            enabled: m == PaymentMethod.cash || onlineAvailable,
+                            onTap: () => setState(() => _pay = m),
+                          ),
                         ),
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                        child: _pay == PaymentMethod.card
-                            ? Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: Column(
-                                  children: [
-                                    _CardField(
-                                      controller: _num,
-                                      label: 'Card number',
-                                      hint: '1234 5678 9012 3456',
-                                      keyboard: TextInputType.number,
-                                      formatters: [FilteringTextInputFormatter.digitsOnly, _CardNumberFormatter()],
-                                      autofill: const [AutofillHints.creditCardNumber],
-                                    ),
-                                    const SizedBox(height: 10),
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: _CardField(
-                                            controller: _exp,
-                                            label: 'Expiry',
-                                            hint: 'MM/YY',
-                                            keyboard: TextInputType.number,
-                                            formatters: [FilteringTextInputFormatter.digitsOnly, _ExpiryFormatter()],
-                                            autofill: const [AutofillHints.creditCardExpirationDate],
-                                          ),
-                                        ),
-                                        const SizedBox(width: 10),
-                                        Expanded(
-                                          child: _CardField(
-                                            controller: _cvv,
-                                            label: 'CVV',
-                                            hint: 'CVV',
-                                            obscure: true,
-                                            keyboard: TextInputType.number,
-                                            formatters: [
-                                              FilteringTextInputFormatter.digitsOnly,
-                                              LengthLimitingTextInputFormatter(4),
-                                            ],
-                                            autofill: const [AutofillHints.creditCardSecurityCode],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ).animate().fadeIn(duration: 250.ms).slideY(begin: -.1, end: 0),
-                              )
-                            : const SizedBox(width: double.infinity),
-                      ),
                       const SizedBox(height: 10),
                       // Summary
                       Semantics(
@@ -322,10 +258,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       PrimaryButton(
-                        label: _placing ? 'Placing order…' : 'Place order',
+                        label: _placing
+                            ? 'Placing order…'
+                            : (_pay == PaymentMethod.online ? 'Continue to payment' : 'Place order'),
                         height: 60,
                         spaceBetween: true,
-                        onPressed: _valid && !_placing ? _place : null,
+                        onPressed: _placing ? null : _place,
                         trailing: _placing
                             ? const SizedBox(
                                 width: 22,
@@ -333,15 +271,6 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                 child: CircularProgressIndicator(strokeWidth: 2.6, color: Brand.onOrange),
                               )
                             : Text(rs(cart.total)),
-                      ),
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 200),
-                        child: _valid
-                            ? const SizedBox(width: double.infinity)
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: Text('Enter your card details to continue', style: AppText.body(12, color: c.textMuted)),
-                              ),
                       ),
                     ],
                   ),
@@ -431,27 +360,33 @@ class _ChoiceCard extends StatelessWidget {
 }
 
 class _PaymentCard extends StatelessWidget {
-  const _PaymentCard({required this.method, required this.selected, required this.onTap});
+  const _PaymentCard({required this.method, required this.selected, required this.enabled, required this.onTap});
   final PaymentMethod method;
   final bool selected;
+  final bool enabled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final sub = method == PaymentMethod.cash ? 'Pay the rider when food arrives' : 'Visa, Mastercard, Amex';
+    final sub = method == PaymentMethod.cash
+        ? 'Pay the rider when food arrives'
+        : (enabled ? 'Sandbox test payment · no real money' : 'Needs the YumLanka server');
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
       button: true,
+      enabled: enabled,
       label: '${method.label}. $sub',
       excludeSemantics: true,
       child: Pressable(
         scale: .98,
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
+        onTap: !enabled
+            ? null
+            : () {
+                HapticFeedback.selectionClick();
+                onTap();
+              },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           constraints: const BoxConstraints(minHeight: 64),
@@ -503,76 +438,6 @@ class _PaymentCard extends StatelessWidget {
   }
 }
 
-class _CardField extends StatefulWidget {
-  const _CardField({
-    required this.controller,
-    required this.label,
-    required this.hint,
-    this.keyboard,
-    this.formatters,
-    this.obscure = false,
-    this.autofill,
-  });
-  final TextEditingController controller;
-  final String label;
-  final String hint;
-  final TextInputType? keyboard;
-  final List<TextInputFormatter>? formatters;
-  final bool obscure;
-  final Iterable<String>? autofill;
-
-  @override
-  State<_CardField> createState() => _CardFieldState();
-}
-
-class _CardFieldState extends State<_CardField> {
-  final _focus = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    _focus.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _focus.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      height: 50,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _focus.hasFocus ? Brand.orange : c.borderStrong),
-      ),
-      child: Semantics(
-        label: widget.label,
-        child: TextField(
-          controller: widget.controller,
-          focusNode: _focus,
-          keyboardType: widget.keyboard,
-          inputFormatters: widget.formatters,
-          obscureText: widget.obscure,
-          autofillHints: widget.autofill,
-          style: AppText.body(15, letterSpacing: 1),
-          decoration: InputDecoration.collapsed(
-            hintText: widget.hint,
-            hintStyle: AppText.body(15, color: c.textMuted),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _Line extends StatelessWidget {
   const _Line(this.label, this.value);
   final String label;
@@ -592,33 +457,3 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// Groups card digits in fours.
-class _CardNumberFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue next) {
-    final digits = next.text.length > 19 ? next.text.substring(0, 19) : next.text;
-    final b = StringBuffer();
-    for (var i = 0; i < digits.length; i++) {
-      if (i > 0 && i % 4 == 0) b.write(' ');
-      b.write(digits[i]);
-    }
-    final s = b.toString();
-    return TextEditingValue(
-      text: s,
-      selection: TextSelection.collapsed(offset: s.length),
-    );
-  }
-}
-
-/// Inserts the slash in MM/YY.
-class _ExpiryFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue next) {
-    final d = next.text.length > 4 ? next.text.substring(0, 4) : next.text;
-    final s = d.length > 2 ? '${d.substring(0, 2)}/${d.substring(2)}' : d;
-    return TextEditingValue(
-      text: s,
-      selection: TextSelection.collapsed(offset: s.length),
-    );
-  }
-}

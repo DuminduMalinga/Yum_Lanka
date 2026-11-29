@@ -35,6 +35,10 @@ need changing. This setup is for the emulator only; a real phone can't use `10.0
 
 If the API can't be reached, the app shows an error with a Retry button. It doesn't switch to the sample data.
 
+## Online payment
+
+Checkout offers cash on delivery, or online payment through the PayHere **sandbox** when the API is in use. Follow [PAYHERE_SETUP.md](PAYHERE_SETUP.md) to turn it on.
+
 ## How the data flows
 
 ```
@@ -53,4 +57,4 @@ cd backend && npm test
 
 ## Not built yet
 
-Login, payments and order tracking are simulated. Orders reset when the app restarts, and prices and promo codes are calculated in the app. See [TASKS.md](TASKS.md).
+Login and delivery tracking are simulated. Payments use PayHere's sandbox only. With the API, orders are priced and saved on the server; without it they stay on the device. See [TASKS.md](TASKS.md).

@@ -1,13 +1,16 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 import '../data/catalog.dart';
 import '../data/catalog_repository.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/order_repository.dart';
 import '../data/sample_orders.dart';
 
 /// Overridden in `main()` with the loaded instance.
@@ -288,9 +291,73 @@ final cartProvider = NotifierProvider<CartNotifier, CartState>(CartNotifier.new)
 // Orders
 // ---------------------------------------------------------------------------
 
+/// Null without an API: orders then stay on this device and only cash is offered.
+final orderRepositoryProvider = Provider<OrderRepository?>((ref) {
+  if (apiUrl.isEmpty) return null;
+  final repository = ApiOrderRepository(apiUrl);
+  ref.onDispose(repository.close);
+  return repository;
+});
+
+/// Opens a web page outside the app. A provider so tests don't launch a browser.
+final openUrlProvider = Provider<Future<bool> Function(Uri)>(
+  (ref) => (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+);
+
 class OrdersNotifier extends Notifier<List<Order>> {
+  static const _key = 'orders';
+  SharedPreferences get _p => ref.read(prefsProvider);
+
   @override
-  List<Order> build() => sampleOrders();
+  List<Order> build() {
+    final raw = _p.getString(_key);
+    if (raw == null) return sampleOrders();
+    try {
+      return [for (final o in jsonDecode(raw) as List) Order.fromJson(o as Map<String, dynamic>)];
+    } catch (_) {
+      return sampleOrders();
+    }
+  }
+
+  void _set(List<Order> next) {
+    state = next;
+    _p.setString(_key, jsonEncode([for (final o in next) o.toJson()]));
+  }
+
+  /// Places the cart. With an API the server prices and saves the order. A cash order empties
+  /// the cart now; an online order keeps it until payment is confirmed.
+  Future<Order> submit({required CartState cart, required PaymentMethod payment}) async {
+    final repository = ref.read(orderRepositoryProvider);
+    if (repository == null) {
+      if (payment == PaymentMethod.online) throw const OrderException('Online payment needs the YumLanka server');
+      final order = place(cart: cart, payment: payment);
+      ref.read(cartProvider.notifier).clear();
+      return order;
+    }
+    final order = await repository.place(cart: cart, payment: payment, customer: MockData.customer);
+    _set([order, ...state]);
+    if (payment == PaymentMethod.cash) ref.read(cartProvider.notifier).clear();
+    return order;
+  }
+
+  /// Asks the server whether an online order has been paid.
+  Future<void> refreshPayment(String id) async {
+    final repository = ref.read(orderRepositoryProvider);
+    final order = byId(id);
+    if (repository == null || order == null || !order.awaitingPayment) return;
+    final status = await repository.paymentStatus(order);
+    if (!ref.mounted || status == byId(id)?.paymentStatus) return;
+    _set([for (final o in state) o.id == id ? o.copyWith(paymentStatus: status) : o]);
+    if (status == PaymentStatus.paid) _clearCartIfPaidFor(order);
+  }
+
+  /// Leaves the cart alone if it has been changed since the order was placed.
+  void _clearCartIfPaidFor(Order order) {
+    final cart = ref.read(cartProvider);
+    final inCart = [for (final i in cart.items) '${i.dish.id} ${i.qty} ${i.unitPrice}']..sort();
+    final ordered = [for (final l in order.lines) '${l.dishId} ${l.qty} ${l.price}']..sort();
+    if (cart.restaurantId == order.restaurantId && listEquals(inCart, ordered)) ref.read(cartProvider.notifier).clear();
+  }
 
   Order place({required CartState cart, required PaymentMethod payment}) {
     final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
@@ -311,12 +378,12 @@ class OrdersNotifier extends Notifier<List<Order>> {
       payment: payment,
       address: MockData.homeAddress,
     );
-    state = [order, ...state];
+    _set([order, ...state]);
     return order;
   }
 
   void setStatus(String id, OrderStatus status) {
-    state = [for (final o in state) o.id == id ? o.copyWith(status: status) : o];
+    _set([for (final o in state) o.id == id ? o.copyWith(status: status) : o]);
   }
 
   Order? byId(String id) {

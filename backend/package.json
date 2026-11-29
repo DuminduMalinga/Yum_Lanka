@@ -11,7 +11,8 @@
     "test": "node --test",
     "seed:build": "node scripts/build-seed.js",
     "images:apply": "node scripts/apply-dish-images.js && node scripts/build-seed.js",
-    "db:load": "node --env-file-if-exists=.env scripts/load-db.js"
+    "db:load": "node --env-file-if-exists=.env scripts/load-db.js",
+    "db:tables": "node --env-file-if-exists=.env scripts/create-tables.js"
   },
   "dependencies": {
     "express": "^5.3.0",

@@ -1,11 +1,13 @@
 import express from 'express';
 import { findRestaurant, fullCatalog, listRestaurants } from './catalog.js';
+import { orderRoutes } from './orders.js';
+import { OrderError } from './pricing.js';
 
 // Browser builds of the app run on a random localhost port during development.
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** @param db anything with a pg-style `query(sql, params)` method. */
-export function createApp(db, { logError = console.error } = {}) {
+export function createApp(db, { logError = console.error, payhere = null } = {}) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -14,6 +16,11 @@ export function createApp(db, { logError = console.error } = {}) {
     if (origin && LOCAL_ORIGIN.test(origin)) {
       res.set('Access-Control-Allow-Origin', origin);
       res.vary('Origin');
+      if (req.method === 'OPTIONS') {
+        return res
+          .set({ 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' })
+          .sendStatus(204);
+      }
     }
     next();
   });
@@ -41,10 +48,15 @@ export function createApp(db, { logError = console.error } = {}) {
     res.json(restaurant);
   });
 
+  app.use(orderRoutes(db, payhere));
+
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 
   // Database details stay in the server log, never in the response.
   app.use((err, req, res, next) => {
+    if (err instanceof OrderError) return res.status(err.status).json({ error: err.message });
+    // Body parser errors, such as bad JSON or a body that is too large.
+    if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'The request could not be read' });
     logError(err);
     res.status(500).json({ error: 'Something went wrong' });
   });
