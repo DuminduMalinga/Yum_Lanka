@@ -1,0 +1,6618 @@
+{
+  "note": "Sample data. Restaurant names come from public web listings; menus, prices, ratings, fees and delivery times are invented.",
+  "restaurants": [
+    {
+      "id": "nuga-gama",
+      "name": "Nuga Gama",
+      "cuisine": "Sri Lankan · Village style",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.5,
+      "reviews": 1199,
+      "etaMinutes": 30,
+      "deliveryFee": 200,
+      "priceLevel": 3,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Colombo",
+      "province": "Western",
+      "area": "Kollupitiya",
+      "address": "77 Galle Road, Colombo 03",
+      "phone": "",
+      "latitude": 6.917,
+      "longitude": 79.848,
+      "confidence": "high",
+      "sourceUrl": "https://timeout.com/sri-lanka/restaurants-and-cafes/nuga-gama",
+      "menu": [
+        {
+          "id": "nuga-gama--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 1220,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 112,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 1150,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 59,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 810,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 59,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1760,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 307,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 410,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 40,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--string-hoppers",
+          "section": "Hoppers & roti",
+          "name": "String Hopper Set",
+          "description": "String hoppers with kiri hodi and pol sambol.",
+          "price": 610,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 196,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--pittu",
+          "section": "Hoppers & roti",
+          "name": "Pittu with Coconut Milk",
+          "description": "Steamed rice-flour and coconut pittu.",
+          "price": 540,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 230,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--fish-curry",
+          "section": "Curries",
+          "name": "Fish Curry",
+          "description": "Fish simmered in a spiced coconut gravy.",
+          "price": 1220,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 273,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 540,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 127,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--curd-treacle",
+          "section": "Desserts",
+          "name": "Curd & Treacle",
+          "description": "Buffalo curd with kithul treacle.",
+          "price": 610,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 172,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--king-coconut",
+          "section": "Drinks",
+          "name": "King Coconut",
+          "description": "Chilled thambili.",
+          "price": 340,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 168,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nuga-gama--wood-apple",
+          "section": "Drinks",
+          "name": "Wood Apple Juice",
+          "description": "Blended wood apple with jaggery.",
+          "price": 470,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 35,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "green-view-gampaha",
+      "name": "Green View",
+      "cuisine": "Sri Lankan · Chinese",
+      "cuisines": [
+        "Sri Lankan",
+        "Chinese"
+      ],
+      "categories": [
+        "kottu",
+        "biryani",
+        "burgers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/kottu.svg",
+      "rating": 4.8,
+      "reviews": 1130,
+      "etaMinutes": 35,
+      "deliveryFee": 0,
+      "priceLevel": 1,
+      "minOrder": 500,
+      "badge": "Free delivery",
+      "district": "Gampaha",
+      "province": "Western",
+      "area": "Gampaha",
+      "address": "",
+      "phone": "",
+      "latitude": 7.091,
+      "longitude": 79.999,
+      "confidence": "low",
+      "sourceUrl": "https://es.restaurantguru.com/Green-View-Gampaha",
+      "menu": [
+        {
+          "id": "green-view-gampaha--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 263,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 54,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "green-view-gampaha--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1050,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 33,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "green-view-gampaha--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 35,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "green-view-gampaha--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 67,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "green-view-gampaha--chicken-biryani",
+          "section": "Biryani",
+          "name": "Chicken Biryani",
+          "description": "Spiced basmati rice with chicken, fried onions and egg.",
+          "price": 1300,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 148,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 135,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1200,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 80,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--rolls",
+          "section": "Short eats",
+          "name": "Fish Rolls (3)",
+          "description": "Crumbed rolls with a spiced fish filling.",
+          "price": 360,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 179,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 380,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 270,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 500,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 24,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "green-view-gampaha--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 100,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "lucky-rabbit-kalutara",
+      "name": "Lucky Rabbit",
+      "cuisine": "Asian · Sri Lankan",
+      "cuisines": [
+        "Chinese",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.4,
+      "reviews": 1246,
+      "etaMinutes": 35,
+      "deliveryFee": 120,
+      "priceLevel": 2,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Kalutara",
+      "province": "Western",
+      "area": "Nagoda Road",
+      "address": "175 Nagoda Road, Kalutara",
+      "phone": "",
+      "latitude": 6.585,
+      "longitude": 79.961,
+      "confidence": "medium",
+      "sourceUrl": "https://restaurantguru.com/Lucky-Rabbit-Kalutara",
+      "menu": [
+        {
+          "id": "lucky-rabbit-kalutara--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 274,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lucky-rabbit-kalutara--veg-fried-rice",
+          "section": "Rice & noodles",
+          "name": "Vegetable Fried Rice",
+          "description": "Wok-fried rice with seasonal vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 32,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lucky-rabbit-kalutara--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1210,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 305,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lucky-rabbit-kalutara--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 135,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lucky-rabbit-kalutara--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1610,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 103,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 63,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 258,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1270,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 307,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lucky-rabbit-kalutara--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 440,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 254,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 196,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 124,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lucky-rabbit-kalutara--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 580,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 236,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "balaji-dosai",
+      "name": "Balaji Dosai",
+      "cuisine": "South Indian · Vegetarian",
+      "cuisines": [
+        "Indian"
+      ],
+      "categories": [
+        "biryani",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/hoppers.svg",
+      "rating": 4.7,
+      "reviews": 1181,
+      "etaMinutes": 30,
+      "deliveryFee": 120,
+      "priceLevel": 1,
+      "minOrder": 1000,
+      "badge": null,
+      "district": "Kandy",
+      "province": "Central",
+      "area": "Kandy City",
+      "address": "03 DS Senanayake Veediya, Kandy",
+      "phone": "+94 81 220 8080",
+      "latitude": 7.294,
+      "longitude": 80.636,
+      "confidence": "high",
+      "sourceUrl": "https://www.happycow.net/reviews/balaji-dosai-kandy-36736",
+      "menu": [
+        {
+          "id": "balaji-dosai--plain-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Plain Dosa",
+          "description": "Thin fermented rice and lentil crepe with sambar and chutney.",
+          "price": 280,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 39,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--masala-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Masala Dosa",
+          "description": "Dosa filled with spiced potato.",
+          "price": 480,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 24,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--idli",
+          "section": "Dosa & South Indian",
+          "name": "Idli (4)",
+          "description": "Steamed rice cakes with sambar and chutney.",
+          "price": 320,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 76,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--vadai",
+          "section": "Dosa & South Indian",
+          "name": "Ulundu Vadai (3)",
+          "description": "Crisp urad dhal fritters.",
+          "price": 240,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 177,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--poori",
+          "section": "Dosa & South Indian",
+          "name": "Poori with Potato Masala",
+          "description": "Puffed fried bread with potato curry.",
+          "price": 450,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 123,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--parotta",
+          "section": "Hoppers & roti",
+          "name": "Parotta (2)",
+          "description": "Flaky layered flatbread.",
+          "price": 220,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 51,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--veg-thali",
+          "section": "Rice & curry",
+          "name": "Vegetarian Thali",
+          "description": "Rice with sambar, rasam, vegetable curries and appalam.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 122,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--veg-biryani",
+          "section": "Biryani",
+          "name": "Vegetable Biryani",
+          "description": "Basmati rice cooked with vegetables and whole spices.",
+          "price": 950,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 66,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--paneer",
+          "section": "Curries",
+          "name": "Paneer Butter Masala",
+          "description": "Paneer in a mild tomato and butter gravy.",
+          "price": 1100,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 73,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--payasam",
+          "section": "Desserts",
+          "name": "Payasam",
+          "description": "Sweet milk pudding with sago and cashews.",
+          "price": 300,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 186,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--lassi",
+          "section": "Drinks",
+          "name": "Sweet Lassi",
+          "description": "Chilled yoghurt drink.",
+          "price": 380,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 140,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "balaji-dosai--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 105,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "ranweli-matale",
+      "name": "Ranweli Restaurant",
+      "cuisine": "Sri Lankan",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.6,
+      "reviews": 264,
+      "etaMinutes": 20,
+      "deliveryFee": 200,
+      "priceLevel": 1,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Matale",
+      "province": "Central",
+      "area": "Kaudupelella",
+      "address": "",
+      "phone": "",
+      "latitude": 7.468,
+      "longitude": 80.623,
+      "confidence": "medium",
+      "sourceUrl": "https://wanderlog.com/list/geoCategory/310897",
+      "menu": [
+        {
+          "id": "ranweli-matale--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.7,
+          "ratingCount": 169,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 850,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 86,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 600,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 92,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.7,
+          "ratingCount": 237,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "ranweli-matale--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 273,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "ranweli-matale--veg-kottu",
+          "section": "Kottu",
+          "name": "Vegetable Kottu",
+          "description": "Roti, cabbage, carrot and leeks chopped on the hot plate.",
+          "price": 800,
+          "image": "assets/images/kottu.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 178,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "ranweli-matale--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 208,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "ranweli-matale--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 49,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 300,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 287,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 400,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 74,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 254,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ranweli-matale--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 216,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "grand-indian-nuwara-eliya",
+      "name": "Grand Indian",
+      "cuisine": "North Indian · Biryani",
+      "cuisines": [
+        "Indian",
+        "Biryani"
+      ],
+      "categories": [
+        "biryani",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/biryani.svg",
+      "rating": 4.5,
+      "reviews": 1323,
+      "etaMinutes": 20,
+      "deliveryFee": 180,
+      "priceLevel": 3,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Nuwara Eliya",
+      "province": "Central",
+      "area": "Grand Hotel Road",
+      "address": "05 Grand Hotel Road, Nuwara Eliya",
+      "phone": "",
+      "latitude": 6.97,
+      "longitude": 80.77,
+      "confidence": "medium",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-nuwara-eliya/",
+      "menu": [
+        {
+          "id": "grand-indian-nuwara-eliya--chicken-biryani",
+          "section": "Biryani",
+          "name": "Chicken Biryani",
+          "description": "Spiced basmati rice with chicken, fried onions and egg.",
+          "price": 1760,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 107,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--mutton-biryani",
+          "section": "Biryani",
+          "name": "Mutton Biryani",
+          "description": "Tender mutton layered with spiced basmati rice.",
+          "price": 2570,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 129,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--veg-biryani",
+          "section": "Biryani",
+          "name": "Vegetable Biryani",
+          "description": "Basmati rice cooked with vegetables and whole spices.",
+          "price": 1280,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 28,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--paneer",
+          "section": "Curries",
+          "name": "Paneer Butter Masala",
+          "description": "Paneer in a mild tomato and butter gravy.",
+          "price": 1490,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 275,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--parotta",
+          "section": "Hoppers & roti",
+          "name": "Parotta (2)",
+          "description": "Flaky layered flatbread.",
+          "price": 300,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 149,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--masala-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Masala Dosa",
+          "description": "Dosa filled with spiced potato.",
+          "price": 650,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 182,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1890,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 88,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1490,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 239,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--samosa",
+          "section": "Short eats",
+          "name": "Vegetable Samosa (3)",
+          "description": "Pastry parcels with spiced vegetables.",
+          "price": 410,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 164,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 540,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 287,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--lassi",
+          "section": "Drinks",
+          "name": "Sweet Lassi",
+          "description": "Chilled yoghurt drink.",
+          "price": 510,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 90,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "grand-indian-nuwara-eliya--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 410,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 89,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "pedlars-inn-cafe",
+      "name": "Pedlar's Inn Cafe",
+      "cuisine": "Cafe · Western",
+      "cuisines": [
+        "Western",
+        "Pizza",
+        "Burgers"
+      ],
+      "categories": [
+        "burgers",
+        "pizza",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/burger.svg",
+      "rating": 4.2,
+      "reviews": 332,
+      "etaMinutes": 40,
+      "deliveryFee": 150,
+      "priceLevel": 3,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Galle",
+      "province": "Southern",
+      "area": "Galle Fort",
+      "address": "92 Pedlar Street, Galle Fort",
+      "phone": "",
+      "latitude": 6.027,
+      "longitude": 80.217,
+      "confidence": "high",
+      "sourceUrl": "https://www.thesrilankatravelblog.com/pedlars-inn-cafe-2/",
+      "menu": [
+        {
+          "id": "pedlars-inn-cafe--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1620,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 134,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--beef-burger",
+          "section": "Western",
+          "name": "Beef Burger",
+          "description": "Grilled patty with cheese, pickles and sauce.",
+          "price": 2030,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 174,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--pizza",
+          "section": "Western",
+          "name": "Chicken Pizza",
+          "description": "Chicken, onion, chilli and mozzarella.",
+          "price": 2970,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 119,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--veg-pizza",
+          "section": "Western",
+          "name": "Margherita Pizza",
+          "description": "Tomato, mozzarella and basil.",
+          "price": 2430,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.7,
+          "ratingCount": 81,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--pasta",
+          "section": "Western",
+          "name": "Chicken Pasta",
+          "description": "Pasta with chicken in a creamy sauce.",
+          "price": 2160,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 278,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--sandwich",
+          "section": "Western",
+          "name": "Club Sandwich",
+          "description": "Chicken, egg, tomato and lettuce on toast, with chips.",
+          "price": 1490,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 252,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 740,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 158,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1760,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 50,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--brownie",
+          "section": "Desserts",
+          "name": "Chocolate Brownie",
+          "description": "Warm brownie with ice cream.",
+          "price": 880,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 205,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 510,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 140,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--coffee",
+          "section": "Drinks",
+          "name": "Iced Coffee",
+          "description": "Cold coffee with milk.",
+          "price": 740,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 193,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "pedlars-inn-cafe--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 410,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 158,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "dutchmans-street",
+      "name": "The Dutchman's Street",
+      "cuisine": "Cafe · Western",
+      "cuisines": [
+        "Western",
+        "Burgers"
+      ],
+      "categories": [
+        "burgers",
+        "pizza",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/burger.svg",
+      "rating": 4.8,
+      "reviews": 98,
+      "etaMinutes": 40,
+      "deliveryFee": 180,
+      "priceLevel": 2,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Matara",
+      "province": "Southern",
+      "area": "Dutch Fort",
+      "address": "09 Court Road, Matara",
+      "phone": "",
+      "latitude": 5.945,
+      "longitude": 80.549,
+      "confidence": "medium",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-matara/",
+      "menu": [
+        {
+          "id": "dutchmans-street--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1380,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 60,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--beef-burger",
+          "section": "Western",
+          "name": "Beef Burger",
+          "description": "Grilled patty with cheese, pickles and sauce.",
+          "price": 1720,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 100,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--pizza",
+          "section": "Western",
+          "name": "Chicken Pizza",
+          "description": "Chicken, onion, chilli and mozzarella.",
+          "price": 2530,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 121,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--veg-pizza",
+          "section": "Western",
+          "name": "Margherita Pizza",
+          "description": "Tomato, mozzarella and basil.",
+          "price": 2070,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 223,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--pasta",
+          "section": "Western",
+          "name": "Chicken Pasta",
+          "description": "Pasta with chicken in a creamy sauce.",
+          "price": 1840,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 280,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--sandwich",
+          "section": "Western",
+          "name": "Club Sandwich",
+          "description": "Chicken, egg, tomato and lettuce on toast, with chips.",
+          "price": 1270,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 94,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 630,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 160,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1490,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 192,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--brownie",
+          "section": "Desserts",
+          "name": "Chocolate Brownie",
+          "description": "Warm brownie with ice cream.",
+          "price": 750,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 207,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 440,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 282,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--coffee",
+          "section": "Drinks",
+          "name": "Iced Coffee",
+          "description": "Cold coffee with milk.",
+          "price": 630,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 119,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "dutchmans-street--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 140,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "cactus-lounge-tangalle",
+      "name": "Cactus Lounge Restaurant",
+      "cuisine": "Seafood · Sri Lankan",
+      "cuisines": [
+        "Seafood",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.6,
+      "reviews": 288,
+      "etaMinutes": 35,
+      "deliveryFee": 180,
+      "priceLevel": 2,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Hambantota",
+      "province": "Southern",
+      "area": "Tangalle",
+      "address": "435/7 Matara Road, Tangalle",
+      "phone": "+94 77 622 1139",
+      "latitude": 6.024,
+      "longitude": 80.794,
+      "confidence": "medium",
+      "sourceUrl": "https://wanderlog.com/list/geoCategory/366908",
+      "menu": [
+        {
+          "id": "cactus-lounge-tangalle--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.7,
+          "ratingCount": 29,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "cactus-lounge-tangalle--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 144,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "cactus-lounge-tangalle--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 85,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 160,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--grilled-fish",
+          "section": "Seafood",
+          "name": "Grilled Seer Fish",
+          "description": "Seer fish steak with salad and chips.",
+          "price": 2760,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 144,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--crab-curry",
+          "section": "Seafood",
+          "name": "Jaffna Crab Curry",
+          "description": "Crab cooked in a roasted spice gravy.",
+          "price": 3220,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 54,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 238,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--fish-curry",
+          "section": "Curries",
+          "name": "Fish Curry",
+          "description": "Fish simmered in a spiced coconut gravy.",
+          "price": 1040,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 310,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 630,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 222,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--curd-treacle",
+          "section": "Desserts",
+          "name": "Curd & Treacle",
+          "description": "Buffalo curd with kithul treacle.",
+          "price": 520,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 289,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 190,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cactus-lounge-tangalle--king-coconut",
+          "section": "Drinks",
+          "name": "King Coconut",
+          "description": "Chilled thambili.",
+          "price": 290,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 285,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "nallur-bhavan",
+      "name": "Nallur Bhavan Vegetarian Restaurant",
+      "cuisine": "South Indian · Vegetarian",
+      "cuisines": [
+        "Indian",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "biryani",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/hoppers.svg",
+      "rating": 4.8,
+      "reviews": 758,
+      "etaMinutes": 40,
+      "deliveryFee": 180,
+      "priceLevel": 1,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Jaffna",
+      "province": "Northern",
+      "area": "Nallur",
+      "address": "250 Temple Road, Jaffna",
+      "phone": "",
+      "latitude": 9.674,
+      "longitude": 80.029,
+      "confidence": "medium",
+      "sourceUrl": "https://wanderlog.com/list/geoCategory/198124",
+      "menu": [
+        {
+          "id": "nallur-bhavan--plain-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Plain Dosa",
+          "description": "Thin fermented rice and lentil crepe with sambar and chutney.",
+          "price": 280,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 72,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--masala-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Masala Dosa",
+          "description": "Dosa filled with spiced potato.",
+          "price": 480,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 87,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--idli",
+          "section": "Dosa & South Indian",
+          "name": "Idli (4)",
+          "description": "Steamed rice cakes with sambar and chutney.",
+          "price": 320,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 187,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--vadai",
+          "section": "Dosa & South Indian",
+          "name": "Ulundu Vadai (3)",
+          "description": "Crisp urad dhal fritters.",
+          "price": 240,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 238,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--poori",
+          "section": "Dosa & South Indian",
+          "name": "Poori with Potato Masala",
+          "description": "Puffed fried bread with potato curry.",
+          "price": 450,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 184,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--parotta",
+          "section": "Hoppers & roti",
+          "name": "Parotta (2)",
+          "description": "Flaky layered flatbread.",
+          "price": 220,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 76,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--veg-thali",
+          "section": "Rice & curry",
+          "name": "Vegetarian Thali",
+          "description": "Rice with sambar, rasam, vegetable curries and appalam.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 81,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--veg-biryani",
+          "section": "Biryani",
+          "name": "Vegetable Biryani",
+          "description": "Basmati rice cooked with vegetables and whole spices.",
+          "price": 950,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 129,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--paneer",
+          "section": "Curries",
+          "name": "Paneer Butter Masala",
+          "description": "Paneer in a mild tomato and butter gravy.",
+          "price": 1100,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 200,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--payasam",
+          "section": "Desserts",
+          "name": "Payasam",
+          "description": "Sweet milk pudding with sago and cashews.",
+          "price": 300,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 211,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--lassi",
+          "section": "Drinks",
+          "name": "Sweet Lassi",
+          "description": "Chilled yoghurt drink.",
+          "price": 380,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 201,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "nallur-bhavan--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 234,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "phoenix-kilinochchi",
+      "name": "Phoenix Restaurant",
+      "cuisine": "Sri Lankan · Family dining",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "biryani",
+        "burgers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/kottu.svg",
+      "rating": 4.8,
+      "reviews": 1390,
+      "etaMinutes": 35,
+      "deliveryFee": 0,
+      "priceLevel": 1,
+      "minOrder": 800,
+      "badge": "Free delivery",
+      "district": "Kilinochchi",
+      "province": "Northern",
+      "area": "Kilinochchi",
+      "address": "",
+      "phone": "",
+      "latitude": 9.38,
+      "longitude": 80.399,
+      "confidence": "low",
+      "sourceUrl": "https://restaurantguru.com/Kilinochchi",
+      "menu": [
+        {
+          "id": "phoenix-kilinochchi--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 119,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 234,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "phoenix-kilinochchi--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1050,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 185,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "phoenix-kilinochchi--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 223,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "phoenix-kilinochchi--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 27,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "phoenix-kilinochchi--chicken-biryani",
+          "section": "Biryani",
+          "name": "Chicken Biryani",
+          "description": "Spiced basmati rice with chicken, fried onions and egg.",
+          "price": 1300,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 284,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 291,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1200,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 268,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--rolls",
+          "section": "Short eats",
+          "name": "Fish Rolls (3)",
+          "description": "Crumbed rolls with a spiced fish filling.",
+          "price": 360,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 143,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 380,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 294,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 500,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 212,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "phoenix-kilinochchi--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 84,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "choice-mannar",
+      "name": "Choice Restaurant",
+      "cuisine": "Sri Lankan",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.4,
+      "reviews": 806,
+      "etaMinutes": 35,
+      "deliveryFee": 120,
+      "priceLevel": 1,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Mannar",
+      "province": "Northern",
+      "area": "Mannar Town",
+      "address": "Centre Bazaar Road, Mannar",
+      "phone": "",
+      "latitude": 8.981,
+      "longitude": 79.904,
+      "confidence": "low",
+      "sourceUrl": "https://vymaps.com/LK/Choice-Restaurant-258507/",
+      "menu": [
+        {
+          "id": "choice-mannar--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 267,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 850,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 108,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 600,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 118,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 299,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "choice-mannar--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 71,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "choice-mannar--veg-kottu",
+          "section": "Kottu",
+          "name": "Vegetable Kottu",
+          "description": "Roti, cabbage, carrot and leeks chopped on the hot plate.",
+          "price": 800,
+          "image": "assets/images/kottu.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 96,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "choice-mannar--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 22,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "choice-mannar--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 55,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 300,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 177,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 400,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 68,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 172,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "choice-mannar--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 242,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "moju-vavuniya",
+      "name": "Moju Restaurant",
+      "cuisine": "Biryani · Chinese",
+      "cuisines": [
+        "Biryani",
+        "Chinese"
+      ],
+      "categories": [
+        "biryani",
+        "kottu",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/biryani.svg",
+      "rating": 4.8,
+      "reviews": 382,
+      "etaMinutes": 30,
+      "deliveryFee": 150,
+      "priceLevel": 1,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Vavuniya",
+      "province": "Northern",
+      "area": "Vavuniya Town",
+      "address": "73C 2nd Cross Street, Vavuniya",
+      "phone": "",
+      "latitude": 8.754,
+      "longitude": 80.498,
+      "confidence": "medium",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-vavuniya/",
+      "menu": [
+        {
+          "id": "moju-vavuniya--chicken-biryani",
+          "section": "Biryani",
+          "name": "Chicken Biryani",
+          "description": "Spiced basmati rice with chicken, fried onions and egg.",
+          "price": 1300,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.2,
+          "ratingCount": 264,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--mutton-biryani",
+          "section": "Biryani",
+          "name": "Mutton Biryani",
+          "description": "Tender mutton layered with spiced basmati rice.",
+          "price": 1900,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 140,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--veg-biryani",
+          "section": "Biryani",
+          "name": "Vegetable Biryani",
+          "description": "Basmati rice cooked with vegetables and whole spices.",
+          "price": 950,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 173,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.8,
+          "ratingCount": 142,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "moju-vavuniya--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1050,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 25,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "moju-vavuniya--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 163,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "moju-vavuniya--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 247,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--rolls",
+          "section": "Short eats",
+          "name": "Fish Rolls (3)",
+          "description": "Crumbed rolls with a spiced fish filling.",
+          "price": 360,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 243,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 400,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 132,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 500,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 300,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 292,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "moju-vavuniya--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 130,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "ammachchi-mullaitivu",
+      "name": "Ammachchi Traditional Food",
+      "cuisine": "Tamil home food",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/hoppers.svg",
+      "rating": 4.3,
+      "reviews": 297,
+      "etaMinutes": 30,
+      "deliveryFee": 150,
+      "priceLevel": 1,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Mullaitivu",
+      "province": "Northern",
+      "area": "Mullaitivu Town",
+      "address": "",
+      "phone": "",
+      "latitude": 9.267,
+      "longitude": 80.814,
+      "confidence": "low",
+      "sourceUrl": "https://app.wanderlog.com/place/details/2814157",
+      "menu": [
+        {
+          "id": "ammachchi-mullaitivu--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 600,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.7,
+          "ratingCount": 105,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--string-hoppers",
+          "section": "Hoppers & roti",
+          "name": "String Hopper Set",
+          "description": "String hoppers with kiri hodi and pol sambol.",
+          "price": 450,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 30,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--pittu",
+          "section": "Hoppers & roti",
+          "name": "Pittu with Coconut Milk",
+          "description": "Steamed rice-flour and coconut pittu.",
+          "price": 400,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 180,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--pol-roti",
+          "section": "Hoppers & roti",
+          "name": "Pol Roti with Lunu Miris",
+          "description": "Coconut roti with onion and chilli sambol.",
+          "price": 320,
+          "image": "assets/images/hoppers.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 127,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--plain-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Plain Hoppers (4)",
+          "description": "Light, lacy rice-flour hoppers.",
+          "price": 280,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 169,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--plain-dosa",
+          "section": "Dosa & South Indian",
+          "name": "Plain Dosa",
+          "description": "Thin fermented rice and lentil crepe with sambar and chutney.",
+          "price": 280,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 155,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--idli",
+          "section": "Dosa & South Indian",
+          "name": "Idli (4)",
+          "description": "Steamed rice cakes with sambar and chutney.",
+          "price": 320,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 272,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--vadai",
+          "section": "Dosa & South Indian",
+          "name": "Ulundu Vadai (3)",
+          "description": "Crisp urad dhal fritters.",
+          "price": 240,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 101,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--payasam",
+          "section": "Desserts",
+          "name": "Payasam",
+          "description": "Sweet milk pudding with sago and cashews.",
+          "price": 300,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 310,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 227,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 33,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "ammachchi-mullaitivu--wood-apple",
+          "section": "Drinks",
+          "name": "Wood Apple Juice",
+          "description": "Blended wood apple with jaggery.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 109,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "tomato-batticaloa",
+      "name": "Tomato Restaurant",
+      "cuisine": "International · Chinese",
+      "cuisines": [
+        "Chinese",
+        "Western"
+      ],
+      "categories": [
+        "kottu",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.4,
+      "reviews": 1558,
+      "etaMinutes": 30,
+      "deliveryFee": 180,
+      "priceLevel": 2,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Batticaloa",
+      "province": "Eastern",
+      "area": "New Town",
+      "address": "136 Trinco Road, Batticaloa",
+      "phone": "",
+      "latitude": 7.717,
+      "longitude": 81.7,
+      "confidence": "low",
+      "sourceUrl": "https://traveltriangle.com/blog/batticaloa-restaurants/",
+      "menu": [
+        {
+          "id": "tomato-batticaloa--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 142,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tomato-batticaloa--veg-fried-rice",
+          "section": "Rice & noodles",
+          "name": "Vegetable Fried Rice",
+          "description": "Wok-fried rice with seasonal vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 84,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tomato-batticaloa--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1210,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 289,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tomato-batticaloa--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.5,
+          "ratingCount": 187,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tomato-batticaloa--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1610,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 207,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 63,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 42,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1270,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 59,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tomato-batticaloa--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 440,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 22,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 176,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 292,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tomato-batticaloa--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 580,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 112,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "salty-swamis",
+      "name": "Salty Swamis",
+      "cuisine": "Beach cafe · Western",
+      "cuisines": [
+        "Western"
+      ],
+      "categories": [
+        "burgers",
+        "pizza",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/burger.svg",
+      "rating": 4.5,
+      "reviews": 1303,
+      "etaMinutes": 20,
+      "deliveryFee": 180,
+      "priceLevel": 3,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Ampara",
+      "province": "Eastern",
+      "area": "Arugam Bay",
+      "address": "Main Street, Sinna Ulle, Arugam Bay",
+      "phone": "",
+      "latitude": 6.84,
+      "longitude": 81.836,
+      "confidence": "medium",
+      "sourceUrl": "https://girlonazebra.com/restaurants-in-arugam-bay/",
+      "menu": [
+        {
+          "id": "salty-swamis--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1620,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 43,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--beef-burger",
+          "section": "Western",
+          "name": "Beef Burger",
+          "description": "Grilled patty with cheese, pickles and sauce.",
+          "price": 2030,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 195,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--pizza",
+          "section": "Western",
+          "name": "Chicken Pizza",
+          "description": "Chicken, onion, chilli and mozzarella.",
+          "price": 2970,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 182,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--veg-pizza",
+          "section": "Western",
+          "name": "Margherita Pizza",
+          "description": "Tomato, mozzarella and basil.",
+          "price": 2430,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 98,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--pasta",
+          "section": "Western",
+          "name": "Chicken Pasta",
+          "description": "Pasta with chicken in a creamy sauce.",
+          "price": 2160,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 41,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--sandwich",
+          "section": "Western",
+          "name": "Club Sandwich",
+          "description": "Chicken, egg, tomato and lettuce on toast, with chips.",
+          "price": 1490,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 269,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 740,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 221,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1760,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 67,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--brownie",
+          "section": "Desserts",
+          "name": "Chocolate Brownie",
+          "description": "Warm brownie with ice cream.",
+          "price": 880,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 268,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 510,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 157,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--coffee",
+          "section": "Drinks",
+          "name": "Iced Coffee",
+          "description": "Cold coffee with milk.",
+          "price": 740,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 102,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "salty-swamis--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 410,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 117,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "trinco-lanka",
+      "name": "Trinco Lanka Restaurant",
+      "cuisine": "Sri Lankan · Seafood",
+      "cuisines": [
+        "Sri Lankan",
+        "Seafood"
+      ],
+      "categories": [
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.2,
+      "reviews": 1492,
+      "etaMinutes": 40,
+      "deliveryFee": 150,
+      "priceLevel": 2,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Trincomalee",
+      "province": "Eastern",
+      "area": "Alles Garden",
+      "address": "21 Alles Garden, Trincomalee",
+      "phone": "",
+      "latitude": 8.6,
+      "longitude": 81.211,
+      "confidence": "medium",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-trincomalee/",
+      "menu": [
+        {
+          "id": "trinco-lanka--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 229,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "trinco-lanka--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 112,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "trinco-lanka--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 317,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 72,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--grilled-fish",
+          "section": "Seafood",
+          "name": "Grilled Seer Fish",
+          "description": "Seer fish steak with salad and chips.",
+          "price": 2760,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.2,
+          "ratingCount": 44,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--crab-curry",
+          "section": "Seafood",
+          "name": "Jaffna Crab Curry",
+          "description": "Crab cooked in a roasted spice gravy.",
+          "price": 3220,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 126,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 202,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--fish-curry",
+          "section": "Curries",
+          "name": "Fish Curry",
+          "description": "Fish simmered in a spiced coconut gravy.",
+          "price": 1040,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 82,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 630,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 250,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--curd-treacle",
+          "section": "Desserts",
+          "name": "Curd & Treacle",
+          "description": "Buffalo curd with kithul treacle.",
+          "price": 520,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 85,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 262,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "trinco-lanka--king-coconut",
+          "section": "Drinks",
+          "name": "King Coconut",
+          "description": "Chilled thambili.",
+          "price": 290,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 185,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "saruketha-kurunegala",
+      "name": "Saruketha",
+      "cuisine": "Sri Lankan",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.7,
+      "reviews": 605,
+      "etaMinutes": 20,
+      "deliveryFee": 0,
+      "priceLevel": 2,
+      "minOrder": 1000,
+      "badge": "Free delivery",
+      "district": "Kurunegala",
+      "province": "North Western",
+      "area": "South Lake Road",
+      "address": "11 South Lake Road, Kurunegala",
+      "phone": "",
+      "latitude": 7.486,
+      "longitude": 80.362,
+      "confidence": "medium",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-kurunegala/",
+      "menu": [
+        {
+          "id": "saruketha-kurunegala--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 1040,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.8,
+          "ratingCount": 262,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 133,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 690,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 217,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1270,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 52,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "saruketha-kurunegala--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1670,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 170,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "saruketha-kurunegala--veg-kottu",
+          "section": "Kottu",
+          "name": "Vegetable Kottu",
+          "description": "Roti, cabbage, carrot and leeks chopped on the hot plate.",
+          "price": 920,
+          "image": "assets/images/kottu.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 121,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "saruketha-kurunegala--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 313,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "saruketha-kurunegala--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1610,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 74,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 350,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 210,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 297,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 163,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "saruketha-kurunegala--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 170,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 41,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "tao-seafood-puttalam",
+      "name": "Tao Seafood Restaurant",
+      "cuisine": "Seafood · Sri Lankan",
+      "cuisines": [
+        "Seafood",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.8,
+      "reviews": 346,
+      "etaMinutes": 20,
+      "deliveryFee": 120,
+      "priceLevel": 2,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Puttalam",
+      "province": "North Western",
+      "area": "Puttalam Road",
+      "address": "Puttalam Road, Puttalam",
+      "phone": "",
+      "latitude": 8.036,
+      "longitude": 79.828,
+      "confidence": "low",
+      "sourceUrl": "https://traveltriangle.com/blog/restaurants-in-puttalam/",
+      "menu": [
+        {
+          "id": "tao-seafood-puttalam--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 243,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tao-seafood-puttalam--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 66,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "tao-seafood-puttalam--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 107,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 190,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--grilled-fish",
+          "section": "Seafood",
+          "name": "Grilled Seer Fish",
+          "description": "Seer fish steak with salad and chips.",
+          "price": 2760,
+          "image": "assets/images/devilled.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.8,
+          "ratingCount": 58,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--crab-curry",
+          "section": "Seafood",
+          "name": "Jaffna Crab Curry",
+          "description": "Crab cooked in a roasted spice gravy.",
+          "price": 3220,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 80,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 68,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--fish-curry",
+          "section": "Curries",
+          "name": "Fish Curry",
+          "description": "Fish simmered in a spiced coconut gravy.",
+          "price": 1040,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 232,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 630,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 68,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--curd-treacle",
+          "section": "Desserts",
+          "name": "Curd & Treacle",
+          "description": "Buffalo curd with kithul treacle.",
+          "price": 520,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 99,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 216,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "tao-seafood-puttalam--king-coconut",
+          "section": "Drinks",
+          "name": "King Coconut",
+          "description": "Chilled thambili.",
+          "price": 290,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 199,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "little-paradise-anuradhapura",
+      "name": "Little Paradise Restaurant",
+      "cuisine": "Sri Lankan",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.2,
+      "reviews": 964,
+      "etaMinutes": 35,
+      "deliveryFee": 200,
+      "priceLevel": 2,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Anuradhapura",
+      "province": "North Central",
+      "area": "Godage Mawatha",
+      "address": "622/18 Godage Mawatha, Anuradhapura",
+      "phone": "+94 25 223 5132",
+      "latitude": 8.311,
+      "longitude": 80.404,
+      "confidence": "high",
+      "sourceUrl": "https://wanderlog.com/place/details/1139386",
+      "menu": [
+        {
+          "id": "little-paradise-anuradhapura--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 1040,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 197,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 66,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 690,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 124,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1270,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 137,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "little-paradise-anuradhapura--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1670,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 105,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "little-paradise-anuradhapura--veg-kottu",
+          "section": "Kottu",
+          "name": "Vegetable Kottu",
+          "description": "Roti, cabbage, carrot and leeks chopped on the hot plate.",
+          "price": 920,
+          "image": "assets/images/kottu.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 158,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "little-paradise-anuradhapura--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 176,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "little-paradise-anuradhapura--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1610,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 161,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 350,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 311,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 98,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 222,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "little-paradise-anuradhapura--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 170,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 248,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "priyamali-gedara",
+      "name": "Priyamali Gedara",
+      "cuisine": "Sri Lankan · Village style",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.8,
+      "reviews": 1426,
+      "etaMinutes": 20,
+      "deliveryFee": 120,
+      "priceLevel": 2,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Polonnaruwa",
+      "province": "North Central",
+      "area": "Jayanthipura",
+      "address": "",
+      "phone": "",
+      "latitude": 7.94,
+      "longitude": 81,
+      "confidence": "medium",
+      "sourceUrl": "https://wanderlog.com/place/details/1139483",
+      "menu": [
+        {
+          "id": "priyamali-gedara--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 1040,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 223,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 284,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 690,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 166,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1490,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.2,
+          "ratingCount": 36,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 350,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 61,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--string-hoppers",
+          "section": "Hoppers & roti",
+          "name": "String Hopper Set",
+          "description": "String hoppers with kiri hodi and pol sambol.",
+          "price": 520,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 103,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--pittu",
+          "section": "Hoppers & roti",
+          "name": "Pittu with Coconut Milk",
+          "description": "Steamed rice-flour and coconut pittu.",
+          "price": 460,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 205,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--fish-curry",
+          "section": "Curries",
+          "name": "Fish Curry",
+          "description": "Fish simmered in a spiced coconut gravy.",
+          "price": 1040,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 152,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 148,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--curd-treacle",
+          "section": "Desserts",
+          "name": "Curd & Treacle",
+          "description": "Buffalo curd with kithul treacle.",
+          "price": 520,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 283,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--king-coconut",
+          "section": "Drinks",
+          "name": "King Coconut",
+          "description": "Chilled thambili.",
+          "price": 290,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 279,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "priyamali-gedara--wood-apple",
+          "section": "Drinks",
+          "name": "Wood Apple Juice",
+          "description": "Blended wood apple with jaggery.",
+          "price": 400,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 214,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "cafe-chill-ella",
+      "name": "Cafe Chill",
+      "cuisine": "Cafe · Sri Lankan",
+      "cuisines": [
+        "Western",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "burgers",
+        "pizza",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/burger.svg",
+      "rating": 4.8,
+      "reviews": 478,
+      "etaMinutes": 40,
+      "deliveryFee": 180,
+      "priceLevel": 2,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Badulla",
+      "province": "Uva",
+      "area": "Ella",
+      "address": "A23, Ella",
+      "phone": "",
+      "latitude": 6.874,
+      "longitude": 81.047,
+      "confidence": "medium",
+      "sourceUrl": "https://tripadvisor.co.uk/2051648",
+      "menu": [
+        {
+          "id": "cafe-chill-ella--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1380,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.6,
+          "ratingCount": 116,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--beef-burger",
+          "section": "Western",
+          "name": "Beef Burger",
+          "description": "Grilled patty with cheese, pickles and sauce.",
+          "price": 1720,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 276,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--pizza",
+          "section": "Western",
+          "name": "Chicken Pizza",
+          "description": "Chicken, onion, chilli and mozzarella.",
+          "price": 2530,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 73,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--veg-pizza",
+          "section": "Western",
+          "name": "Margherita Pizza",
+          "description": "Tomato, mozzarella and basil.",
+          "price": 2070,
+          "image": "assets/images/pizza.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.9,
+          "ratingCount": 211,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--pasta",
+          "section": "Western",
+          "name": "Chicken Pasta",
+          "description": "Pasta with chicken in a creamy sauce.",
+          "price": 1840,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 232,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--sandwich",
+          "section": "Western",
+          "name": "Club Sandwich",
+          "description": "Chicken, egg, tomato and lettuce on toast, with chips.",
+          "price": 1270,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 82,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--fries",
+          "section": "Short eats",
+          "name": "French Fries",
+          "description": "Salted potato fries.",
+          "price": 630,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 112,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--lamprais",
+          "section": "Rice & curry",
+          "name": "Chicken Lamprais",
+          "description": "Stock rice, chicken curry and sambols baked in a banana leaf.",
+          "price": 1490,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 284,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--brownie",
+          "section": "Desserts",
+          "name": "Chocolate Brownie",
+          "description": "Warm brownie with ice cream.",
+          "price": 750,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 259,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 440,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 74,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--coffee",
+          "section": "Drinks",
+          "name": "Iced Coffee",
+          "description": "Cold coffee with milk.",
+          "price": 630,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 175,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "cafe-chill-ella--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 232,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "key-ceylon-monaragala",
+      "name": "The Key Ceylon Restaurant",
+      "cuisine": "Sri Lankan · Asian",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "hoppers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/rice_curry.svg",
+      "rating": 4.9,
+      "reviews": 163,
+      "etaMinutes": 30,
+      "deliveryFee": 180,
+      "priceLevel": 1,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Monaragala",
+      "province": "Uva",
+      "area": "Monaragala Town",
+      "address": "",
+      "phone": "",
+      "latitude": 6.872,
+      "longitude": 81.35,
+      "confidence": "low",
+      "sourceUrl": "https://srilankatravelpages.com/?p=36543",
+      "menu": [
+        {
+          "id": "key-ceylon-monaragala--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.2,
+          "ratingCount": 72,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--fish-rice",
+          "section": "Rice & curry",
+          "name": "Fish Rice & Curry",
+          "description": "Rice with fish curry, pol sambol and vegetables.",
+          "price": 850,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 247,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--veg-rice",
+          "section": "Rice & curry",
+          "name": "Vegetable Rice & Curry",
+          "description": "Rice with dhal and a selection of vegetable curries.",
+          "price": 600,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.5,
+          "ratingCount": 39,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.4,
+          "ratingCount": 78,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "key-ceylon-monaragala--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 176,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "key-ceylon-monaragala--veg-kottu",
+          "section": "Kottu",
+          "name": "Vegetable Kottu",
+          "description": "Roti, cabbage, carrot and leeks chopped on the hot plate.",
+          "price": 800,
+          "image": "assets/images/kottu.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 39,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "key-ceylon-monaragala--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 167,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "key-ceylon-monaragala--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 224,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--egg-hoppers",
+          "section": "Hoppers & roti",
+          "name": "Egg Hoppers (2)",
+          "description": "Crisp-edged hoppers with a soft egg in the centre.",
+          "price": 300,
+          "image": "assets/images/hoppers.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 160,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 400,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 247,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 317,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "key-ceylon-monaragala--milk-tea",
+          "section": "Drinks",
+          "name": "Ceylon Milk Tea",
+          "description": "Strong Ceylon tea with milk.",
+          "price": 150,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 267,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "lily-ratnapura",
+      "name": "LILY Restaurant",
+      "cuisine": "Sri Lankan · Family dining",
+      "cuisines": [
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "biryani",
+        "burgers",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/kottu.svg",
+      "rating": 4.2,
+      "reviews": 608,
+      "etaMinutes": 25,
+      "deliveryFee": 180,
+      "priceLevel": 1,
+      "minOrder": 800,
+      "badge": null,
+      "district": "Ratnapura",
+      "province": "Sabaragamuwa",
+      "area": "Mosque Road",
+      "address": "446/1 B Mosque Road, Ratnapura",
+      "phone": "",
+      "latitude": 6.682,
+      "longitude": 80.399,
+      "confidence": "low",
+      "sourceUrl": "https://www.booked.ai/restaurants/lily-restaurant-rathnapura",
+      "menu": [
+        {
+          "id": "lily-ratnapura--chicken-rice",
+          "section": "Rice & curry",
+          "name": "Chicken Rice & Curry",
+          "description": "Rice with chicken curry, dhal, mallung and two vegetable curries.",
+          "price": 900,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 253,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1100,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 224,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lily-ratnapura--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1050,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 151,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lily-ratnapura--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1100,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 165,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lily-ratnapura--cheese-kottu",
+          "section": "Kottu",
+          "name": "Cheese Chicken Kottu",
+          "description": "Chicken kottu finished with melted cheese.",
+          "price": 1450,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 161,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "lily-ratnapura--chicken-biryani",
+          "section": "Biryani",
+          "name": "Chicken Biryani",
+          "description": "Spiced basmati rice with chicken, fried onions and egg.",
+          "price": 1300,
+          "image": "assets/images/biryani.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 94,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1400,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 249,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--burger",
+          "section": "Western",
+          "name": "Crispy Chicken Burger",
+          "description": "Fried chicken fillet with lettuce and house sauce.",
+          "price": 1200,
+          "image": "assets/images/burger.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 82,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--rolls",
+          "section": "Short eats",
+          "name": "Fish Rolls (3)",
+          "description": "Crumbed rolls with a spiced fish filling.",
+          "price": 360,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 105,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 380,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 220,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 500,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 26,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "lily-ratnapura--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 300,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 74,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "channa-kegalle",
+      "name": "Channa",
+      "cuisine": "Fusion · Asian",
+      "cuisines": [
+        "Chinese",
+        "Sri Lankan"
+      ],
+      "categories": [
+        "kottu",
+        "desserts",
+        "drinks"
+      ],
+      "image": "assets/images/devilled.svg",
+      "rating": 4.2,
+      "reviews": 492,
+      "etaMinutes": 40,
+      "deliveryFee": 150,
+      "priceLevel": 2,
+      "minOrder": 500,
+      "badge": null,
+      "district": "Kegalle",
+      "province": "Sabaragamuwa",
+      "area": "Karandupana",
+      "address": "",
+      "phone": "",
+      "latitude": 7.251,
+      "longitude": 80.346,
+      "confidence": "low",
+      "sourceUrl": "https://ae.trip.com/restaurant/kegalle-21492/2/",
+      "menu": [
+        {
+          "id": "channa-kegalle--fried-rice",
+          "section": "Rice & noodles",
+          "name": "Chicken Fried Rice",
+          "description": "Wok-fried rice with chicken, egg and spring onion.",
+          "price": 1270,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.2,
+          "ratingCount": 116,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "channa-kegalle--veg-fried-rice",
+          "section": "Rice & noodles",
+          "name": "Vegetable Fried Rice",
+          "description": "Wok-fried rice with seasonal vegetables.",
+          "price": 980,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.4,
+          "ratingCount": 114,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "channa-kegalle--noodles",
+          "section": "Rice & noodles",
+          "name": "Chicken Noodles",
+          "description": "Stir-fried noodles with chicken and vegetables.",
+          "price": 1210,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.9,
+          "ratingCount": 299,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "channa-kegalle--seafood-rice",
+          "section": "Rice & noodles",
+          "name": "Seafood Fried Rice",
+          "description": "Fried rice with prawns, cuttlefish and fish.",
+          "price": 1720,
+          "image": "assets/images/rice_curry.svg",
+          "spicy": false,
+          "bestseller": true,
+          "rating": 4.3,
+          "ratingCount": 217,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "channa-kegalle--devilled-chicken",
+          "section": "Devilled & grill",
+          "name": "Devilled Chicken",
+          "description": "Crispy chicken tossed with onion, capsicum and chilli paste.",
+          "price": 1610,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 89,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--devilled-prawns",
+          "section": "Seafood",
+          "name": "Devilled Prawns",
+          "description": "Prawns tossed with onion, capsicum and chilli.",
+          "price": 2190,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.7,
+          "ratingCount": 73,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--cuttlefish",
+          "section": "Seafood",
+          "name": "Hot Butter Cuttlefish",
+          "description": "Crisp cuttlefish with chilli, onion and butter.",
+          "price": 2070,
+          "image": "assets/images/devilled.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.2,
+          "ratingCount": 124,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--chicken-kottu",
+          "section": "Kottu",
+          "name": "Chicken Kottu",
+          "description": "Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks.",
+          "price": 1270,
+          "image": "assets/images/kottu.svg",
+          "spicy": true,
+          "bestseller": false,
+          "rating": 4.3,
+          "ratingCount": 285,
+          "sizes": [
+            {
+              "id": "regular",
+              "label": "Regular",
+              "price": 0
+            },
+            {
+              "id": "large",
+              "label": "Large",
+              "price": 350
+            }
+          ],
+          "addons": [
+            {
+              "id": "cheese",
+              "label": "Extra cheese",
+              "price": 250
+            },
+            {
+              "id": "egg",
+              "label": "Fried egg",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "channa-kegalle--ice-cream",
+          "section": "Desserts",
+          "name": "Ice Cream (2 scoops)",
+          "description": "Choice of two flavours.",
+          "price": 440,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.6,
+          "ratingCount": 276,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--watalappan",
+          "section": "Desserts",
+          "name": "Watalappan",
+          "description": "Kithul jaggery and coconut custard with cashews.",
+          "price": 460,
+          "image": "assets/images/dessert.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 62,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--lime-juice",
+          "section": "Drinks",
+          "name": "Fresh Lime Juice",
+          "description": "Freshly squeezed lime, served sweet or salted.",
+          "price": 350,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 162,
+          "sizes": [],
+          "addons": []
+        },
+        {
+          "id": "channa-kegalle--faluda",
+          "section": "Drinks",
+          "name": "Faluda",
+          "description": "Rose syrup, milk, basil seeds and ice cream.",
+          "price": 580,
+          "image": "assets/images/drink.svg",
+          "spicy": false,
+          "bestseller": false,
+          "rating": 4.8,
+          "ratingCount": 78,
+          "sizes": [],
+          "addons": []
+        }
+      ]
+    }
+  ]
+}
