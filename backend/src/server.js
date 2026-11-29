@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { createApp } from './app.js';
+import { payhereConfig } from './payhere.js';
 
 const { DATABASE_URL, PORT = '3000', HOST = '127.0.0.1' } = process.env;
 if (!DATABASE_URL) {
@@ -11,4 +12,8 @@ const pool = new pg.Pool({ connectionString: DATABASE_URL, max: 5, connectionTim
 // Neon closes idle connections; without this handler that would crash the process.
 pool.on('error', (err) => console.error('Idle database connection error:', err.message));
 
-createApp(pool).listen(Number(PORT), HOST, () => console.log(`YumLanka API on http://${HOST}:${PORT}`));
+const payhere = payhereConfig(process.env);
+createApp(pool, { payhere }).listen(Number(PORT), HOST, () => {
+  console.log(`YumLanka API on http://${HOST}:${PORT}`);
+  console.log(payhere ? `PayHere sandbox: on, public URL ${payhere.publicUrl}` : 'PayHere sandbox: off (see .env.example)');
+});
