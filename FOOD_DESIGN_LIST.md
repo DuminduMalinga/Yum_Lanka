@@ -88,9 +88,9 @@ Tick a box when the design is done.
 |---|---|---|---|---|---|
 | [x] | Watalappan| `watalappan.webp` | Kithul jaggery and coconut custard with cashews. | 12 | dessert.svg |
 | [x] | Ice Cream (2 scoops)| `ice_cream.webp` | Choice of two flavours. | 10 | dessert.svg |
-| [ ] | Curd & Treacle | `curd_treacle.webp` | Buffalo curd with kithul treacle. | 5 | dessert.svg |
-| [ ] | Chocolate Brownie | `brownie.webp` | Warm brownie with ice cream. | 4 | dessert.svg |
-| [ ] | Payasam | `payasam.webp` | Sweet milk pudding with sago and cashews. | 3 | dessert.svg |
+| [x] | Curd & Treacle | `curd_treacle.webp` | Buffalo curd with kithul treacle. | 5 | dessert.svg |
+| [x] | Chocolate Brownie | `brownie.webp` | Warm brownie with ice cream. | 4 | dessert.svg |
+| [x] | Payasam | `payasam.webp` | Sweet milk pudding with sago and cashews. | 3 | dessert.svg |
 
 ### Kottu (3)
 
@@ -153,8 +153,8 @@ Tick a box when the design is done.
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Fish Curry | `fish_curry.webp` | Fish simmered in a spiced coconut gravy. | 5 | devilled.svg |
-| [ ] | Paneer Butter Masala | `paneer.webp` | Paneer in a mild tomato and butter gravy. | 3 | devilled.svg |
+| [x] | Fish Curry | `fish_curry.webp` | Fish simmered in a spiced coconut gravy. | 5 | devilled.svg |
+| [x] | Paneer Butter Masala | `paneer.webp` | Paneer in a mild tomato and butter gravy. | 3 | devilled.svg |
 
 ### Biryani (3)
 
