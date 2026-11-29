@@ -53,6 +53,8 @@ class DistrictPill extends ConsumerWidget {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
+      // Above the tab bar, which would otherwise cover the end of the list.
+      useRootNavigator: true,
       useSafeArea: true,
       builder: (sheetContext) => SizedBox(
         height: MediaQuery.sizeOf(sheetContext).height * .7,
