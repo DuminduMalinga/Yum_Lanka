@@ -560,7 +560,7 @@ const _promos = [
     restaurantId: 'little-paradise-anuradhapura',
     sticker: '20%',
   ),
-  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', image: FoodImages.hoppers, restaurantId: 'nuga-gama'),
+  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', image: FoodImages.hoppers, restaurantId: 'saruketha-kurunegala'),
   _Promo(kicker: 'Use code YUM20', title: 'Something', accent: 'sweet', image: FoodImages.dessert, restaurantId: 'pedlars-inn-cafe'),
 ];
 
