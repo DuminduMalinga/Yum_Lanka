@@ -15,9 +15,9 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] Add `DATA_NOTES.md`
 
 ## 3. Database
-- [ ] Write `backend/db/schema.sql`
-- [ ] Generate `backend/db/seed.sql` from the JSON
-- [ ] Create the Neon project and load both files
+- [x] Write `backend/db/schema.sql`
+- [x] Generate `backend/db/seed.sql` from the JSON
+- [x] Create the Neon project and load both files
 
 ## 4. API
 - [ ] `/health`, `/restaurants`, `/restaurants/:id`, `/catalog`
