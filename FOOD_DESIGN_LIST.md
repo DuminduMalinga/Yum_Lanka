@@ -8,7 +8,7 @@
 - **Rights:** use your own images, or ones whose licence lets you use them. This repository is on GitHub, so the licence must also allow sharing the file there. Don't copy photos from delivery apps or restaurant pages.
 - **Format:** WebP (smaller) or PNG. JPG isn't picked up, partly because it can't be transparent.
 - **Size:** square, 800 × 800 px.
-- **Background:** transparent. Cut out the dish with its plate or bowl, so it works on the dark and light themes.
+- **Background:** transparent works best, but a softly blurred background is fine; the app rounds the corners.
 - **Framing:** keep the whole dish inside the middle 85%, because small thumbnails crop the edges.
 - **Consistency:** use the same camera angle and lighting direction for every dish.
 - **File size:** aim for under 150 KB each. The connect command warns above 300 KB.
@@ -59,35 +59,35 @@ Tick a box when the design is done.
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Fresh Lime Juice | `lime_juice.webp` | Freshly squeezed lime, served sweet or salted. | 21 | drink.svg |
-| [ ] | Ceylon Milk Tea | `milk_tea.webp` | Strong Ceylon tea with milk. | 9 | drink.svg |
-| [ ] | Faluda | `faluda.webp` | Rose syrup, milk, basil seeds and ice cream. | 7 | drink.svg |
-| [ ] | King Coconut | `king_coconut.webp` | Chilled thambili. | 5 | drink.svg |
-| [ ] | Iced Coffee | `coffee.webp` | Cold coffee with milk. | 4 | drink.svg |
-| [ ] | Sweet Lassi | `lassi.webp` | Chilled yoghurt drink. | 3 | drink.svg |
-| [ ] | Wood Apple Juice | `wood_apple.webp` | Blended wood apple with jaggery. | 3 | drink.svg |
+| [x] | Fresh Lime Juice| `lime_juice.webp` | Freshly squeezed lime, served sweet or salted. | 21 | drink.svg |
+| [x] | Ceylon Milk Tea| `milk_tea.webp` | Strong Ceylon tea with milk. | 9 | drink.svg |
+| [x] | Faluda| `faluda.webp` | Rose syrup, milk, basil seeds and ice cream. | 7 | drink.svg |
+| [x] | King Coconut| `king_coconut.webp` | Chilled thambili. | 5 | drink.svg |
+| [x] | Iced Coffee| `coffee.webp` | Cold coffee with milk. | 4 | drink.svg |
+| [x] | Sweet Lassi| `lassi.webp` | Chilled yoghurt drink. | 3 | drink.svg |
+| [x] | Wood Apple Juice| `wood_apple.webp` | Blended wood apple with jaggery. | 3 | drink.svg |
 
 ### Rice & noodles (4)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Chicken Fried Rice | `fried_rice.webp` | Wok-fried rice with chicken, egg and spring onion. | 16 | rice_curry.svg |
-| [ ] | Chicken Noodles | `noodles.webp` | Stir-fried noodles with chicken and vegetables. | 7 | rice_curry.svg |
-| [ ] | Seafood Fried Rice | `seafood_rice.webp` | Fried rice with prawns, cuttlefish and fish. | 6 | rice_curry.svg |
-| [ ] | Vegetable Fried Rice | `veg_fried_rice.webp` | Wok-fried rice with seasonal vegetables. | 3 | rice_curry.svg |
+| [x] | Chicken Fried Rice| `fried_rice.webp` | Wok-fried rice with chicken, egg and spring onion. | 16 | rice_curry.svg |
+| [x] | Chicken Noodles| `noodles.webp` | Stir-fried noodles with chicken and vegetables. | 7 | rice_curry.svg |
+| [x] | Seafood Fried Rice| `seafood_rice.webp` | Fried rice with prawns, cuttlefish and fish. | 6 | rice_curry.svg |
+| [x] | Vegetable Fried Rice| `veg_fried_rice.webp` | Wok-fried rice with seasonal vegetables. | 3 | rice_curry.svg |
 
 ### Devilled & grill (1)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Devilled Chicken | `devilled_chicken.webp` | Crispy chicken tossed with onion, capsicum and chilli paste. | 13 | devilled.svg |
+| [x] | Devilled Chicken| `devilled_chicken.webp` | Crispy chicken tossed with onion, capsicum and chilli paste. | 13 | devilled.svg |
 
 ### Desserts (5)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Watalappan | `watalappan.webp` | Kithul jaggery and coconut custard with cashews. | 12 | dessert.svg |
-| [ ] | Ice Cream (2 scoops) | `ice_cream.webp` | Choice of two flavours. | 10 | dessert.svg |
+| [x] | Watalappan| `watalappan.webp` | Kithul jaggery and coconut custard with cashews. | 12 | dessert.svg |
+| [x] | Ice Cream (2 scoops)| `ice_cream.webp` | Choice of two flavours. | 10 | dessert.svg |
 | [ ] | Curd & Treacle | `curd_treacle.webp` | Buffalo curd with kithul treacle. | 5 | dessert.svg |
 | [ ] | Chocolate Brownie | `brownie.webp` | Warm brownie with ice cream. | 4 | dessert.svg |
 | [ ] | Payasam | `payasam.webp` | Sweet milk pudding with sago and cashews. | 3 | dessert.svg |
@@ -96,58 +96,58 @@ Tick a box when the design is done.
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Chicken Kottu | `chicken_kottu.webp` | Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks. | 12 | kottu.svg |
-| [ ] | Cheese Chicken Kottu | `cheese_kottu.webp` | Chicken kottu finished with melted cheese. | 8 | kottu.svg |
-| [ ] | Vegetable Kottu | `veg_kottu.webp` | Roti, cabbage, carrot and leeks chopped on the hot plate. | 5 | kottu.svg |
+| [x] | Chicken Kottu| `chicken_kottu.webp` | Chopped godamba roti tossed on the hot plate with chicken curry, egg and leeks. | 12 | kottu.svg |
+| [x] | Cheese Chicken Kottu| `cheese_kottu.webp` | Chicken kottu finished with melted cheese. | 8 | kottu.svg |
+| [x] | Vegetable Kottu| `veg_kottu.webp` | Roti, cabbage, carrot and leeks chopped on the hot plate. | 5 | kottu.svg |
 
 ### Rice & curry (5)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Chicken Rice & Curry | `chicken_rice.webp` | Rice with chicken curry, dhal, mallung and two vegetable curries. | 10 | rice_curry.svg |
-| [ ] | Fish Rice & Curry | `fish_rice.webp` | Rice with fish curry, pol sambol and vegetables. | 10 | rice_curry.svg |
-| [ ] | Vegetable Rice & Curry | `veg_rice.webp` | Rice with dhal and a selection of vegetable curries. | 8 | rice_curry.svg |
-| [ ] | Chicken Lamprais | `lamprais.webp` | Stock rice, chicken curry and sambols baked in a banana leaf. | 6 | rice_curry.svg |
-| [ ] | Vegetarian Thali | `veg_thali.webp` | Rice with sambar, rasam, vegetable curries and appalam. | 2 | rice_curry.svg |
+| [x] | Chicken Rice & Curry| `chicken_rice.webp` | Rice with chicken curry, dhal, mallung and two vegetable curries. | 10 | rice_curry.svg |
+| [x] | Fish Rice & Curry| `fish_rice.webp` | Rice with fish curry, pol sambol and vegetables. | 10 | rice_curry.svg |
+| [x] | Vegetable Rice & Curry| `veg_rice.webp` | Rice with dhal and a selection of vegetable curries. | 8 | rice_curry.svg |
+| [x] | Chicken Lamprais| `lamprais.webp` | Stock rice, chicken curry and sambols baked in a banana leaf. | 6 | rice_curry.svg |
+| [x] | Vegetarian Thali| `veg_thali.webp` | Rice with sambar, rasam, vegetable curries and appalam. | 2 | rice_curry.svg |
 
 ### Hoppers & roti (6)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Egg Hoppers (2) | `egg_hoppers.webp` | Crisp-edged hoppers with a soft egg in the centre. | 7 | hoppers.svg |
-| [ ] | Parotta (2) | `parotta.webp` | Flaky layered flatbread. | 3 | hoppers.svg |
-| [ ] | Pittu with Coconut Milk | `pittu.webp` | Steamed rice-flour and coconut pittu. | 3 | hoppers.svg |
-| [ ] | String Hopper Set | `string_hoppers.webp` | String hoppers with kiri hodi and pol sambol. | 3 | hoppers.svg |
-| [ ] | Plain Hoppers (4) | `plain_hoppers.webp` | Light, lacy rice-flour hoppers. | 1 | hoppers.svg |
-| [ ] | Pol Roti with Lunu Miris | `pol_roti.webp` | Coconut roti with onion and chilli sambol. | 1 | hoppers.svg |
+| [x] | Egg Hoppers (2)| `egg_hoppers.webp` | Crisp-edged hoppers with a soft egg in the centre. | 7 | hoppers.svg |
+| [x] | Parotta (2)| `parotta.webp` | Flaky layered flatbread. | 3 | hoppers.svg |
+| [x] | Pittu with Coconut Milk| `pittu.webp` | Steamed rice-flour and coconut pittu. | 3 | hoppers.svg |
+| [x] | String Hopper Set| `string_hoppers.webp` | String hoppers with kiri hodi and pol sambol. | 3 | hoppers.svg |
+| [x] | Plain Hoppers (4)| `plain_hoppers.webp` | Light, lacy rice-flour hoppers. | 1 | hoppers.svg |
+| [x] | Pol Roti with Lunu Miris| `pol_roti.webp` | Coconut roti with onion and chilli sambol. | 1 | hoppers.svg |
 
 ### Western (6)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Crispy Chicken Burger | `burger.webp` | Fried chicken fillet with lettuce and house sauce. | 7 | burger.svg |
-| [ ] | Beef Burger | `beef_burger.webp` | Grilled patty with cheese, pickles and sauce. | 4 | burger.svg |
-| [ ] | Chicken Pasta | `pasta.webp` | Pasta with chicken in a creamy sauce. | 4 | rice_curry.svg |
-| [ ] | Chicken Pizza | `pizza.webp` | Chicken, onion, chilli and mozzarella. | 4 | pizza.svg |
-| [ ] | Club Sandwich | `sandwich.webp` | Chicken, egg, tomato and lettuce on toast, with chips. | 4 | burger.svg |
-| [ ] | Margherita Pizza | `veg_pizza.webp` | Tomato, mozzarella and basil. | 4 | pizza.svg |
+| [x] | Crispy Chicken Burger| `burger.webp` | Fried chicken fillet with lettuce and house sauce. | 7 | burger.svg |
+| [x] | Beef Burger| `beef_burger.webp` | Grilled patty with cheese, pickles and sauce. | 4 | burger.svg |
+| [x] | Chicken Pasta| `pasta.webp` | Pasta with chicken in a creamy sauce. | 4 | rice_curry.svg |
+| [x] | Chicken Pizza| `pizza.webp` | Chicken, onion, chilli and mozzarella. | 4 | pizza.svg |
+| [x] | Club Sandwich| `sandwich.webp` | Chicken, egg, tomato and lettuce on toast, with chips. | 4 | burger.svg |
+| [x] | Margherita Pizza| `veg_pizza.webp` | Tomato, mozzarella and basil. | 4 | pizza.svg |
 
 ### Short eats (3)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | French Fries | `fries.webp` | Salted potato fries. | 7 | burger.svg |
-| [ ] | Fish Rolls (3) | `rolls.webp` | Crumbed rolls with a spiced fish filling. | 4 | dessert.svg |
-| [ ] | Vegetable Samosa (3) | `samosa.webp` | Pastry parcels with spiced vegetables. | 1 | dessert.svg |
+| [x] | French Fries| `fries.webp` | Salted potato fries. | 7 | burger.svg |
+| [x] | Fish Rolls (3)| `rolls.webp` | Crumbed rolls with a spiced fish filling. | 4 | dessert.svg |
+| [x] | Vegetable Samosa (3)| `samosa.webp` | Pastry parcels with spiced vegetables. | 1 | dessert.svg |
 
 ### Seafood (4)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Devilled Prawns | `devilled_prawns.webp` | Prawns tossed with onion, capsicum and chilli. | 6 | devilled.svg |
-| [ ] | Hot Butter Cuttlefish | `cuttlefish.webp` | Crisp cuttlefish with chilli, onion and butter. | 6 | devilled.svg |
-| [ ] | Grilled Seer Fish | `grilled_fish.webp` | Seer fish steak with salad and chips. | 3 | devilled.svg |
-| [ ] | Jaffna Crab Curry | `crab_curry.webp` | Crab cooked in a roasted spice gravy. | 3 | devilled.svg |
+| [x] | Devilled Prawns| `devilled_prawns.webp` | Prawns tossed with onion, capsicum and chilli. | 6 | devilled.svg |
+| [x] | Hot Butter Cuttlefish| `cuttlefish.webp` | Crisp cuttlefish with chilli, onion and butter. | 6 | devilled.svg |
+| [x] | Grilled Seer Fish| `grilled_fish.webp` | Seer fish steak with salad and chips. | 3 | devilled.svg |
+| [x] | Jaffna Crab Curry| `crab_curry.webp` | Crab cooked in a roasted spice gravy. | 3 | devilled.svg |
 
 ### Curries (2)
 
@@ -160,16 +160,16 @@ Tick a box when the design is done.
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Chicken Biryani | `chicken_biryani.webp` | Spiced basmati rice with chicken, fried onions and egg. | 5 | biryani.svg |
-| [ ] | Vegetable Biryani | `veg_biryani.webp` | Basmati rice cooked with vegetables and whole spices. | 4 | biryani.svg |
-| [ ] | Mutton Biryani | `mutton_biryani.webp` | Tender mutton layered with spiced basmati rice. | 2 | biryani.svg |
+| [x] | Chicken Biryani| `chicken_biryani.webp` | Spiced basmati rice with chicken, fried onions and egg. | 5 | biryani.svg |
+| [x] | Vegetable Biryani| `veg_biryani.webp` | Basmati rice cooked with vegetables and whole spices. | 4 | biryani.svg |
+| [x] | Mutton Biryani| `mutton_biryani.webp` | Tender mutton layered with spiced basmati rice. | 2 | biryani.svg |
 
 ### Dosa & South Indian (5)
 
 | Done | Dish | File name | What to show | Menus | Current placeholder |
 |---|---|---|---|---|---|
-| [ ] | Idli (4) | `idli.webp` | Steamed rice cakes with sambar and chutney. | 3 | hoppers.svg |
-| [ ] | Masala Dosa | `masala_dosa.webp` | Dosa filled with spiced potato. | 3 | hoppers.svg |
-| [ ] | Plain Dosa | `plain_dosa.webp` | Thin fermented rice and lentil crepe with sambar and chutney. | 3 | hoppers.svg |
-| [ ] | Ulundu Vadai (3) | `vadai.webp` | Crisp urad dhal fritters. | 3 | dessert.svg |
-| [ ] | Poori with Potato Masala | `poori.webp` | Puffed fried bread with potato curry. | 2 | hoppers.svg |
+| [x] | Idli (4)| `idli.webp` | Steamed rice cakes with sambar and chutney. | 3 | hoppers.svg |
+| [x] | Masala Dosa| `masala_dosa.webp` | Dosa filled with spiced potato. | 3 | hoppers.svg |
+| [x] | Plain Dosa| `plain_dosa.webp` | Thin fermented rice and lentil crepe with sambar and chutney. | 3 | hoppers.svg |
+| [x] | Ulundu Vadai (3)| `vadai.webp` | Crisp urad dhal fritters. | 3 | dessert.svg |
+| [x] | Poori with Potato Masala| `poori.webp` | Puffed fried bread with potato curry. | 2 | hoppers.svg |
