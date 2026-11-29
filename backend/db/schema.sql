@@ -44,3 +44,29 @@ CREATE TABLE IF NOT EXISTS menu_items (
 );
 
 CREATE INDEX IF NOT EXISTS menu_items_restaurant_idx ON menu_items (restaurant_id, position);
+
+-- Orders are kept when the catalog is reloaded, so they copy restaurant details instead of referencing them.
+CREATE TABLE IF NOT EXISTS orders (
+  id                text PRIMARY KEY,
+  access_token_hash text NOT NULL,
+  pay_key_hash      text NOT NULL,
+  restaurant_id     text NOT NULL,
+  restaurant_name   text NOT NULL,
+  restaurant_image  text NOT NULL,
+  eta_minutes       integer NOT NULL,
+  latitude          double precision,
+  longitude         double precision,
+  lines             jsonb NOT NULL,
+  subtotal          integer NOT NULL CHECK (subtotal > 0),
+  delivery_fee      integer NOT NULL CHECK (delivery_fee >= 0),
+  service_fee       integer NOT NULL CHECK (service_fee >= 0),
+  discount          integer NOT NULL CHECK (discount >= 0),
+  total             integer NOT NULL CHECK (total > 0),
+  promo_code        text,
+  payment_method    text NOT NULL CHECK (payment_method IN ('cash', 'online')),
+  payment_status    text NOT NULL CHECK (payment_status IN ('cod', 'pending', 'paid', 'cancelled', 'failed', 'chargedback')),
+  payment_id        text,
+  customer          jsonb NOT NULL,
+  status            text NOT NULL DEFAULT 'placed',
+  created_at        timestamptz NOT NULL DEFAULT now()
+);
