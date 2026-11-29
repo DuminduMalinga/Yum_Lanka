@@ -50,6 +50,14 @@ class FoodImage extends StatelessWidget {
         excludeFromSemantics: semanticLabel == null,
       );
     }
+    // Photos may include their background, so soften the corners.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * .14),
+      child: _photo(context),
+    );
+  }
+
+  Widget _photo(BuildContext context) {
     return Image.asset(
       asset,
       width: size,
