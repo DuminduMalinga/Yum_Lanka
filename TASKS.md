@@ -8,11 +8,11 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] Record the starting state: `flutter analyze` clean, 5 tests passing
 
 ## 2. Dataset: 25 districts
-- [ ] Research one restaurant per district, with `source_url` and a confidence level
-- [ ] Create sample menus with LKR prices, labelled as sample data
-- [ ] Write `assets/data/restaurants.json`
-- [ ] Keep category IDs separate from cuisine labels
-- [ ] Add `DATA_NOTES.md`
+- [x] Research one restaurant per district, with `source_url` and a confidence level
+- [x] Create sample menus with LKR prices, labelled as sample data
+- [x] Write `assets/data/restaurants.json`
+- [x] Keep category IDs separate from cuisine labels
+- [x] Add `DATA_NOTES.md`
 
 ## 3. Database
 - [ ] Write `backend/db/schema.sql`
