@@ -14,16 +14,30 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../state/app_state.dart';
+import 'payment_view.dart';
 
-class ConfirmationScreen extends ConsumerStatefulWidget {
+/// Waits for payment on an unpaid online order; otherwise celebrates the placed order.
+class ConfirmationScreen extends ConsumerWidget {
   const ConfirmationScreen({super.key, required this.orderId});
   final String orderId;
 
   @override
-  ConsumerState<ConfirmationScreen> createState() => _ConfirmationScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final order = ref.watch(ordersProvider).where((o) => o.id == orderId).firstOrNull;
+    if (order != null && order.awaitingPayment) return PaymentView(order: order);
+    return _PlacedView(orderId: orderId);
+  }
 }
 
-class _ConfirmationScreenState extends ConsumerState<ConfirmationScreen> with TickerProviderStateMixin {
+class _PlacedView extends ConsumerStatefulWidget {
+  const _PlacedView({required this.orderId});
+  final String orderId;
+
+  @override
+  ConsumerState<_PlacedView> createState() => _PlacedViewState();
+}
+
+class _PlacedViewState extends ConsumerState<_PlacedView> with TickerProviderStateMixin {
   late final _confetti = ConfettiController(duration: const Duration(milliseconds: 1600));
   late final _check = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
   late final _rings = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat();
