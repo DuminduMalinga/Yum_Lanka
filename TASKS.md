@@ -43,6 +43,7 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 - [x] Analyze and tests pass
 - [x] Database counts match the JSON
 - [x] Web build works against the local API
+- [x] Android emulator works against the local API
 
 ## Later
 Real login, server-side orders, addresses, favorites and pricing, status polling, API hosting, release APK.
