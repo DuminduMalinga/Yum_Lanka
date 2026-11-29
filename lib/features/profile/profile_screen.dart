@@ -185,7 +185,11 @@ class ProfileScreen extends ConsumerWidget {
                           applicationName: 'YumLanka',
                           applicationVersion: '1.0.0',
                           applicationIcon: const AppLogoMark(size: 44),
-                          applicationLegalese: 'Sri Lankan flavours, delivered hot.',
+                          applicationLegalese:
+                                'Sri Lankan flavours, delivered hot.
+
+Restaurant names come from public listings. Menus, prices, ratings '
+                                'and delivery times are sample data for demonstration.',
                         ),
                       ),
                     ],
