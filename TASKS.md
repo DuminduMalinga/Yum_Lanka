@@ -5,7 +5,7 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 ## 1. Setup
 - [x] Ignore `.env` files and `node_modules/`
 - [x] Add this task list
-- [ ] Record the `flutter analyze` and `flutter test` starting state
+- [x] Record the starting state: `flutter analyze` clean, 5 tests passing
 
 ## 2. Dataset: 25 districts
 - [ ] Research one restaurant per district, with `source_url` and a confidence level
