@@ -63,8 +63,9 @@ void main() {
 
       // Fill the cart and walk the order flow.
       final kottu = MockData.dish('ck-cheese-kottu');
-      container.read(cartProvider.notifier).add(kottu, size: kottu.sizes.first, addons: [kottu.addons.first]);
-      container.read(cartProvider.notifier).add(MockData.dish('ck-faluda'), qty: 2);
+      final kitchen = MockData.restaurant('colombo-kottu');
+      container.read(cartProvider.notifier).add(kitchen, kottu, size: kottu.sizes.first, addons: [kottu.addons.first]);
+      container.read(cartProvider.notifier).add(kitchen, MockData.dish('ck-faluda'), qty: 2);
       await visit(tester, Routes.cart);
       await visit(tester, Routes.checkout);
       final order = container.read(ordersProvider.notifier).place(cart: container.read(cartProvider), payment: PaymentMethod.cash);

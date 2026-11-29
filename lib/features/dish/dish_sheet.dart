@@ -7,7 +7,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 
@@ -75,20 +74,21 @@ Future<bool> confirmNewCartIfNeeded(BuildContext context, WidgetRef ref, Dish di
 }
 
 /// Opens the dish detail bottom sheet. Returns true if something was added.
-Future<bool> showDishSheet(BuildContext context, Dish dish) async {
+Future<bool> showDishSheet(BuildContext context, Restaurant restaurant, Dish dish) async {
   final added = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.black.withValues(alpha: .65),
-    builder: (_) => _DishSheet(dish: dish),
+    builder: (_) => _DishSheet(restaurant: restaurant, dish: dish),
   );
   return added ?? false;
 }
 
 class _DishSheet extends ConsumerStatefulWidget {
-  const _DishSheet({required this.dish});
+  const _DishSheet({required this.restaurant, required this.dish});
+  final Restaurant restaurant;
   final Dish dish;
 
   @override
@@ -118,7 +118,7 @@ class _DishSheetState extends ConsumerState<_DishSheet> {
     if (!await confirmNewCartIfNeeded(context, ref, d)) return;
     ref
         .read(cartProvider.notifier)
-        .add(d, qty: _qty, size: _size, addons: d.addons.where((a) => _addons.contains(a.id)).toList(), note: _note.text.trim());
+        .add(widget.restaurant, d, qty: _qty, size: _size, addons: d.addons.where((a) => _addons.contains(a.id)).toList(), note: _note.text.trim());
     HapticFeedback.mediumImpact();
     if (mounted) Navigator.pop(context, true);
   }
@@ -126,7 +126,7 @@ class _DishSheetState extends ConsumerState<_DishSheet> {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final restaurant = MockData.restaurant(d.restaurantId);
+    final restaurant = widget.restaurant;
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
 
     return Padding(

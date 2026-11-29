@@ -235,7 +235,7 @@ class CartItem {
 
   Map<String, Object?> toJson() => {
     'key': key,
-    'dish': dish.id,
+    'dish': dish.toJson(),
     'qty': qty,
     'size': size?.id,
     'addons': addons.map((a) => a.id).toList(),

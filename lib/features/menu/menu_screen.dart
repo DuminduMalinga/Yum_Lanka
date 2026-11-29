@@ -105,11 +105,11 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
 
   Future<void> _quickAdd(Dish d) async {
     if (d.sizes.length > 1 || d.addons.isNotEmpty) {
-      await showDishSheet(context, d);
+      await showDishSheet(context, _r, d);
       return;
     }
     if (!await confirmNewCartIfNeeded(context, ref, d)) return;
-    ref.read(cartProvider.notifier).add(d, size: d.sizes.isEmpty ? null : d.sizes.first);
+    ref.read(cartProvider.notifier).add(_r, d, size: d.sizes.isEmpty ? null : d.sizes.first);
     if (mounted) showYLSnack(context, '${d.name} added to cart');
   }
 
@@ -182,7 +182,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                 padding: const EdgeInsets.only(bottom: 10),
                                 child: DishTile(
                                   dish: _sections[s].$2[i],
-                                  onTap: () => showDishSheet(context, _sections[s].$2[i]),
+                                  onTap: () => showDishSheet(context, _r, _sections[s].$2[i]),
                                   onAdd: () => _quickAdd(_sections[s].$2[i]),
                                 ).animate(delay: (s == 0 ? 60 * i : 0).ms).fadeIn(duration: 300.ms).slideY(begin: .1, end: 0),
                               ),
@@ -326,7 +326,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                                 dish: results[i],
                                 onTap: () {
                                   Navigator.pop(sheetContext);
-                                  showDishSheet(this.context, results[i]);
+                                  showDishSheet(this.context, _r, results[i]);
                                 },
                                 onAdd: () {
                                   Navigator.pop(sheetContext);
