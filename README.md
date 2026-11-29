@@ -20,6 +20,19 @@ With live data from the API (set it up first, see [backend/README.md](backend/RE
 flutter run -d chrome --dart-define=API_URL=http://127.0.0.1:3000
 ```
 
+### Android emulator
+
+Inside an emulator, `127.0.0.1` is the emulator itself. Use `10.0.2.2` to reach the API on your computer.
+Start the API, then:
+
+```
+flutter emulators --launch Pixel_9_Pro
+flutter run -d emulator-5554 --dart-define=API_URL=http://10.0.2.2:3000
+```
+
+Use your own emulator name and id (`flutter emulators`, `flutter devices`). No Android network settings
+need changing. This setup is for the emulator only; a real phone can't use `10.0.2.2`.
+
 If the API can't be reached, the app shows an error with a Retry button. It doesn't switch to the sample data.
 
 ## How the data flows
