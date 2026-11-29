@@ -11,26 +11,100 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 import '../dish/dish_sheet.dart';
 
-class MenuScreen extends ConsumerStatefulWidget {
+/// Resolves the restaurant from the catalog, covering loading, failure and unknown ids.
+class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key, required this.restaurantId, this.heroTag});
   final String restaurantId;
   final String? heroTag;
 
   @override
-  ConsumerState<MenuScreen> createState() => _MenuScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ref
+        .watch(catalogProvider)
+        .when(
+          skipLoadingOnRefresh: false,
+          loading: () => const _MenuMessage(child: CircularProgressIndicator(color: Brand.orange)),
+          error: (_, _) => _MenuMessage(
+            child: EmptyState(
+              icon: Icons.wifi_off_rounded,
+              title: 'Couldn’t load the menu',
+              message: 'Check your connection and try again.',
+              actionLabel: 'Retry',
+              onAction: () => ref.invalidate(catalogProvider),
+            ),
+          ),
+          data: (catalog) {
+            final restaurant = catalog.restaurant(restaurantId);
+            if (restaurant == null) {
+              return _MenuMessage(
+                child: EmptyState(
+                  icon: Icons.storefront_outlined,
+                  title: 'Restaurant not found',
+                  message: 'It may no longer be listed.',
+                  actionLabel: 'Back to home',
+                  onAction: () => context.go(Routes.home),
+                ),
+              );
+            }
+            return _MenuBody(
+              // A reloaded catalog rebuilds the page with the new menu.
+              key: ObjectKey(catalog),
+              restaurant: restaurant,
+              menu: catalog.menuFor(restaurant.id),
+              heroTag: heroTag,
+            );
+          },
+        );
+  }
 }
 
-class _MenuScreenState extends ConsumerState<MenuScreen> {
+class _MenuMessage extends StatelessWidget {
+  const _MenuMessage({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Center(child: SingleChildScrollView(child: child)),
+            Positioned(
+              top: 6,
+              left: 16,
+              child: CircleIconButton(
+                icon: Icons.arrow_back_rounded,
+                tooltip: 'Back',
+                onPressed: () => context.canPop() ? context.pop() : context.go(Routes.home),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuBody extends ConsumerStatefulWidget {
+  const _MenuBody({super.key, required this.restaurant, required this.menu, this.heroTag});
+  final Restaurant restaurant;
+  final List<Dish> menu;
+  final String? heroTag;
+
+  @override
+  ConsumerState<_MenuBody> createState() => _MenuBodyState();
+}
+
+class _MenuBodyState extends ConsumerState<_MenuBody> {
   static const _expanded = 330.0;
   static const _tabsHeight = 60.0;
 
   final _scroll = ScrollController();
-  late final Restaurant _r = MockData.restaurant(widget.restaurantId);
+  Restaurant get _r => widget.restaurant;
   late final List<(String, List<Dish>)> _sections = _buildSections();
   late final _keys = [for (final _ in _sections) GlobalKey()];
   final _tabsScroll = ScrollController();
@@ -38,7 +112,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   bool _jumping = false;
 
   List<(String, List<Dish>)> _buildSections() {
-    final menu = MockData.menuFor(_r.id);
+    final menu = widget.menu;
     final popular = menu.where((d) => d.bestseller).toList();
     final names = <String>[];
     for (final d in menu) {
@@ -69,7 +143,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   }
 
   void _onScroll() {
-    if (_jumping) return;
+    if (_jumping || _sections.isEmpty) return;
     var active = 0;
     for (var i = 0; i < _sections.length; i++) {
       final o = _offsetOf(i);
@@ -165,6 +239,15 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (_sections.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 32),
+                          child: EmptyState(
+                            icon: Icons.restaurant_menu_rounded,
+                            title: 'No dishes yet',
+                            message: 'This kitchen hasn’t added its menu.',
+                          ),
+                        ),
                       for (var s = 0; s < _sections.length; s++)
                         Column(
                           key: _keys[s],
@@ -263,7 +346,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   }
 
   void _searchMenu(BuildContext context) {
-    final all = MockData.menuFor(_r.id);
+    final all = widget.menu;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
