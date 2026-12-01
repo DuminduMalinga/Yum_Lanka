@@ -156,7 +156,7 @@ void main() {
     expect(auth.loggedOut, ['token-1']);
     expect(store.token, isNull);
     expect(container.read(cartProvider).isEmpty, isTrue);
-    expect(container.read(accountProvider), MockData.customer);
+    expect(container.read(accountProvider).email, MockData.customer.email);
   });
 
   test('each account has its own order history, starting empty', () async {

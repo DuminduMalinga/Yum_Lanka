@@ -23,7 +23,12 @@ class FakeOrders implements OrderRepository {
   OrderException? failure;
 
   @override
-  Future<Order> place({required CartState cart, required PaymentMethod payment, required Customer customer}) async {
+  Future<Order> place({
+    required CartState cart,
+    required PaymentMethod payment,
+    required Customer customer,
+    String? sessionToken,
+  }) async {
     if (failure != null) throw failure!;
     return Order(
       id: 'YL-TEST0001',
@@ -44,7 +49,10 @@ class FakeOrders implements OrderRepository {
   }
 
   @override
-  Future<PaymentStatus> paymentStatus(Order order) async {
+  Future<String> paymentLink(Order order, {String? sessionToken}) async => order.checkoutUrl!;
+
+  @override
+  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken}) async {
     if (failure != null) throw failure!;
     return status;
   }
