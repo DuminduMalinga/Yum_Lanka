@@ -21,6 +21,8 @@ While a tunnel is running, **anyone with the address can reach your API**, inclu
 
 A tunnel address that changes on every run has to be registered again, so use one that stays the same.
 
+> **Lesson learned.** PayHere only accepts a root domain (`example.com`) and checks that checkout requests come from exactly that host. A subdomain such as `api.example.com` or a free tunnel address is answered with "Unauthorized payment request", even with the right secret. Each registered domain also has its own merchant secret. Serve the pay page from the registered root domain itself.
+
 ### 2. Register the domain in PayHere
 In your sandbox account: **Integrations → Add Domain/App**, enter the domain of your public address, and request approval. PayHere says this can take up to 24 hours. Then copy the **Merchant Secret** shown for that domain, and your **Merchant ID**.
 
