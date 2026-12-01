@@ -126,6 +126,10 @@ class _ResetDialogState extends ConsumerState<_ResetDialog> {
                 onSubmitted: (_) => _reset(),
                 decoration: const InputDecoration(labelText: 'New password'),
               ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(onPressed: _busy ? null : _send, child: const Text('Send the code again')),
+              ),
             ],
             if (_error != null) ...[
               const SizedBox(height: 12),
@@ -139,7 +143,6 @@ class _ResetDialogState extends ConsumerState<_ResetDialog> {
       ),
       actions: [
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context, false), child: const Text('Cancel')),
-        if (_sent) TextButton(onPressed: _busy ? null : _send, child: const Text('Send again')),
         TextButton(
           onPressed: _busy ? null : (_sent ? _reset : _send),
           child: Text(_busy ? 'Please wait…' : (_sent ? 'Reset password' : 'Send code')),
@@ -234,19 +237,20 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
               onSubmitted: (_) => _confirm(),
               decoration: const InputDecoration(labelText: '6-digit code'),
             ),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(onPressed: _busy ? null : _send, child: const Text('Send the code again')),
+            ),
+            if (_error != null)
               Semantics(
                 liveRegion: true,
                 child: Text(_error!, style: AppText.body(13, weight: FontWeight.w600, color: Brand.dangerText)),
               ),
-            ],
           ],
         ),
       ),
       actions: [
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context, false), child: const Text('Later')),
-        TextButton(onPressed: _busy ? null : _send, child: const Text('Send again')),
         TextButton(onPressed: _busy ? null : _confirm, child: Text(_busy ? 'Please wait…' : 'Confirm')),
       ],
     );
