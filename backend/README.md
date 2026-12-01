@@ -58,3 +58,7 @@ Passwords are hashed with scrypt. Sessions last 30 days and only a hash of each 
 It listens on `127.0.0.1` by default and allows browser requests only from localhost.
 
 Restaurant names come from public listings. Menus and prices are invented sample data (see [DATA_NOTES.md](../DATA_NOTES.md)).
+
+## Hosting on Vercel
+
+The API also runs as a Vercel function (`api/index.js`, with `vercel.json` sending every path to it). Create a Vercel project from this repo with **Root Directory** `backend`, and set the same variables as `.env` in the project settings (`DATABASE_URL`, `GOOGLE_CLIENT_ID`, `ADMIN_TOKEN`, `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PUBLIC_URL`, `TRUST_PROXY=1`). Rate limits are kept in memory per function instance, so they are weaker there than on one long-running server.
