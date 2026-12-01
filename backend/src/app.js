@@ -1,4 +1,5 @@
 import express from 'express';
+import { AuthError, authRoutes } from './auth.js';
 import { findRestaurant, fullCatalog, listRestaurants } from './catalog.js';
 import { orderRoutes } from './orders.js';
 import { OrderError } from './pricing.js';
@@ -48,13 +49,14 @@ export function createApp(db, { logError = console.error, payhere = null } = {})
     res.json(restaurant);
   });
 
+  app.use(authRoutes(db));
   app.use(orderRoutes(db, payhere));
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 
   // Database details stay in the server log, never in the response.
   app.use((err, req, res, next) => {
-    if (err instanceof OrderError) return res.status(err.status).json({ error: err.message });
+    if (err instanceof OrderError || err instanceof AuthError) return res.status(err.status).json({ error: err.message });
     // Body parser errors, such as bad JSON or a body that is too large.
     if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'The request could not be read' });
     logError(err);

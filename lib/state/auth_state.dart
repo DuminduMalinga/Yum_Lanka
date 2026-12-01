@@ -1,0 +1,126 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/auth_repository.dart';
+import '../data/mock_data.dart';
+import '../data/models.dart';
+import 'app_state.dart';
+
+/// Null without an API: the app then runs in demo mode with no accounts.
+final authRepositoryProvider = Provider<AuthRepository?>((ref) {
+  if (apiUrl.isEmpty) return null;
+  final repository = ApiAuthRepository(apiUrl);
+  ref.onDispose(repository.close);
+  return repository;
+});
+
+final tokenStoreProvider = Provider<TokenStore>((ref) => const SecureTokenStore());
+
+/// The saved token, read before the app starts. Overridden in `main()`.
+final initialTokenProvider = Provider<String?>((ref) => null);
+
+/// The signed-in user, or null.
+class AuthNotifier extends Notifier<User?> {
+  static const _userKey = 'user';
+  String? _token;
+
+  @override
+  User? build() {
+    _token = ref.read(initialTokenProvider);
+    final saved = ref.read(prefsProvider).getString(_userKey);
+    if (ref.watch(authRepositoryProvider) == null || _token == null || saved == null) return null;
+    try {
+      final user = User.fromJson(jsonDecode(saved) as Map<String, dynamic>);
+      // Show the saved user at once, then confirm the session is still valid.
+      scheduleMicrotask(verify);
+      return user;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Signs out if the server says the session has ended. Being offline changes nothing.
+  Future<void> verify() async {
+    final token = _token;
+    final repository = ref.read(authRepositoryProvider);
+    if (token == null || repository == null) return;
+    try {
+      final user = await repository.currentUser(token);
+      if (ref.mounted && _token == token) _remember(user);
+    } on AuthException catch (e) {
+      if (e.unauthorized && ref.mounted && _token == token) await _forget();
+    }
+  }
+
+  Future<void> signUp({required String name, required String email, required String phone, required String password}) async {
+    final repository = ref.read(authRepositoryProvider)!;
+    await _start(await repository.signUp(name: name, email: email, phone: phone, password: password));
+  }
+
+  Future<void> logIn({required String email, required String password}) async {
+    await _start(await ref.read(authRepositoryProvider)!.logIn(email: email, password: password));
+  }
+
+  Future<void> logOut() async {
+    final token = _token;
+    final repository = ref.read(authRepositoryProvider);
+    await _forget();
+    if (token == null || repository == null) return;
+    try {
+      await repository.logOut(token);
+    } catch (_) {
+      // Offline: this device has forgotten the token; the server session expires on its own.
+    }
+  }
+
+  Future<void> _start(AuthSession session) async {
+    _token = session.token;
+    try {
+      await ref.read(tokenStoreProvider).write(session.token);
+    } catch (_) {
+      // Secure storage can be unavailable; the user then logs in again next launch.
+    }
+    _remember(session.user);
+    ref.read(settingsProvider.notifier).finishOnboarding();
+  }
+
+  void _remember(User user) {
+    ref.read(prefsProvider).setString(_userKey, jsonEncode(user.toJson()));
+    state = user;
+  }
+
+  Future<void> _forget() async {
+    _token = null;
+    ref.read(prefsProvider).remove(_userKey);
+    // The next person to use this device must not inherit the cart.
+    ref.read(cartProvider.notifier).clear();
+    state = null;
+    try {
+      await ref.read(tokenStoreProvider).delete();
+    } catch (_) {}
+  }
+}
+
+final authProvider = NotifierProvider<AuthNotifier, User?>(AuthNotifier.new);
+
+final signedInProvider = Provider<bool>(
+  (ref) => ref.watch(authRepositoryProvider) == null
+      ? ref.watch(settingsProvider.select((s) => s.loggedIn))
+      : ref.watch(authProvider) != null,
+);
+
+/// Contact details shown in the app and sent with orders. Demo mode uses placeholders.
+/// The delivery address stays a placeholder until saved addresses are built.
+final accountProvider = Provider<Customer>((ref) {
+  final user = ref.watch(authProvider);
+  if (user == null) return MockData.customer;
+  return Customer(
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    address: MockData.homeAddress,
+    city: MockData.customer.city,
+  );
+});

@@ -16,6 +16,7 @@ import '../../core/widgets/district_picker.dart';
 import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
+import '../../state/auth_state.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -126,7 +127,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Ayubowan, ${MockData.userName}', style: AppText.body(15, color: c.textSecondary)),
+                          Text('Ayubowan, ${ref.watch(accountProvider).name.split(' ').first}', style: AppText.body(15, color: c.textSecondary)),
                           const SizedBox(height: 4),
                           Text.rich(
                             TextSpan(

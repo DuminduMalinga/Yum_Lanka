@@ -7,8 +7,8 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
-import '../../data/mock_data.dart';
 import '../../state/app_state.dart';
+import '../../state/auth_state.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -33,12 +33,15 @@ class ProfileScreen extends ConsumerWidget {
     );
     if (ok != true || !context.mounted) return;
     ref.read(settingsProvider.notifier).logOut();
+    await ref.read(authProvider.notifier).logOut();
+    if (!context.mounted) return;
     context.go(Routes.login);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.c;
+    final account = ref.watch(accountProvider);
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     final orderCount = ref.watch(ordersProvider).length;
     final favCount = ref.watch(favoritesProvider).length;
@@ -76,7 +79,7 @@ class ProfileScreen extends ConsumerWidget {
                             shape: BoxShape.circle,
                             border: Border.all(color: c.surface, width: 3),
                           ),
-                          child: Text(MockData.userName[0], style: AppText.heading(24, color: context.c.accent)),
+                          child: Text(account.name.characters.first.toUpperCase(), style: AppText.heading(24, color: context.c.accent)),
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -84,11 +87,11 @@ class ProfileScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(MockData.userName, style: AppText.heading(18, weight: FontWeight.w600)),
+                            Text(account.name, style: AppText.heading(18, weight: FontWeight.w600)),
                             const SizedBox(height: 3),
-                            Text(MockData.userEmail, style: AppText.body(13, color: c.textSecondary)),
+                            Text(account.email, style: AppText.body(13, color: c.textSecondary)),
                             const SizedBox(height: 3),
-                            Text(MockData.userPhone, style: AppText.body(13, color: c.textSecondary)),
+                            Text(account.phone, style: AppText.body(13, color: c.textSecondary)),
                           ],
                         ),
                       ),

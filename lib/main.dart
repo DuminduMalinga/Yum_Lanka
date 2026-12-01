@@ -5,12 +5,25 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'data/auth_repository.dart';
 import 'state/app_state.dart';
+import 'state/auth_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  runApp(ProviderScope(overrides: [prefsProvider.overrideWithValue(prefs)], child: const YumLankaApp()));
+  String? token;
+  try {
+    token = await const SecureTokenStore().read();
+  } catch (_) {
+    // For example, storage restored from another device's backup. Ask the user to log in again.
+  }
+  runApp(
+    ProviderScope(
+      overrides: [prefsProvider.overrideWithValue(prefs), initialTokenProvider.overrideWithValue(token)],
+      child: const YumLankaApp(),
+    ),
+  );
 }
 
 class YumLankaApp extends ConsumerWidget {
@@ -18,6 +31,10 @@ class YumLankaApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Logging out, or a session that has expired, returns to the login screen.
+    ref.listen(authProvider, (previous, next) {
+      if (previous != null && next == null) appRouter.go(Routes.login);
+    });
     final dark = ref.watch(settingsProvider.select((s) => s.darkMode));
     SystemChrome.setSystemUIOverlayStyle(dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark);
     return MaterialApp.router(

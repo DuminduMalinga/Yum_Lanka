@@ -12,6 +12,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
+import '../../state/auth_state.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -35,7 +36,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     _left = true;
     _timer?.cancel();
     final s = ref.read(settingsProvider);
-    context.go(s.loggedIn ? Routes.home : (s.onboardingSeen ? Routes.login : Routes.onboarding));
+    context.go(ref.read(signedInProvider) ? Routes.home : (s.onboardingSeen ? Routes.login : Routes.onboarding));
   }
 
   @override

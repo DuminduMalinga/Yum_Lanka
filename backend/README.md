@@ -20,7 +20,17 @@ npm test                  # runs without a database
 | GET | `/catalog` | Every restaurant with its menu (used by the app) |
 | GET | `/restaurants?district=Kandy` | Restaurants without menus; `district` is optional |
 | GET | `/restaurants/:id` | One restaurant with its menu, or 404 |
+| POST | `/auth/signup` | `{ name, email, phone, password }` → `{ token, user }` |
+| POST | `/auth/login` | `{ email, password }` → `{ token, user }` |
+| GET | `/auth/me` | The user for `Authorization: Bearer <token>` |
+| POST | `/auth/logout` | Ends that session |
+| POST | `/orders` | Prices and saves an order |
+| GET | `/orders/:id` | One order, for the holder of its order token |
 
-The API is read-only and has no authentication yet. It listens on `127.0.0.1` by default and allows browser requests only from localhost.
+Run `npm run db:tables` to create any missing tables without touching existing data. For payment routes see [PAYHERE_SETUP.md](../PAYHERE_SETUP.md).
+
+Passwords are hashed with scrypt. Sessions last 30 days and only a hash of each token is stored. Login and sign-up attempts are limited in memory, which works for a single server. Behind a hosting proxy, set Express's `trust proxy` so the limit sees real addresses.
+
+It listens on `127.0.0.1` by default and allows browser requests only from localhost.
 
 Restaurant names come from public listings. Menus and prices are invented sample data (see [DATA_NOTES.md](../DATA_NOTES.md)).

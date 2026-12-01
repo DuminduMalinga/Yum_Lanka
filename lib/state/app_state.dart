@@ -12,6 +12,7 @@ import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../data/order_repository.dart';
 import '../data/sample_orders.dart';
+import 'auth_state.dart';
 
 /// Overridden in `main()` with the loaded instance.
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider not overridden'));
@@ -305,17 +306,22 @@ final openUrlProvider = Provider<Future<bool> Function(Uri)>(
 );
 
 class OrdersNotifier extends Notifier<List<Order>> {
-  static const _key = 'orders';
+  /// Each account keeps its own history on this device.
+  late String _key;
   SharedPreferences get _p => ref.read(prefsProvider);
 
   @override
   List<Order> build() {
+    final userId = ref.watch(authProvider.select((user) => user?.id));
+    _key = userId == null ? 'orders' : 'orders:$userId';
+    // Sample history is for demo mode only; a new account starts empty.
+    List<Order> fallback() => userId == null ? sampleOrders() : [];
     final raw = _p.getString(_key);
-    if (raw == null) return sampleOrders();
+    if (raw == null) return fallback();
     try {
       return [for (final o in jsonDecode(raw) as List) Order.fromJson(o as Map<String, dynamic>)];
     } catch (_) {
-      return sampleOrders();
+      return fallback();
     }
   }
 
@@ -334,7 +340,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
       ref.read(cartProvider.notifier).clear();
       return order;
     }
-    final order = await repository.place(cart: cart, payment: payment, customer: MockData.customer);
+    final order = await repository.place(cart: cart, payment: payment, customer: ref.read(accountProvider));
     _set([order, ...state]);
     if (payment == PaymentMethod.cash) ref.read(cartProvider.notifier).clear();
     return order;
