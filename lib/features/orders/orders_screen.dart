@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,9 +30,16 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
     if (!await ref.read(ordersProvider.notifier).sync() && mounted) _warn('Couldn’t refresh your orders');
   }
 
+  Timer? _refresher;
+
   @override
   void initState() {
     super.initState();
+    // Keep active orders up to date while this tab is open.
+    _refresher = Timer.periodic(const Duration(seconds: 10), (_) {
+      final notifier = ref.read(ordersProvider.notifier);
+      if (notifier.followsServer && ref.read(ordersProvider).any((o) => o.status.isActive)) notifier.sync();
+    });
     // Pick up orders placed on another device since the app started.
     Future.microtask(() {
       if (mounted) ref.read(ordersProvider.notifier).sync();
@@ -40,6 +49,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
 
   @override
   void dispose() {
+    _refresher?.cancel();
     _tabs.dispose();
     super.dispose();
   }
