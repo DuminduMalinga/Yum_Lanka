@@ -7,8 +7,13 @@ import 'models.dart';
 
 /// A message that can be shown to the customer.
 class OrderException implements Exception {
-  const OrderException(this.message);
+  const OrderException(this.message, {this.code});
   final String message;
+
+  /// Set by the server for problems the app can act on; `cart_outdated` means prices or dishes changed.
+  final String? code;
+
+  bool get cartOutdated => code == 'cart_outdated';
 
   @override
   String toString() => message;
@@ -22,6 +27,7 @@ abstract interface class OrderRepository {
     required PaymentMethod payment,
     required Customer customer,
     String? sessionToken,
+    DateTime? scheduledFor,
   });
   Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken});
 
@@ -44,6 +50,7 @@ class ApiOrderRepository implements OrderRepository {
     required PaymentMethod payment,
     required Customer customer,
     String? sessionToken,
+    DateTime? scheduledFor,
   }) async {
     // Only ids and quantities are sent. The server sets every price; the expected total
     // lets it refuse the order if the customer was shown a different amount.
@@ -59,6 +66,7 @@ class ApiOrderRepository implements OrderRepository {
           'paymentMethod': payment.name,
           'promoCode': cart.promoCode,
           'expectedTotal': cart.total,
+          if (scheduledFor != null) 'scheduledFor': scheduledFor.toUtc().toIso8601String(),
           'customer': customer.toJson(),
           'items': [
             for (final i in cart.items)
@@ -117,7 +125,11 @@ class ApiOrderRepository implements OrderRepository {
     }
     if (response.statusCode == expected && decoded is Map<String, dynamic>) return decoded;
     final message = decoded is Map ? decoded['error'] : null;
-    throw OrderException(message is String ? message : 'The server answered with ${response.statusCode}');
+    final code = decoded is Map ? decoded['code'] : null;
+    throw OrderException(
+      message is String ? message : 'The server answered with ${response.statusCode}',
+      code: code is String ? code : null,
+    );
   }
 
   void close() => _client.close();

@@ -315,6 +315,7 @@ class Order {
     this.paymentStatus = PaymentStatus.cod,
     this.accessToken,
     this.checkoutUrl,
+    this.scheduledFor,
   });
 
   /// Reads both the server's order and the copy saved on this device.
@@ -335,6 +336,10 @@ class Order {
     address: json['address'] as String,
     accessToken: json['accessToken'] as String?,
     checkoutUrl: json['checkoutUrl'] as String?,
+    scheduledFor: switch (json['scheduledFor']) {
+      final String time => DateTime.parse(time).toLocal(),
+      _ => null,
+    },
   );
 
   final String id;
@@ -360,6 +365,9 @@ class Order {
   /// The server page that sends the customer to PayHere.
   final String? checkoutUrl;
 
+  /// When the customer asked for delivery, or null for as soon as possible.
+  final DateTime? scheduledFor;
+
   /// An online order isn't confirmed until the server says it is paid. Demo orders never wait:
   /// their status stays [PaymentStatus.cod].
   bool get awaitingPayment =>
@@ -382,6 +390,7 @@ class Order {
     'address': address,
     'accessToken': accessToken,
     'checkoutUrl': checkoutUrl,
+    'scheduledFor': scheduledFor?.toUtc().toIso8601String(),
   };
 
   String get etaLabel => '${etaMinutes - 5}–${etaMinutes + 5} min';
@@ -392,6 +401,7 @@ class Order {
     paymentStatus: paymentStatus ?? this.paymentStatus,
     accessToken: accessToken,
     checkoutUrl: checkoutUrl,
+    scheduledFor: scheduledFor,
     id: id,
     restaurantId: restaurantId,
     restaurantName: restaurantName,
