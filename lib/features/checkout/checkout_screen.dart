@@ -8,10 +8,12 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/phone_dialog.dart';
 import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../data/order_repository.dart';
 import '../../state/app_state.dart';
+import '../../state/auth_state.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -51,6 +53,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   Future<void> _place() async {
     final cart = ref.read(cartProvider);
     if (cart.isEmpty) return;
+    // An account made with Google has no phone number until the user adds one.
+    if (ref.read(authProvider)?.phone.isEmpty ?? false) {
+      if (!await askForPhone(context) || !mounted) return;
+    }
     setState(() => _placing = true);
     HapticFeedback.mediumImpact();
     try {

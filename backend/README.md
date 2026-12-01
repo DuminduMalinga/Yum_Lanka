@@ -22,6 +22,8 @@ npm test                  # runs without a database
 | GET | `/restaurants/:id` | One restaurant with its menu, or 404 |
 | POST | `/auth/signup` | `{ name, email, phone, password }` → `{ token, user }` |
 | POST | `/auth/login` | `{ email, password }` → `{ token, user }` |
+| POST | `/auth/google` | `{ idToken }` → `{ token, user }` ([setup](../GOOGLE_SIGNIN_SETUP.md)) |
+| PATCH | `/auth/me` | `{ phone }` → `{ user }` |
 | GET | `/auth/me` | The user for `Authorization: Bearer <token>` |
 | POST | `/auth/logout` | Ends that session |
 | POST | `/orders` | Prices and saves an order |

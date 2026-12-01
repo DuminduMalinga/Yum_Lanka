@@ -57,6 +57,6 @@ cd backend && npm test
 
 ## Not built yet
 
-With the API, sign-up and login are real: passwords are stored hashed, and the session token is kept in the device's secure storage. Without it the app runs in demo mode with no accounts. Google and phone sign-in, password reset and email verification aren't built. Favorites and saved addresses aren't stored per account yet.
+With the API, sign-up and login are real: passwords are stored hashed, and the session token is kept in the device's secure storage. Without it the app runs in demo mode with no accounts. Google sign-in (Android, without Firebase) is built; to turn it on, follow [GOOGLE_SIGNIN_SETUP.md](GOOGLE_SIGNIN_SETUP.md). Phone sign-in, password reset and email verification aren't built. Favorites and saved addresses aren't stored per account yet.
 
 Delivery tracking is simulated. Payments use PayHere's sandbox only. With the API, orders are priced and saved on the server; without it they stay on the device. See [TASKS.md](TASKS.md).

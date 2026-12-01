@@ -86,3 +86,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id    text NOT NULL REFERENCES users (id) ON DELETE CASCADE,
   expires_at timestamptz NOT NULL
 );
+
+-- Google accounts have no password, and no phone until the user adds one.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub text UNIQUE;
+ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;

@@ -40,7 +40,9 @@ class AuthException implements Exception {
 abstract interface class AuthRepository {
   Future<AuthSession> signUp({required String name, required String email, required String phone, required String password});
   Future<AuthSession> logIn({required String email, required String password});
+  Future<AuthSession> google(String idToken);
   Future<User> currentUser(String token);
+  Future<User> updatePhone(String token, String phone);
   Future<void> logOut(String token);
 }
 
@@ -60,6 +62,21 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<AuthSession> logIn({required String email, required String password}) =>
       _session('/auth/login', {'email': email, 'password': password});
+
+  @override
+  Future<AuthSession> google(String idToken) => _session('/auth/google', {'idToken': idToken});
+
+  @override
+  Future<User> updatePhone(String token, String phone) async {
+    final body = await _send(
+      () => _client.patch(
+        Uri.parse('$_base/auth/me'),
+        headers: {..._bearer(token), 'Content-Type': 'application/json'},
+        body: jsonEncode({'phone': phone}),
+      ),
+    );
+    return User.fromJson(body['user'] as Map<String, dynamic>);
+  }
 
   @override
   Future<User> currentUser(String token) async {

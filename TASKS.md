@@ -53,7 +53,8 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Hashed passwords and rate limiting
 - [x] App login with the token in secure storage
 - [x] Check sign-up, restart, logout and a wrong password on the emulator
-- [ ] Google sign-in without Firebase
+- [x] Google sign-in code without Firebase (Android), with phone entry
+- [ ] Create the Google OAuth clients and sign in with a real account
 - [ ] Saved addresses, favorites and order history per account on the server
 - [ ] Password reset and email verification
 
