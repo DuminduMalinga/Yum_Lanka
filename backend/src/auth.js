@@ -2,6 +2,7 @@
 // so logging out (deleting the row) really ends it.
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
+import { sendCode } from './codes.js';
 import { ownsEmail } from './google.js';
 import { hashPassword, verifyPassword } from './passwords.js';
 import { bearerToken as bearer, findSessionUser, sha256 } from './session.js';
@@ -21,13 +22,13 @@ function field(value, name, { min = 1, max }) {
   return text;
 }
 
-function readEmail(value) {
+export function readEmail(value) {
   const email = field(value, 'Email', { max: 100 }).toLowerCase();
   if (!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email)) throw new AuthError('Email is not valid');
   return email;
 }
 
-function readPassword(value) {
+export function readPassword(value) {
   // Not trimmed: spaces are part of a password.
   if (typeof value !== 'string' || value.length < 8 || value.length > 128) {
     throw new AuthError('Password must be 8 to 128 characters');
@@ -60,9 +61,9 @@ export function createLimiter({ limit = 10, windowMs = 15 * 60 * 1000, now = Dat
   };
 }
 
-const publicUser = ({ id, name, email, phone }) => ({ id, name, email, phone });
+const publicUser = ({ id, name, email, phone, emailVerified }) => ({ id, name, email, phone, emailVerified: Boolean(emailVerified) });
 
-export function authRoutes(db, { limiter = createLimiter(), google = null } = {}) {
+export function authRoutes(db, { limiter = createLimiter(), google = null, mailer = null, logError = console.error } = {}) {
   const router = express.Router();
   const json = express.json({ limit: '4kb' });
   // Compared against when the email is unknown, so both failures take about as long.
@@ -96,14 +97,16 @@ export function authRoutes(db, { limiter = createLimiter(), google = null } = {}
       if (err.code === '23505') throw new AuthError('An account with this email already exists', 409);
       throw err;
     }
-    res.status(201).set('Cache-Control', 'no-store').json({ token: await startSession(user.id), user });
+    // Best effort: the account exists either way, and the app can ask for the code again.
+    if (mailer) await sendCode(db, mailer, user, 'verify').catch((err) => logError('Could not send a confirmation code:', err.message));
+    res.status(201).set('Cache-Control', 'no-store').json({ token: await startSession(user.id), user: { ...user, emailVerified: false } });
   });
 
   router.post('/auth/login', json, async (req, res) => {
     const email = readEmail(req.body?.email);
     const password = readPassword(req.body?.password);
     allow(`login ${req.ip} ${email}`);
-    const { rows } = await db.query('SELECT id, name, email, phone, password_hash AS "passwordHash" FROM users WHERE email = $1', [email]);
+    const { rows } = await db.query('SELECT id, name, email, phone, email_verified AS "emailVerified", password_hash AS "passwordHash" FROM users WHERE email = $1', [email]);
     const correct = await verifyPassword(password, rows[0]?.passwordHash ?? (await decoy));
     // One message for both cases, so login doesn't reveal which emails have accounts.
     if (!rows[0] || !correct) throw new AuthError('Email or password is incorrect', 401);
@@ -113,11 +116,11 @@ export function authRoutes(db, { limiter = createLimiter(), google = null } = {}
   /** Finds, links or creates the account for a verified Google identity. */
   async function googleUser(claims) {
     const email = claims.email.toLowerCase();
-    const byGoogle = await db.query('SELECT id, name, email, phone FROM users WHERE google_sub = $1', [claims.sub]);
+    const byGoogle = await db.query('SELECT id, name, email, phone, email_verified AS "emailVerified" FROM users WHERE google_sub = $1', [claims.sub]);
     if (byGoogle.rows[0]) return byGoogle.rows[0];
 
     const byEmail = await db.query(
-      'SELECT id, name, email, phone, google_sub AS "googleSub" FROM users WHERE email = $1', [email]);
+      'SELECT id, name, email, phone, email_verified AS "emailVerified", google_sub AS "googleSub" FROM users WHERE email = $1', [email]);
     const existing = byEmail.rows[0];
     if (existing) {
       if (existing.googleSub || !ownsEmail(claims)) {
@@ -125,15 +128,15 @@ export function authRoutes(db, { limiter = createLimiter(), google = null } = {}
       }
       // Email sign-up doesn't prove who owns an address, so someone else may have set that
       // password. Google just proved ownership: remove it and end every session made with it.
-      await db.query("UPDATE users SET google_sub = $2, password_hash = NULL, phone = '' WHERE id = $1", [existing.id, claims.sub]);
+      await db.query("UPDATE users SET google_sub = $2, password_hash = NULL, phone = '', email_verified = true WHERE id = $1", [existing.id, claims.sub]);
       await db.query('DELETE FROM sessions WHERE user_id = $1', [existing.id]);
-      return { ...existing, phone: '' };
+      return { ...existing, phone: '', emailVerified: true };
     }
 
     const user = { id: randomUUID(), name: cleanName(claims.name || email.split('@')[0]).slice(0, 100), email, phone: '' };
-    await db.query('INSERT INTO users (id, name, email, phone, google_sub) VALUES ($1, $2, $3, $4, $5)',
+    await db.query('INSERT INTO users (id, name, email, phone, google_sub, email_verified) VALUES ($1, $2, $3, $4, $5, true)',
       [user.id, user.name, user.email, user.phone, claims.sub]);
-    return user;
+    return { ...user, emailVerified: true };
   }
 
   router.post('/auth/google', express.json({ limit: '8kb' }), async (req, res) => {

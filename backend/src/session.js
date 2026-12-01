@@ -9,7 +9,7 @@ export const bearerToken = (req) => req.get('authorization')?.match(/^Bearer (\S
 export async function findSessionUser(db, token) {
   if (!token) return null;
   const { rows } = await db.query(
-    `SELECT u.id, u.name, u.email, u.phone FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.name, u.email, u.phone, u.email_verified AS "emailVerified" FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [sha256(token)],
   );
