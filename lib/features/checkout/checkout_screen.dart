@@ -7,13 +7,14 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
+import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/phone_dialog.dart';
-import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../data/order_repository.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
+import '../../state/saved_state.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -57,6 +58,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     if (ref.read(authProvider)?.phone.isEmpty ?? false) {
       if (!await askForPhone(context) || !mounted) return;
     }
+    if (ref.read(selectedAddressProvider) == null) {
+      if (!await showAddressForm(context) || !mounted) return;
+    }
     setState(() => _placing = true);
     HapticFeedback.mediumImpact();
     try {
@@ -79,6 +83,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final c = context.c;
     final cart = ref.watch(cartProvider);
     final onlineAvailable = ref.watch(orderRepositoryProvider) != null;
+    final address = ref.watch(selectedAddressProvider);
     if (cart.isEmpty && !_placing) {
       return Scaffold(
         body: SafeArea(
@@ -118,11 +123,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
                     children: [
                       // Address
-                      _SectionHeader(
-                        'Delivery address',
-                        action: '+ Add new',
-                        onAction: () => showYLSnack(context, 'Adding addresses is coming soon', icon: Icons.info_outline_rounded),
-                      ),
+                      _SectionHeader('Delivery address', action: '+ Add new', onAction: () => showAddressForm(context)),
                       CardBox(
                         child: Row(
                           children: [
@@ -133,25 +134,27 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                 color: Brand.orange.withValues(alpha: .14),
                                 borderRadius: BorderRadius.circular(14),
                               ),
-                              child: Icon(Icons.home_outlined, color: context.c.accent),
+                              child: Icon(addressIcon(address?.label ?? ''), color: context.c.accent),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Home', style: AppText.body(15, weight: FontWeight.w600)),
+                                  Text(address?.label ?? 'No address yet', style: AppText.body(15, weight: FontWeight.w600)),
                                   const SizedBox(height: 2),
-                                  Text(MockData.homeAddress, style: AppText.body(13, color: c.textSecondary, height: 1.4)),
+                                  Text(
+                                    address == null ? 'Add where the food should go' : '${address.line}, ${address.city}',
+                                    style: AppText.body(13, color: c.textSecondary, height: 1.4),
+                                  ),
                                 ],
                               ),
                             ),
                             OutlinePill(
-                              label: 'Change',
+                              label: address == null ? 'Add' : 'Change',
                               height: 36,
                               fontSize: 13,
-                              onPressed: () =>
-                                  showYLSnack(context, 'Only one saved address for now', icon: Icons.info_outline_rounded),
+                              onPressed: () => address == null ? showAddressForm(context) : showAddressSheet(context),
                             ),
                           ],
                         ),
