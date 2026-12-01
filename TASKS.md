@@ -73,5 +73,6 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Remove card fields from the app; add a payment screen
 - [x] Keep orders after restart
 - [x] Check the flow on the emulator with a locally signed notification
-- [ ] Register a public domain in PayHere and add the merchant settings to `backend/.env`
+- [x] API runs on Vercel (free), reachable at a subdomain of a domain we own
+- [ ] Go live: give the API a domain whose root PayHere can match exactly (a subdomain is rejected), register it, set its merchant secret in the host's settings
 - [ ] Pay with a sandbox test card and confirm PayHere notifies the server
