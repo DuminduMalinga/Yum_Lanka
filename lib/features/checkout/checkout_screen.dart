@@ -51,9 +51,27 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     }
   }
 
+  /// The chosen time today, or null for as soon as possible.
+  DateTime? get _scheduledFor {
+    final t = _scheduled;
+    if (_asap || t == null) return null;
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, t.hour, t.minute);
+  }
+
   Future<void> _place() async {
     final cart = ref.read(cartProvider);
     if (cart.isEmpty) return;
+    final when = _scheduledFor;
+    if (when != null && when.isBefore(DateTime.now().add(const Duration(minutes: 20)))) {
+      showYLSnack(
+        context,
+        'Pick a delivery time at least 20 minutes from now',
+        icon: Icons.schedule_rounded,
+        iconColor: Brand.dangerText,
+      );
+      return;
+    }
     // An account made with Google has no phone number until the user adds one.
     if (ref.read(authProvider)?.phone.isEmpty ?? false) {
       if (!await askForPhone(context) || !mounted) return;
@@ -64,9 +82,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     setState(() => _placing = true);
     HapticFeedback.mediumImpact();
     try {
-      final order = await ref.read(ordersProvider.notifier).submit(cart: cart, payment: _pay);
+      final order = await ref.read(ordersProvider.notifier).submit(cart: cart, payment: _pay, scheduledFor: when);
       if (mounted) context.go(Routes.confirmed(order.id));
     } catch (e) {
+      // Prices or dishes changed: reload the menu, which also updates the cart.
+      if (e is OrderException && e.cartOutdated) {
+        ref.invalidate(catalogProvider);
+        await ref.read(catalogProvider.future).then((_) {}, onError: (_) {});
+      }
       if (!mounted) return;
       setState(() => _placing = false);
       showYLSnack(
@@ -217,7 +240,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                           Text('Order summary', style: AppText.body(15, weight: FontWeight.w600)),
                                           const SizedBox(height: 2),
                                           Text(
-                                            '${cart.count} items · ${r?.name ?? ''}',
+                                            '${itemCount(cart.count)} · ${r?.name ?? ''}',
                                             style: AppText.body(12, color: c.textMuted),
                                           ),
                                         ],

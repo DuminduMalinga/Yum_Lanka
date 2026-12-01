@@ -10,6 +10,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/format.dart';
 import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
@@ -115,7 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(width: 10),
                           CircleIconButton(
                             icon: Icons.shopping_bag_outlined,
-                            tooltip: cartCount == 0 ? 'Cart, empty' : 'Cart, $cartCount items',
+                            tooltip: cartCount == 0 ? 'Cart, empty' : 'Cart, ${itemCount(cartCount)}',
                             filled: true,
                             badge: cartCount > 0 ? CountBadge(cartCount) : null,
                             onPressed: () => context.push(Routes.cart),
@@ -247,7 +248,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: _SectionTitle(
                       title: 'Featured kitchens',
                       action: 'See all',
-                      onAction: () => context.push(Routes.restaurants),
+                      onAction: () => context.push(_cat == 'all' ? Routes.restaurants : '${Routes.restaurants}?cat=$_cat'),
                     ),
                   ),
                   SliverToBoxAdapter(

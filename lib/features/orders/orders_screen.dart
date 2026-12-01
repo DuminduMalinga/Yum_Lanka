@@ -84,7 +84,10 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
     if (!mounted) return;
     final added = ref.read(cartProvider.notifier).reorder(o, catalog);
     final missing = o.itemCount - added;
-    showYLSnack(context, missing == 0 ? 'Added $added items to your cart' : 'Added $added items · $missing no longer available');
+    showYLSnack(
+      context,
+      missing == 0 ? 'Added ${itemCount(added)} to your cart' : 'Added ${itemCount(added)} · $missing no longer available',
+    );
     context.push(Routes.cart);
   }
 
@@ -349,7 +352,7 @@ class _OrderCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text('Delivered to ${order.address}', style: AppText.body(13, color: c.textSecondary)),
+              Text('${order.status == OrderStatus.delivered ? 'Delivered to' : 'Delivery address:'} ${order.address}', style: AppText.body(13, color: c.textSecondary)),
             ],
           ),
         ),
