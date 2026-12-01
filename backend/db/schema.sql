@@ -113,3 +113,6 @@ CREATE TABLE IF NOT EXISTS favorites (
 
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS user_id text REFERENCES users (id) ON DELETE SET NULL;
 CREATE INDEX IF NOT EXISTS orders_user_idx ON orders (user_id, created_at DESC);
+
+-- When the customer asked for the food, or null for as soon as possible.
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS scheduled_for timestamptz;
