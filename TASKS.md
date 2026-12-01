@@ -55,7 +55,7 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Check sign-up, restart, logout and a wrong password on the emulator
 - [x] Google sign-in code without Firebase (Android), with phone entry
 - [x] Create the Google OAuth clients and turn Google sign-in on in the API
-- [ ] Sign in with a real Google account on the emulator
+- [x] Sign in with a real Google account on the emulator
 - [ ] Saved addresses, favorites and order history per account on the server
 - [ ] Password reset and email verification
 
