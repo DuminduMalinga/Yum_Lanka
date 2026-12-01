@@ -116,3 +116,6 @@ CREATE INDEX IF NOT EXISTS orders_user_idx ON orders (user_id, created_at DESC);
 
 -- When the customer asked for the food, or null for as soon as possible.
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS scheduled_for timestamptz;
+
+-- When the status last changed. The app uses it to place the rider on the map.
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS status_changed_at timestamptz NOT NULL DEFAULT now();
