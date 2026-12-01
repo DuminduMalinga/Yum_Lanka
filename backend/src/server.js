@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { createApp } from './app.js';
+import { googleVerifier } from './google.js';
 import { payhereConfig } from './payhere.js';
 
 const { DATABASE_URL, PORT = '3000', HOST = '127.0.0.1' } = process.env;
@@ -13,7 +14,9 @@ const pool = new pg.Pool({ connectionString: DATABASE_URL, max: 5, connectionTim
 pool.on('error', (err) => console.error('Idle database connection error:', err.message));
 
 const payhere = payhereConfig(process.env);
-createApp(pool, { payhere }).listen(Number(PORT), HOST, () => {
+const google = googleVerifier(process.env);
+createApp(pool, { payhere, google }).listen(Number(PORT), HOST, () => {
   console.log(`YumLanka API on http://${HOST}:${PORT}`);
+  console.log(`Google sign-in: ${google ? 'on' : 'off (see GOOGLE_SIGNIN_SETUP.md)'}`);
   console.log(payhere ? `PayHere sandbox: on, public URL ${payhere.publicUrl}` : 'PayHere sandbox: off (see .env.example)');
 });

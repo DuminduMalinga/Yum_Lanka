@@ -2,6 +2,7 @@
 // so logging out (deleting the row) really ends it.
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
+import { ownsEmail } from './google.js';
 import { hashPassword, verifyPassword } from './passwords.js';
 
 const SESSION_DAYS = 30;
@@ -34,6 +35,14 @@ function readPassword(value) {
   return value;
 }
 
+function readPhone(value) {
+  const phone = field(value, 'Phone', { max: 20 });
+  if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new AuthError('Phone number is not valid');
+  return phone;
+}
+
+const cleanName = (name) => name.replace(/[<>\p{Cc}]/gu, ' ').trim();
+
 /**
  * Slows password guessing: at most [limit] tries per key in each window. Kept in memory,
  * so it resets on restart and works for a single server only.
@@ -53,7 +62,7 @@ export function createLimiter({ limit = 10, windowMs = 15 * 60 * 1000, now = Dat
 
 const publicUser = ({ id, name, email, phone }) => ({ id, name, email, phone });
 
-export function authRoutes(db, { limiter = createLimiter() } = {}) {
+export function authRoutes(db, { limiter = createLimiter(), google = null } = {}) {
   const router = express.Router();
   const json = express.json({ limit: '4kb' });
   // Compared against when the email is unknown, so both failures take about as long.
@@ -77,10 +86,9 @@ export function authRoutes(db, { limiter = createLimiter() } = {}) {
 
   router.post('/auth/signup', json, async (req, res) => {
     allow(`signup ${req.ip}`);
-    const name = field(req.body?.name, 'Name', { min: 2, max: 100 }).replace(/[<>\p{Cc}]/gu, ' ');
+    const name = cleanName(field(req.body?.name, 'Name', { min: 2, max: 100 }));
     const email = readEmail(req.body?.email);
-    const phone = field(req.body?.phone, 'Phone', { max: 20 });
-    if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new AuthError('Phone number is not valid');
+    const phone = readPhone(req.body?.phone);
     const user = { id: randomUUID(), name, email, phone };
     try {
       await db.query('INSERT INTO users (id, name, email, phone, password_hash) VALUES ($1, $2, $3, $4, $5)',
@@ -104,7 +112,50 @@ export function authRoutes(db, { limiter = createLimiter() } = {}) {
     res.set('Cache-Control', 'no-store').json({ token: await startSession(rows[0].id), user: publicUser(rows[0]) });
   });
 
-  router.get('/auth/me', async (req, res) => {
+  /** Finds, links or creates the account for a verified Google identity. */
+  async function googleUser(claims) {
+    const email = claims.email.toLowerCase();
+    const byGoogle = await db.query('SELECT id, name, email, phone FROM users WHERE google_sub = $1', [claims.sub]);
+    if (byGoogle.rows[0]) return byGoogle.rows[0];
+
+    const byEmail = await db.query(
+      'SELECT id, name, email, phone, google_sub AS "googleSub" FROM users WHERE email = $1', [email]);
+    const existing = byEmail.rows[0];
+    if (existing) {
+      if (existing.googleSub || !ownsEmail(claims)) {
+        throw new AuthError('An account with this email already exists. Log in with your password.', 409);
+      }
+      // Email sign-up doesn't prove who owns an address, so someone else may have set that
+      // password. Google just proved ownership: remove it and end every session made with it.
+      await db.query("UPDATE users SET google_sub = $2, password_hash = NULL, phone = '' WHERE id = $1", [existing.id, claims.sub]);
+      await db.query('DELETE FROM sessions WHERE user_id = $1', [existing.id]);
+      return { ...existing, phone: '' };
+    }
+
+    const user = { id: randomUUID(), name: cleanName(claims.name || email.split('@')[0]).slice(0, 100), email, phone: '' };
+    await db.query('INSERT INTO users (id, name, email, phone, google_sub) VALUES ($1, $2, $3, $4, $5)',
+      [user.id, user.name, user.email, user.phone, claims.sub]);
+    return user;
+  }
+
+  router.post('/auth/google', express.json({ limit: '8kb' }), async (req, res) => {
+    if (!google) throw new AuthError('Google sign-in isn’t set up on the server yet', 503);
+    allow(`google ${req.ip}`);
+    const idToken = field(req.body?.idToken, 'Google token', { max: 4096 });
+    let claims;
+    try {
+      claims = await google(idToken);
+    } catch {
+      throw new AuthError('Google sign-in failed. Try again.', 401);
+    }
+    if (!claims?.sub || !claims.email || claims.email_verified !== true) {
+      throw new AuthError('Google didn’t confirm your email address', 401);
+    }
+    const user = await googleUser(claims);
+    res.set('Cache-Control', 'no-store').json({ token: await startSession(user.id), user: publicUser(user) });
+  });
+
+  async function sessionUser(req) {
     const token = bearer(req);
     const { rows } = token
       ? await db.query(
@@ -114,7 +165,18 @@ export function authRoutes(db, { limiter = createLimiter() } = {}) {
         )
       : { rows: [] };
     if (!rows[0]) throw new AuthError('Please log in again', 401);
-    res.set('Cache-Control', 'no-store').json({ user: publicUser(rows[0]) });
+    return rows[0];
+  }
+
+  router.get('/auth/me', async (req, res) => {
+    res.set('Cache-Control', 'no-store').json({ user: publicUser(await sessionUser(req)) });
+  });
+
+  router.patch('/auth/me', json, async (req, res) => {
+    const user = await sessionUser(req);
+    const phone = readPhone(req.body?.phone);
+    await db.query('UPDATE users SET phone = $2 WHERE id = $1', [user.id, phone]);
+    res.set('Cache-Control', 'no-store').json({ user: publicUser({ ...user, phone }) });
   });
 
   router.post('/auth/logout', async (req, res) => {

@@ -8,7 +8,7 @@ import { OrderError } from './pricing.js';
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** @param db anything with a pg-style `query(sql, params)` method. */
-export function createApp(db, { logError = console.error, payhere = null } = {}) {
+export function createApp(db, { logError = console.error, payhere = null, google = null } = {}) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -19,7 +19,7 @@ export function createApp(db, { logError = console.error, payhere = null } = {})
       res.vary('Origin');
       if (req.method === 'OPTIONS') {
         return res
-          .set({ 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' })
+          .set({ 'Access-Control-Allow-Methods': 'GET, POST, PATCH', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' })
           .sendStatus(204);
       }
     }
@@ -49,7 +49,7 @@ export function createApp(db, { logError = console.error, payhere = null } = {})
     res.json(restaurant);
   });
 
-  app.use(authRoutes(db));
+  app.use(authRoutes(db, { google }));
   app.use(orderRoutes(db, payhere));
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
