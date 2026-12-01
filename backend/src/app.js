@@ -58,7 +58,9 @@ export function createApp(db, { logError = console.error, payhere = null, google
 
   // Database details stay in the server log, never in the response.
   app.use((err, req, res, next) => {
-    if (err instanceof OrderError || err instanceof AuthError) return res.status(err.status).json({ error: err.message });
+    if (err instanceof OrderError || err instanceof AuthError) {
+      return res.status(err.status).json({ error: err.message, ...(err.code && { code: err.code }) });
+    }
     // Body parser errors, such as bad JSON or a body that is too large.
     if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'The request could not be read' });
     logError(err);

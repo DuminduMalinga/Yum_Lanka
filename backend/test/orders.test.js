@@ -134,6 +134,24 @@ describe('order and payment routes', () => {
     assert.match(body.checkoutUrl, /^https:\/\/pay\.example\.test\/pay\/YL-\w+\?key=/);
   });
 
+  it('tells the app when its cart is out of date', async () => {
+    const stale = await post(request({ expectedTotal: 100 }));
+    assert.deepEqual([stale.status, stale.body.code], [409, 'cart_outdated']);
+    const gone = await post(request({ items: [{ dishId: 'a--gone', qty: 1, addonIds: [] }] }));
+    assert.deepEqual([gone.status, gone.body.code], [409, 'cart_outdated']);
+    assert.equal((await post(request({ items: [] }))).body.code, undefined);
+  });
+
+  it('accepts a delivery time to order for, and rejects others', async () => {
+    const minutes = (m) => new Date(Date.now() + m * 60000).toISOString();
+    const ok = await post(request({ scheduledFor: minutes(60) }));
+    assert.equal(ok.status, 201);
+    for (const bad of [minutes(5), minutes(-30), minutes(60 * 30), 'tomorrow', 12345]) {
+      assert.equal((await post(request({ scheduledFor: bad }))).status, 400, String(bad));
+    }
+    assert.equal((await post(request({ scheduledFor: null }))).status, 201);
+  });
+
   it('refuses a stale total, bad input and unreadable JSON', async () => {
     assert.equal((await post(request({ expectedTotal: 100 }))).status, 409);
     assert.equal((await post(request({ items: [] }))).status, 400);
