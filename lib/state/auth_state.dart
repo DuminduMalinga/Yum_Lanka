@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/auth_repository.dart';
+import '../data/google_identity.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 import 'app_state.dart';
@@ -15,6 +17,16 @@ final authRepositoryProvider = Provider<AuthRepository?>((ref) {
   ref.onDispose(repository.close);
   return repository;
 });
+
+/// Set with `--dart-define=GOOGLE_CLIENT_ID=...` (the Web client ID; it isn't a secret).
+const googleClientId = String.fromEnvironment('GOOGLE_CLIENT_ID');
+
+/// Null when this build can't offer Google sign-in. Only Android is set up so far.
+final googleIdentityProvider = Provider<GoogleIdentity?>(
+  (ref) => googleClientId.isEmpty || kIsWeb || defaultTargetPlatform != TargetPlatform.android
+      ? null
+      : PluginGoogleIdentity(googleClientId),
+);
 
 final tokenStoreProvider = Provider<TokenStore>((ref) => const SecureTokenStore());
 
@@ -63,10 +75,28 @@ class AuthNotifier extends Notifier<User?> {
     await _start(await ref.read(authRepositoryProvider)!.logIn(email: email, password: password));
   }
 
+  /// Returns false if the user backed out of Google's account picker.
+  Future<bool> signInWithGoogle() async {
+    final idToken = await ref.read(googleIdentityProvider)!.idToken();
+    if (idToken == null) return false;
+    await _start(await ref.read(authRepositoryProvider)!.google(idToken));
+    return true;
+  }
+
+  Future<void> updatePhone(String phone) async {
+    final token = _token;
+    if (token == null) throw const AuthException('Please log in again', unauthorized: true);
+    final user = await ref.read(authRepositoryProvider)!.updatePhone(token, phone);
+    if (ref.mounted && _token == token) _remember(user);
+  }
+
   Future<void> logOut() async {
     final token = _token;
     final repository = ref.read(authRepositoryProvider);
+    final google = ref.read(googleIdentityProvider);
     await _forget();
+    // So the next Google sign-in asks which account to use.
+    google?.signOut().ignore();
     if (token == null || repository == null) return;
     try {
       await repository.logOut(token);
