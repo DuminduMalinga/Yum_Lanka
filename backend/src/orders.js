@@ -1,12 +1,13 @@
 // Order and payment routes. There are no accounts yet: whoever places an order gets a random
 // access token, and that token is the only way to read the order back.
-import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import express from 'express';
+import { AuthError } from './auth.js';
 import { findRestaurant } from './catalog.js';
 import { checkoutPage, formatAmount, isGenuineNotification, page, paymentStatusFor, CURRENCY } from './payhere.js';
 import { OrderError, priceOrder } from './pricing.js';
+import { bearerToken, findSessionUser, sha256 } from './session.js';
 
-const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 const matches = (secret, hash) =>
   typeof secret === 'string' && timingSafeEqual(Buffer.from(sha256(secret)), Buffer.from(hash));
 
@@ -63,7 +64,8 @@ const ORDER_COLUMNS = `id, restaurant_id AS "restaurantId", restaurant_name AS "
   restaurant_image AS "restaurantImage", eta_minutes AS "etaMinutes", latitude, longitude, lines,
   subtotal, delivery_fee AS "deliveryFee", service_fee AS "serviceFee", discount, total,
   payment_method AS "paymentMethod", payment_status AS "paymentStatus", customer, status,
-  created_at AS "placedAt", access_token_hash AS "accessTokenHash", pay_key_hash AS "payKeyHash"`;
+  created_at AS "placedAt", access_token_hash AS "accessTokenHash", pay_key_hash AS "payKeyHash",
+  user_id AS "userId"`;
 
 async function findOrder(db, id) {
   const { rows } = await db.query(`SELECT ${ORDER_COLUMNS} FROM orders WHERE id = $1`, [id]);
@@ -71,12 +73,27 @@ async function findOrder(db, id) {
 }
 
 /** What the app may see: no secret hashes, and the delivery address instead of all contact details. */
-const publicOrder = ({ accessTokenHash, payKeyHash, customer, ...order }) => ({ ...order, address: customer.address });
+const publicOrder = ({ accessTokenHash, payKeyHash, userId, customer, ...order }) => ({ ...order, address: customer.address });
 
 export function orderRoutes(db, payhere) {
   const router = express.Router();
 
+  /** An order may be read by whoever holds its token, or by the signed-in account that placed it. */
+  async function readableOrder(req) {
+    const token = bearerToken(req);
+    const order = await findOrder(db, req.params.id);
+    if (!order || !token) return null;
+    if (matches(token, order.accessTokenHash)) return order;
+    const user = order.userId ? await findSessionUser(db, token) : null;
+    return user && user.id === order.userId ? order : null;
+  }
+
   router.post('/orders', express.json({ limit: '20kb' }), async (req, res) => {
+    // Without a session the order is anonymous. A session that has ended is refused, so a
+    // signed-in customer's order is never silently left out of their history.
+    const session = bearerToken(req);
+    const user = session ? await findSessionUser(db, session) : null;
+    if (session && !user) throw new AuthError('Please log in again', 401);
     const request = parseOrderRequest(req.body);
     const online = request.paymentMethod === 'online';
     if (online && !payhere) throw new OrderError('Online payment isn’t set up on the server yet', 503);
@@ -94,12 +111,12 @@ export function orderRoutes(db, payhere) {
     await db.query(
       `INSERT INTO orders (id, access_token_hash, pay_key_hash, restaurant_id, restaurant_name, restaurant_image,
         eta_minutes, latitude, longitude, lines, subtotal, delivery_fee, service_fee, discount, total, promo_code,
-        payment_method, payment_status, customer)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`,
+        payment_method, payment_status, customer, user_id)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)`,
       [id, sha256(accessToken), sha256(payKey), restaurant.id, restaurant.name, restaurant.image,
         restaurant.etaMinutes, restaurant.latitude, restaurant.longitude, JSON.stringify(price.lines),
         price.subtotal, price.deliveryFee, price.serviceFee, price.discount, price.total, price.promoCode,
-        request.paymentMethod, online ? 'pending' : 'cod', JSON.stringify(request.customer)],
+        request.paymentMethod, online ? 'pending' : 'cod', JSON.stringify(request.customer), user?.id ?? null],
     );
     res.status(201).json({
       order: publicOrder(await findOrder(db, id)),
@@ -109,11 +126,31 @@ export function orderRoutes(db, payhere) {
   });
 
   router.get('/orders/:id', async (req, res) => {
-    const token = req.get('authorization')?.match(/^Bearer (\S+)$/)?.[1];
-    const order = await findOrder(db, req.params.id);
+    const order = await readableOrder(req);
     // The same answer for a wrong token and an unknown id.
-    if (!order || !matches(token, order.accessTokenHash)) return res.status(404).json({ error: 'Order not found' });
+    if (!order) return res.status(404).json({ error: 'Order not found' });
     res.set('Cache-Control', 'no-store').json({ order: publicOrder(order) });
+  });
+
+  router.get('/me/orders', async (req, res) => {
+    const user = await findSessionUser(db, bearerToken(req));
+    if (!user) throw new AuthError('Please log in again', 401);
+    const { rows } = await db.query(
+      `SELECT ${ORDER_COLUMNS} FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50`, [user.id]);
+    res.set('Cache-Control', 'no-store').json({ orders: rows.map(publicOrder) });
+  });
+
+  // A fresh payment link, for example on another device. It replaces any earlier link.
+  router.post('/orders/:id/pay-link', async (req, res) => {
+    const order = await readableOrder(req);
+    if (!order) return res.status(404).json({ error: 'Order not found' });
+    if (!payhere) throw new OrderError('Online payment isn’t set up on the server yet', 503);
+    if (order.paymentMethod !== 'online' || order.paymentStatus === 'paid' || order.paymentStatus === 'chargedback') {
+      throw new OrderError('This order doesn’t need a payment', 409);
+    }
+    const payKey = randomBytes(32).toString('base64url');
+    await db.query('UPDATE orders SET pay_key_hash = $2 WHERE id = $1', [order.id, sha256(payKey)]);
+    res.set('Cache-Control', 'no-store').json({ checkoutUrl: `${payhere.publicUrl}/pay/${order.id}?key=${payKey}` });
   });
 
   // Return and cancel only tell the customer to go back. PayHere sends no payment result to them.
