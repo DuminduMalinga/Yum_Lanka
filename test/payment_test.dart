@@ -23,7 +23,12 @@ class FakeOrders implements OrderRepository {
   OrderException? failure;
 
   @override
-  Future<Order> place({required CartState cart, required PaymentMethod payment, required Customer customer}) async {
+  Future<Order> place({
+    required CartState cart,
+    required PaymentMethod payment,
+    required Customer customer,
+    String? sessionToken,
+  }) async {
     if (failure != null) throw failure!;
     return Order(
       id: 'YL-TEST0001',
@@ -44,7 +49,10 @@ class FakeOrders implements OrderRepository {
   }
 
   @override
-  Future<PaymentStatus> paymentStatus(Order order) async {
+  Future<String> paymentLink(Order order, {String? sessionToken}) async => order.checkoutUrl!;
+
+  @override
+  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken}) async {
     if (failure != null) throw failure!;
     return status;
   }
@@ -197,6 +205,30 @@ void main() {
         throwsA(isA<OrderException>().having((e) => e.message, 'message', startsWith('Couldn’t reach'))),
       );
     });
+  });
+
+  test('a new order carries the session, and another device reads it with the session too', () async {
+    final headers = <String?>[];
+    final repository = ApiOrderRepository(
+      'http://localhost:3000',
+      client: MockClient((request) async {
+        headers.add(request.headers['Authorization']);
+        return http.Response('{"error":"stop here"}', 409);
+      }),
+    );
+    final container = newContainer();
+    fillCart(container);
+    final cart = container.read(cartProvider);
+    final fromServer = await FakeOrders().place(cart: cart, payment: PaymentMethod.online, customer: MockData.customer);
+    final elsewhere = Order.fromJson({...fromServer.toJson(), 'accessToken': null, 'checkoutUrl': null});
+    for (final call in [
+      () => repository.place(cart: cart, payment: PaymentMethod.cash, customer: MockData.customer, sessionToken: 'session'),
+      () => repository.paymentStatus(elsewhere, sessionToken: 'session'),
+      () => repository.paymentStatus(fromServer, sessionToken: 'session'),
+    ]) {
+      await expectLater(call(), throwsA(isA<OrderException>()));
+    }
+    expect(headers, ['Bearer session', 'Bearer session', 'Bearer token']);
   });
 
   testWidgets('the payment screen opens PayHere and polls until paid', (tester) async {

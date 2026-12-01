@@ -90,3 +90,26 @@ CREATE TABLE IF NOT EXISTS sessions (
 -- Google accounts have no password, and no phone until the user adds one.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub text UNIQUE;
 ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL;
+
+-- Saved data for each account.
+CREATE TABLE IF NOT EXISTS addresses (
+  id         text PRIMARY KEY,
+  user_id    text NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  label      text NOT NULL,
+  line       text NOT NULL,
+  city       text NOT NULL,
+  is_default boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS addresses_user_idx ON addresses (user_id, created_at);
+
+-- No reference to restaurants, so reloading the catalog doesn't erase anyone's favorites.
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id       text NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  restaurant_id text NOT NULL,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, restaurant_id)
+);
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS user_id text REFERENCES users (id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS orders_user_idx ON orders (user_id, created_at DESC);

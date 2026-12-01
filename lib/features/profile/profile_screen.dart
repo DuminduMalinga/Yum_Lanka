@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
+import '../../state/saved_state.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -164,8 +166,8 @@ class ProfileScreen extends ConsumerWidget {
                       _Row(
                         icon: Icons.location_on_outlined,
                         label: 'Saved addresses',
-                        trailing: '2',
-                        onTap: () => soon('Managing addresses'),
+                        trailing: '${ref.watch(addressesProvider).length}',
+                        onTap: () => showAddressSheet(context),
                       ),
                       _Row(icon: Icons.credit_card_rounded, label: 'Payment methods', onTap: () => soon('Saved cards')),
                       _Row(icon: Icons.history_rounded, label: 'Order history', onTap: () => context.go(Routes.orders)),

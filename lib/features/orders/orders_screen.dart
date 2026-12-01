@@ -24,9 +24,17 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
 
   bool get _hasActive => ref.read(ordersProvider).any((o) => o.status.isActive);
 
+  Future<void> _refresh() async {
+    if (!await ref.read(ordersProvider.notifier).sync() && mounted) _warn('Couldn’t refresh your orders');
+  }
+
   @override
   void initState() {
     super.initState();
+    // Pick up orders placed on another device since the app started.
+    Future.microtask(() {
+      if (mounted) ref.read(ordersProvider.notifier).sync();
+    });
     _tabs.addListener(() => setState(() {}));
   }
 
@@ -122,6 +130,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
                           message: 'When you place an order, you can track it here.',
                         ),
                         onReorder: _reorder,
+                        onRefresh: _refresh,
                       ),
                       _OrderList(
                         orders: past,
@@ -131,6 +140,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
                           message: 'Your delivered orders will show up here.',
                         ),
                         onReorder: _reorder,
+                        onRefresh: _refresh,
                       ),
                     ],
                   ),
@@ -145,15 +155,28 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
 }
 
 class _OrderList extends StatelessWidget {
-  const _OrderList({required this.orders, required this.empty, required this.onReorder});
+  const _OrderList({required this.orders, required this.empty, required this.onReorder, required this.onRefresh});
+  final Future<void> Function() onRefresh;
   final List<Order> orders;
   final Widget empty;
   final ValueChanged<Order> onReorder;
 
   @override
-  Widget build(BuildContext context) {
-    if (orders.isEmpty) return Center(child: SingleChildScrollView(child: empty));
+  Widget build(BuildContext context) =>
+      RefreshIndicator(color: Brand.orange, onRefresh: onRefresh, child: _list(context));
+
+  Widget _list(BuildContext context) {
+    // Scrollable even when short, so it can be pulled to refresh.
+    if (orders.isEmpty) {
+      return LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(height: box.maxHeight, child: Center(child: SingleChildScrollView(child: empty))),
+        ),
+      );
+    }
     return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
       itemCount: orders.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),

@@ -9,6 +9,7 @@ import '../data/google_identity.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 import 'app_state.dart';
+import 'saved_state.dart';
 
 /// Null without an API: the app then runs in demo mode with no accounts.
 final authRepositoryProvider = Provider<AuthRepository?>((ref) {
@@ -37,6 +38,9 @@ final initialTokenProvider = Provider<String?>((ref) => null);
 class AuthNotifier extends Notifier<User?> {
   static const _userKey = 'user';
   String? _token;
+
+  /// The session token for other server requests, or null when signed out.
+  String? get token => _token;
 
   @override
   User? build() {
@@ -141,16 +145,16 @@ final signedInProvider = Provider<bool>(
       : ref.watch(authProvider) != null,
 );
 
-/// Contact details shown in the app and sent with orders. Demo mode uses placeholders.
-/// The delivery address stays a placeholder until saved addresses are built.
+/// Contact details and the chosen delivery address, as sent with orders. Demo mode uses
+/// placeholder contact details. The address is empty until the user adds one.
 final accountProvider = Provider<Customer>((ref) {
   final user = ref.watch(authProvider);
-  if (user == null) return MockData.customer;
+  final address = ref.watch(selectedAddressProvider);
   return Customer(
-    name: user.name,
-    email: user.email,
-    phone: user.phone,
-    address: MockData.homeAddress,
-    city: MockData.customer.city,
+    name: user?.name ?? MockData.customer.name,
+    email: user?.email ?? MockData.customer.email,
+    phone: user?.phone ?? MockData.customer.phone,
+    address: address?.line ?? '',
+    city: address?.city ?? '',
   );
 });

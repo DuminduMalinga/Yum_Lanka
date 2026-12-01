@@ -10,6 +10,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/district_picker.dart';
@@ -17,6 +18,7 @@ import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
+import '../../state/saved_state.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -38,6 +40,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final restaurants = ref.watch(restaurantsProvider);
     final cartCount = ref.watch(cartProvider.select((s) => s.count));
     final district = ref.watch(districtProvider);
+    final address = ref.watch(selectedAddressProvider);
+    final deliverTo = address == null ? 'Add an address' : '${address.label} · ${address.city}';
 
     return Scaffold(
       body: Stack(
@@ -60,10 +64,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           Expanded(
                             child: Semantics(
                               button: true,
-                              label: 'Deliver to ${MockData.deliveryArea}. Change address',
+                              label: 'Deliver to $deliverTo. Change address',
                               excludeSemantics: true,
                               child: Pressable(
-                                onTap: () => _showAddressSheet(context),
+                                onTap: () => showAddressSheet(context),
                                 child: Row(
                                   children: [
                                     Container(
@@ -86,7 +90,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                             children: [
                                               Flexible(
                                                 child: Text(
-                                                  MockData.deliveryArea,
+                                                  deliverTo,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: AppText.body(15, weight: FontWeight.w600),
                                                 ),
@@ -330,54 +334,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showAddressSheet(BuildContext context) {
-    final c = context.c;
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Deliver to', style: AppText.heading(20, weight: FontWeight.w600)),
-              const SizedBox(height: 14),
-              for (final (icon, title, sub, selected) in [
-                (Icons.home_outlined, 'Home', MockData.homeAddress, true),
-                (Icons.work_outline_rounded, 'Work', '42 Dharmapala Mawatha, Colombo 07', false),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: CardBox(
-                    border: Border.all(color: selected ? Brand.orange : c.border, width: selected ? 1.5 : 1),
-                    child: Row(
-                      children: [
-                        Icon(icon, color: context.c.accent),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(title, style: AppText.body(15, weight: FontWeight.w600)),
-                              Text(sub, style: AppText.body(13, color: c.textSecondary)),
-                            ],
-                          ),
-                        ),
-                        if (selected) const Icon(Icons.check_circle_rounded, color: Brand.orange),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
       ),
     );
   }

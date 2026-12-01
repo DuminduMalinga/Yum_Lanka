@@ -27,7 +27,16 @@ npm test                  # runs without a database
 | GET | `/auth/me` | The user for `Authorization: Bearer <token>` |
 | POST | `/auth/logout` | Ends that session |
 | POST | `/orders` | Prices and saves an order |
-| GET | `/orders/:id` | One order, for the holder of its order token |
+| GET | `/orders/:id` | One order, for its account or the holder of its order token |
+| POST | `/orders/:id/pay-link` | A new payment link; the old one stops working |
+| GET | `/me/orders` | The account's latest 50 orders |
+| GET, POST | `/me/addresses` | List or add addresses (a new one becomes the default) |
+| PUT, DELETE | `/me/addresses/:id` | Edit or delete one |
+| PUT | `/me/addresses/:id/default` | Choose the delivery address |
+| GET | `/me/favorites` | Saved restaurant ids |
+| PUT, DELETE | `/me/favorites/:restaurantId` | Save or remove one |
+
+The `/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history.
 
 Run `npm run db:tables` to create any missing tables without touching existing data. For payment routes see [PAYHERE_SETUP.md](../PAYHERE_SETUP.md).
 

@@ -1,4 +1,5 @@
 import express from 'express';
+import { accountRoutes } from './account.js';
 import { AuthError, authRoutes } from './auth.js';
 import { findRestaurant, fullCatalog, listRestaurants } from './catalog.js';
 import { orderRoutes } from './orders.js';
@@ -19,7 +20,7 @@ export function createApp(db, { logError = console.error, payhere = null, google
       res.vary('Origin');
       if (req.method === 'OPTIONS') {
         return res
-          .set({ 'Access-Control-Allow-Methods': 'GET, POST, PATCH', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' })
+          .set({ 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE', 'Access-Control-Allow-Headers': 'Content-Type, Authorization' })
           .sendStatus(204);
       }
     }
@@ -50,6 +51,7 @@ export function createApp(db, { logError = console.error, payhere = null, google
   });
 
   app.use(authRoutes(db, { google }));
+  app.use(accountRoutes(db));
   app.use(orderRoutes(db, payhere));
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
