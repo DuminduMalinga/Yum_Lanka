@@ -6,13 +6,14 @@ import 'package:http/http.dart' as http;
 
 @immutable
 class User {
-  const User({required this.id, required this.name, required this.email, required this.phone});
+  const User({required this.id, required this.name, required this.email, required this.phone, this.emailVerified = false});
 
   factory User.fromJson(Map<String, dynamic> json) => User(
     id: json['id'] as String,
     name: json['name'] as String,
     email: json['email'] as String,
     phone: json['phone'] as String,
+    emailVerified: json['emailVerified'] == true,
   );
 
   final String id;
@@ -20,7 +21,10 @@ class User {
   final String email;
   final String phone;
 
-  Map<String, Object?> toJson() => {'id': id, 'name': name, 'email': email, 'phone': phone};
+  /// Whether the user has shown they own this address, by Google or an emailed code.
+  final bool emailVerified;
+
+  Map<String, Object?> toJson() => {'id': id, 'name': name, 'email': email, 'phone': phone, 'emailVerified': emailVerified};
 }
 
 typedef AuthSession = ({String token, User user});
@@ -44,6 +48,14 @@ abstract interface class AuthRepository {
   Future<User> currentUser(String token);
   Future<User> updatePhone(String token, String phone);
   Future<void> logOut(String token);
+
+  /// Emails a code for choosing a new password. The server answers the same for unknown addresses.
+  Future<void> forgotPassword(String email);
+  Future<void> resetPassword({required String email, required String code, required String password});
+
+  /// Emails the signed-in user a code, then confirms the address with it.
+  Future<void> sendVerification(String token);
+  Future<User> verifyEmail(String token, String code);
 }
 
 class ApiAuthRepository implements AuthRepository {
@@ -87,6 +99,56 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<void> logOut(String token) async {
     await _client.post(Uri.parse('$_base/auth/logout'), headers: _bearer(token)).timeout(timeout);
+  }
+
+  @override
+  Future<void> forgotPassword(String email) => _post('/auth/forgot', {'email': email});
+
+  @override
+  Future<void> resetPassword({required String email, required String code, required String password}) =>
+      _post('/auth/reset', {'email': email, 'code': code, 'password': password});
+
+  @override
+  Future<void> sendVerification(String token) => _post('/auth/verify/send', null, token: token);
+
+  @override
+  Future<User> verifyEmail(String token, String code) async {
+    final body = await _send(
+      () => _client.post(
+        Uri.parse('$_base/auth/verify'),
+        headers: {..._bearer(token), 'Content-Type': 'application/json'},
+        body: jsonEncode({'code': code}),
+      ),
+    );
+    return User.fromJson(body['user'] as Map<String, dynamic>);
+  }
+
+  /// A request the server answers with 204 and no body.
+  Future<void> _post(String path, Map<String, Object?>? fields, {String? token}) async {
+    final http.Response response;
+    try {
+      response = await _client
+          .post(
+            Uri.parse('$_base$path'),
+            headers: {if (token != null) ..._bearer(token), if (fields != null) 'Content-Type': 'application/json'},
+            body: fields == null ? null : jsonEncode(fields),
+          )
+          .timeout(timeout);
+    } catch (_) {
+      throw const AuthException('Couldn’t reach the server. Check your connection and try again.');
+    }
+    if (response.statusCode == 204 || response.statusCode == 200) return;
+    Object? decoded;
+    try {
+      decoded = jsonDecode(utf8.decode(response.bodyBytes));
+    } on FormatException {
+      decoded = null;
+    }
+    final message = decoded is Map ? decoded['error'] : null;
+    throw AuthException(
+      message is String ? message : 'The server answered with ${response.statusCode}',
+      unauthorized: response.statusCode == 401,
+    );
   }
 
   Map<String, String> _bearer(String token) => {'Authorization': 'Bearer $token'};
