@@ -53,10 +53,13 @@ class FakeOrders implements OrderRepository {
   @override
   Future<String> paymentLink(Order order, {String? sessionToken}) async => order.checkoutUrl!;
 
+  /// Set to move an order along the way the kitchen would.
+  OrderStatus kitchen = OrderStatus.placed;
+
   @override
-  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken}) async {
+  Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
     if (failure != null) throw failure!;
-    return status;
+    return order.copyWith(paymentStatus: status, status: kitchen, statusChangedAt: DateTime.now());
   }
 }
 
@@ -225,8 +228,8 @@ void main() {
     final elsewhere = Order.fromJson({...fromServer.toJson(), 'accessToken': null, 'checkoutUrl': null});
     for (final call in [
       () => repository.place(cart: cart, payment: PaymentMethod.cash, customer: MockData.customer, sessionToken: 'session'),
-      () => repository.paymentStatus(elsewhere, sessionToken: 'session'),
-      () => repository.paymentStatus(fromServer, sessionToken: 'session'),
+      () => repository.fetchOrder(elsewhere, sessionToken: 'session'),
+      () => repository.fetchOrder(fromServer, sessionToken: 'session'),
     ]) {
       await expectLater(call(), throwsA(isA<OrderException>()));
     }
