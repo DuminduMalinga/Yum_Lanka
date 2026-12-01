@@ -29,7 +29,9 @@ abstract interface class OrderRepository {
     String? sessionToken,
     DateTime? scheduledFor,
   });
-  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken});
+
+  /// The order as the server has it now: its status, payment and when the status last changed.
+  Future<Order> fetchOrder(Order order, {String? sessionToken});
 
   /// A fresh address of the payment page. It replaces any earlier link.
   Future<String> paymentLink(Order order, {String? sessionToken});
@@ -93,12 +95,12 @@ class ApiOrderRepository implements OrderRepository {
       {'Authorization': 'Bearer ${order.accessToken ?? sessionToken}'};
 
   @override
-  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken}) async {
+  Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
     final body = await _send(
       () => _client.get(Uri.parse('$_base/orders/${order.id}'), headers: _auth(order, sessionToken)),
       expected: 200,
     );
-    return PaymentStatus.values.byName((body['order'] as Map<String, dynamic>)['paymentStatus'] as String);
+    return Order.fromJson(body['order'] as Map<String, dynamic>);
   }
 
   @override

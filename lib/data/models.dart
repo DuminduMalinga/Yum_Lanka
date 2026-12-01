@@ -316,6 +316,7 @@ class Order {
     this.accessToken,
     this.checkoutUrl,
     this.scheduledFor,
+    this.statusChangedAt,
   });
 
   /// Reads both the server's order and the copy saved on this device.
@@ -337,6 +338,10 @@ class Order {
     accessToken: json['accessToken'] as String?,
     checkoutUrl: json['checkoutUrl'] as String?,
     scheduledFor: switch (json['scheduledFor']) {
+      final String time => DateTime.parse(time).toLocal(),
+      _ => null,
+    },
+    statusChangedAt: switch (json['statusChangedAt']) {
       final String time => DateTime.parse(time).toLocal(),
       _ => null,
     },
@@ -368,6 +373,9 @@ class Order {
   /// When the customer asked for delivery, or null for as soon as possible.
   final DateTime? scheduledFor;
 
+  /// When the kitchen last moved the order along. It places the rider on the map.
+  final DateTime? statusChangedAt;
+
   /// An online order isn't confirmed until the server says it is paid. Demo orders never wait:
   /// their status stays [PaymentStatus.cod].
   bool get awaitingPayment =>
@@ -391,13 +399,15 @@ class Order {
     'accessToken': accessToken,
     'checkoutUrl': checkoutUrl,
     'scheduledFor': scheduledFor?.toUtc().toIso8601String(),
+    'statusChangedAt': statusChangedAt?.toUtc().toIso8601String(),
   };
 
   String get etaLabel => '${etaMinutes - 5}–${etaMinutes + 5} min';
   int get itemCount => lines.fold(0, (t, l) => t + l.qty);
   String get itemsLabel => lines.map((l) => l.qty > 1 ? '${l.name} ×${l.qty}' : l.name).join(', ');
 
-  Order copyWith({OrderStatus? status, PaymentStatus? paymentStatus}) => Order(
+  Order copyWith({OrderStatus? status, PaymentStatus? paymentStatus, DateTime? statusChangedAt}) => Order(
+    statusChangedAt: statusChangedAt ?? this.statusChangedAt,
     paymentStatus: paymentStatus ?? this.paymentStatus,
     accessToken: accessToken,
     checkoutUrl: checkoutUrl,
