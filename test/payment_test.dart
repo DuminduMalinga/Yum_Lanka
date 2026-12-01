@@ -28,6 +28,7 @@ class FakeOrders implements OrderRepository {
     required PaymentMethod payment,
     required Customer customer,
     String? sessionToken,
+    DateTime? scheduledFor,
   }) async {
     if (failure != null) throw failure!;
     return Order(
@@ -43,6 +44,7 @@ class FakeOrders implements OrderRepository {
       payment: payment,
       paymentStatus: payment == PaymentMethod.cash ? PaymentStatus.cod : PaymentStatus.pending,
       address: customer.address,
+      scheduledFor: scheduledFor,
       accessToken: 'token',
       checkoutUrl: payment == PaymentMethod.online ? 'https://pay.example.test/pay/YL-TEST0001?key=k' : null,
     );

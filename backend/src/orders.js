@@ -6,6 +6,10 @@ import { AuthError } from './auth.js';
 import { findRestaurant } from './catalog.js';
 import { checkoutPage, formatAmount, isGenuineNotification, page, paymentStatusFor, CURRENCY } from './payhere.js';
 import { OrderError, priceOrder } from './pricing.js';
+
+// A scheduled delivery must leave the kitchen time to cook, and not be days away.
+const MIN_LEAD_MS = 15 * 60 * 1000;
+const MAX_LEAD_MS = 24 * 60 * 60 * 1000;
 import { bearerToken, findSessionUser, sha256 } from './session.js';
 
 const matches = (secret, hash) =>
@@ -24,7 +28,7 @@ function text(value, name, max, { optional = false } = {}) {
   return value.replace(/[<>\p{Cc}]/gu, ' ').trim();
 }
 
-export function parseOrderRequest(body) {
+export function parseOrderRequest(body, now = Date.now()) {
   const { items, customer, paymentMethod } = body ?? {};
   if (!Array.isArray(items) || items.length < 1 || items.length > 50) throw new OrderError('Your cart is empty or too large');
   if (paymentMethod !== 'cash' && paymentMethod !== 'online') throw new OrderError('Choose a payment method');
@@ -33,7 +37,17 @@ export function parseOrderRequest(body) {
   const phone = text(customer?.phone, 'Phone', 20);
   if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new OrderError('Phone number is not valid');
 
+  let scheduledFor = null;
+  if (body.scheduledFor !== undefined && body.scheduledFor !== null) {
+    const time = typeof body.scheduledFor === 'string' ? Date.parse(body.scheduledFor) : Number.NaN;
+    if (Number.isNaN(time)) throw new OrderError('The delivery time is not valid');
+    if (time < now + MIN_LEAD_MS) throw new OrderError('Choose a delivery time at least 15 minutes from now');
+    if (time > now + MAX_LEAD_MS) throw new OrderError('Choose a delivery time within the next 24 hours');
+    scheduledFor = new Date(time).toISOString();
+  }
+
   return {
+    scheduledFor,
     restaurantId: text(body.restaurantId, 'Restaurant', 100),
     paymentMethod,
     promoCode: typeof body.promoCode === 'string' ? body.promoCode : null,
@@ -65,7 +79,7 @@ const ORDER_COLUMNS = `id, restaurant_id AS "restaurantId", restaurant_name AS "
   subtotal, delivery_fee AS "deliveryFee", service_fee AS "serviceFee", discount, total,
   payment_method AS "paymentMethod", payment_status AS "paymentStatus", customer, status,
   created_at AS "placedAt", access_token_hash AS "accessTokenHash", pay_key_hash AS "payKeyHash",
-  user_id AS "userId"`;
+  user_id AS "userId", scheduled_for AS "scheduledFor"`;
 
 async function findOrder(db, id) {
   const { rows } = await db.query(`SELECT ${ORDER_COLUMNS} FROM orders WHERE id = $1`, [id]);
@@ -102,7 +116,7 @@ export function orderRoutes(db, payhere) {
     if (!restaurant) throw new OrderError('This restaurant is no longer listed', 409);
     const price = priceOrder(restaurant, request.items, request.promoCode);
     if (request.expectedTotal !== undefined && request.expectedTotal !== price.total) {
-      throw new OrderError('Prices have changed. Remove the items from your cart and add them again.', 409);
+      throw new OrderError('Prices have changed. Your cart has been updated: please review it.', 409, 'cart_outdated');
     }
 
     const id = newOrderId();
@@ -111,12 +125,12 @@ export function orderRoutes(db, payhere) {
     await db.query(
       `INSERT INTO orders (id, access_token_hash, pay_key_hash, restaurant_id, restaurant_name, restaurant_image,
         eta_minutes, latitude, longitude, lines, subtotal, delivery_fee, service_fee, discount, total, promo_code,
-        payment_method, payment_status, customer, user_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)`,
+        payment_method, payment_status, customer, user_id, scheduled_for)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`,
       [id, sha256(accessToken), sha256(payKey), restaurant.id, restaurant.name, restaurant.image,
         restaurant.etaMinutes, restaurant.latitude, restaurant.longitude, JSON.stringify(price.lines),
         price.subtotal, price.deliveryFee, price.serviceFee, price.discount, price.total, price.promoCode,
-        request.paymentMethod, online ? 'pending' : 'cod', JSON.stringify(request.customer), user?.id ?? null],
+        request.paymentMethod, online ? 'pending' : 'cod', JSON.stringify(request.customer), user?.id ?? null, request.scheduledFor],
     );
     res.status(201).json({
       order: publicOrder(await findOrder(db, id)),

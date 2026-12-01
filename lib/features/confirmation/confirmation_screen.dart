@@ -78,7 +78,8 @@ class _PlacedViewState extends ConsumerState<_PlacedView> with TickerProviderSta
         ),
       );
     }
-    final eta = order.placedAt.add(Duration(minutes: order.etaMinutes + 5));
+    final scheduled = order.scheduledFor;
+    final eta = scheduled ?? order.placedAt.add(Duration(minutes: order.etaMinutes + 5));
 
     return PopScope(
       canPop: false,
@@ -205,9 +206,9 @@ class _PlacedViewState extends ConsumerState<_PlacedView> with TickerProviderSta
                                       children: [
                                         Expanded(
                                           child: _Info(
-                                            label: 'Estimated delivery',
-                                            value: order.etaLabel,
-                                            sub: 'Around ${DateFormat('h:mm a').format(eta)}',
+                                            label: scheduled == null ? 'Estimated delivery' : 'Scheduled delivery',
+                                            value: scheduled == null ? order.etaLabel : DateFormat('h:mm a').format(scheduled),
+                                            sub: scheduled == null ? 'Around ${DateFormat('h:mm a').format(eta)}' : 'You asked for this time',
                                           ),
                                         ),
                                         Expanded(

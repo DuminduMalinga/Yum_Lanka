@@ -128,23 +128,26 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       );
     }
 
+    final cancelled = order.status == OrderStatus.cancelled;
     final step = switch (order.status) {
-      OrderStatus.placed => 0,
+      OrderStatus.placed || OrderStatus.cancelled => 0,
       OrderStatus.preparing => 1,
       OrderStatus.onTheWay => 2,
-      OrderStatus.delivered || OrderStatus.cancelled => 3,
+      OrderStatus.delivered => 3,
     };
     final frac = step < 2 ? 0.0 : (step >= 3 ? 1.0 : 1 - _secs / _tripSeconds);
     final rider = _along(frac);
     final mm = _secs ~/ 60, ss = (_secs % 60).toString().padLeft(2, '0');
-    final etaLabel = step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in' : 'Estimated arrival');
-    final eta = step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : order.etaLabel);
-    final status = [
-      'We’ve received your order',
-      'The kitchen is preparing your food',
-      '${_riderName.split(' ').first} is on the way to you',
-      'Your food has arrived',
-    ][step];
+    final etaLabel = cancelled ? 'Status' : (step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in' : 'Estimated arrival'));
+    final eta = cancelled ? 'Cancelled' : (step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : order.etaLabel));
+    final status = cancelled
+        ? 'This order was cancelled'
+        : [
+            'We’ve received your order',
+            'The kitchen is preparing your food',
+            '${_riderName.split(' ').first} is on the way to you',
+            'Your food has arrived',
+          ][step];
     final dark = Theme.of(context).brightness == Brightness.dark;
     final mapHeight = MediaQuery.sizeOf(context).height * .5;
 
@@ -381,11 +384,11 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinePill(
-                    label: step == 3 ? 'Back to home' : 'Need help with this order?',
-                    icon: step == 3 ? Icons.home_outlined : Icons.chat_bubble_outline_rounded,
+                    label: step == 3 || cancelled ? 'Back to home' : 'Need help with this order?',
+                    icon: step == 3 || cancelled ? Icons.home_outlined : Icons.chat_bubble_outline_rounded,
                     height: 50,
                     fontSize: 15,
-                    onPressed: step == 3 ? () => context.go(Routes.home) : () => _help(context),
+                    onPressed: step == 3 || cancelled ? () => context.go(Routes.home) : () => _help(context),
                   ),
                 ],
               ),
