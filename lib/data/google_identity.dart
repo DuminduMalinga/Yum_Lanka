@@ -29,7 +29,7 @@ class PluginGoogleIdentity implements GoogleIdentity {
       return token;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
-      throw AuthException('Google sign-in failed (${e.code.name}). Check the setup in GOOGLE_SIGNIN_SETUP.md.');
+      throw AuthException('Google sign-in failed (${e.code.name}). Check the Google sign-in setup in the README.');
     }
   }
 
