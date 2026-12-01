@@ -36,6 +36,8 @@ npm test                  # runs without a database
 | GET | `/me/favorites` | Saved restaurant ids |
 | PUT, DELETE | `/me/favorites/:restaurantId` | Save or remove one |
 
+`POST /orders` also takes `scheduledFor` (an ISO time between 15 minutes and 24 hours ahead). A cart that is out of date is refused with HTTP 409 and `"code": "cart_outdated"`.
+
 The `/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history.
 
 Run `npm run db:tables` to create any missing tables without touching existing data. For payment routes see [PAYHERE_SETUP.md](../PAYHERE_SETUP.md).

@@ -48,6 +48,12 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 ## Later
 Real login, server-side orders, addresses, favorites and pricing, status polling, API hosting, release APK.
 
+## 10. Small fixes
+- [x] `Rs -0` on the web, "1 items" wording, and See all keeping the chosen category
+- [x] The cart updates its prices, and drops dishes that are gone, when the menu changes
+- [x] The scheduled delivery time is validated, saved and shown
+- [x] A cancelled order isn't shown as delivered
+
 ## 9. Accounts
 - [x] Sign-up, login, sessions and logout on the API
 - [x] Hashed passwords and rate limiting
