@@ -7,6 +7,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/phone_dialog.dart';
 import '../../data/auth_repository.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
@@ -67,6 +68,36 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       setState(() {
         _busy = false;
         _error = e is AuthException ? e.message : 'Something went wrong. Try again.';
+      });
+    }
+  }
+
+  Future<void> _google() async {
+    if (_busy) return;
+    if (ref.read(googleIdentityProvider) == null) {
+      showYLSnack(context, 'Google sign-in isn’t set up in this build', icon: Icons.info_outline_rounded);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final signedIn = await ref.read(authProvider.notifier).signInWithGoogle();
+      if (!mounted) return;
+      if (!signedIn) {
+        setState(() => _busy = false);
+        showYLSnack(context, 'Google sign-in was cancelled', icon: Icons.info_outline_rounded);
+        return;
+      }
+      // Google doesn't share a phone number; checkout asks again if this is skipped.
+      if (ref.read(authProvider)?.phone.isEmpty ?? false) await askForPhone(context);
+      if (mounted) context.go(Routes.home);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = e is AuthException ? e.message : 'Google sign-in failed. Try again.';
       });
     }
   }
@@ -278,7 +309,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             child: _SocialButton(
                               icon: Icons.language_rounded,
                               label: 'Google',
-                              onTap: () => _comingSoon('Google'),
+                              onTap: _google,
                             ),
                           ),
                         ],

@@ -7,6 +7,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
 
@@ -91,7 +92,7 @@ class ProfileScreen extends ConsumerWidget {
                             const SizedBox(height: 3),
                             Text(account.email, style: AppText.body(13, color: c.textSecondary)),
                             const SizedBox(height: 3),
-                            Text(account.phone, style: AppText.body(13, color: c.textSecondary)),
+                            Text(account.phone.isEmpty ? 'Add a phone number' : account.phone, style: AppText.body(13, color: c.textSecondary)),
                           ],
                         ),
                       ),
@@ -102,7 +103,8 @@ class ProfileScreen extends ConsumerWidget {
                           label: 'Edit profile',
                           excludeSemantics: true,
                           child: Pressable(
-                            onTap: () => soon('Editing your profile'),
+                            // Only the phone number can be changed so far.
+                            onTap: () => ref.read(authProvider) == null ? soon('Editing your profile') : askForPhone(context),
                             child: Container(
                               width: 44,
                               height: 44,
