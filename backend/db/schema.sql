@@ -119,3 +119,17 @@ ALTER TABLE orders ADD COLUMN IF NOT EXISTS scheduled_for timestamptz;
 
 -- When the status last changed. The app uses it to place the rider on the map.
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS status_changed_at timestamptz NOT NULL DEFAULT now();
+
+-- Whether the user has shown they own their email: by Google, by an emailed code, or by resetting a password.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT false;
+UPDATE users SET email_verified = true WHERE google_sub IS NOT NULL AND NOT email_verified;
+
+-- One live code per user and purpose ('verify' or 'reset'). Only a hash is stored.
+CREATE TABLE IF NOT EXISTS email_codes (
+  user_id    text NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  purpose    text NOT NULL CHECK (purpose IN ('verify', 'reset')),
+  code_hash  text NOT NULL,
+  expires_at timestamptz NOT NULL,
+  attempts   integer NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, purpose)
+);
