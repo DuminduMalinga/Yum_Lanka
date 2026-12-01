@@ -267,26 +267,26 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     translucent: true,
                     onPressed: () => context.canPop() ? context.pop() : context.go(Routes.orders),
                   ),
-                  const Spacer(),
-                  Flexible(
-                    child: Container(
-                      height: 44,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: c.background.withValues(alpha: .85),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: c.border),
-                      ),
-                      child: Text(
-                        'Order #${order.id}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.body(13, weight: FontWeight.w600),
+                  Expanded(
+                    child: Center(
+                      child: Container(
+                        height: 44,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: c.background.withValues(alpha: .85),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: c.border),
+                        ),
+                        child: Text(
+                          'Order #${order.id}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(13, weight: FontWeight.w600),
+                        ),
                       ),
                     ),
                   ),
-                  const Spacer(),
                   CircleIconButton(
                     icon: Icons.help_outline_rounded,
                     tooltip: 'Help',
