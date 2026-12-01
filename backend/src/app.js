@@ -10,9 +10,11 @@ import { OrderError } from './pricing.js';
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** @param db anything with a pg-style `query(sql, params)` method. */
-export function createApp(db, { logError = console.error, payhere = null, google = null, adminToken = null, adminLimiter } = {}) {
+export function createApp(db, { logError = console.error, payhere = null, google = null, adminToken = null, adminLimiter, trustProxy = false } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  // Behind a hosting proxy the real caller is in X-Forwarded-For; without this every caller shares one address.
+  if (trustProxy) app.set('trust proxy', 1);
 
   app.use((req, res, next) => {
     const { origin } = req.headers;

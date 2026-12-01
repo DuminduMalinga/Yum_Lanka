@@ -17,7 +17,7 @@ pool.on('error', (err) => console.error('Idle database connection error:', err.m
 const payhere = payhereConfig(process.env);
 const google = googleVerifier(process.env);
 const adminToken = validAdminToken(process.env.ADMIN_TOKEN) ? process.env.ADMIN_TOKEN : null;
-createApp(pool, { payhere, google, adminToken }).listen(Number(PORT), HOST, () => {
+createApp(pool, { payhere, google, adminToken, trustProxy: process.env.TRUST_PROXY === '1' }).listen(Number(PORT), HOST, () => {
   console.log(`YumLanka API on http://${HOST}:${PORT}`);
   console.log(`Kitchen page: ${adminToken ? `on, at /admin` : 'off (set ADMIN_TOKEN, 24+ characters)'}`);
   console.log(`Google sign-in: ${google ? 'on' : 'off (see GOOGLE_SIGNIN_SETUP.md)'}`);
