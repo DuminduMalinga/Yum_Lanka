@@ -62,7 +62,8 @@ class _PaymentViewState extends ConsumerState<PaymentView> {
   }
 
   Future<void> _pay() async {
-    final url = widget.order.checkoutUrl;
+    final url = await ref.read(ordersProvider.notifier).paymentLink(widget.order.id);
+    if (!mounted) return;
     var opened = false;
     if (url != null) {
       try {

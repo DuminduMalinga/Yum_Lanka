@@ -14,9 +14,19 @@ class OrderException implements Exception {
   String toString() => message;
 }
 
+/// [sessionToken] links a new order to the signed-in account, and lets its owner read or pay
+/// an order placed on another device.
 abstract interface class OrderRepository {
-  Future<Order> place({required CartState cart, required PaymentMethod payment, required Customer customer});
-  Future<PaymentStatus> paymentStatus(Order order);
+  Future<Order> place({
+    required CartState cart,
+    required PaymentMethod payment,
+    required Customer customer,
+    String? sessionToken,
+  });
+  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken});
+
+  /// A fresh address of the payment page. It replaces any earlier link.
+  Future<String> paymentLink(Order order, {String? sessionToken});
 }
 
 class ApiOrderRepository implements OrderRepository {
@@ -29,13 +39,21 @@ class ApiOrderRepository implements OrderRepository {
   final Duration timeout;
 
   @override
-  Future<Order> place({required CartState cart, required PaymentMethod payment, required Customer customer}) async {
+  Future<Order> place({
+    required CartState cart,
+    required PaymentMethod payment,
+    required Customer customer,
+    String? sessionToken,
+  }) async {
     // Only ids and quantities are sent. The server sets every price; the expected total
     // lets it refuse the order if the customer was shown a different amount.
     final body = await _send(
       () => _client.post(
         Uri.parse('$_base/orders'),
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          if (sessionToken != null) 'Authorization': 'Bearer $sessionToken',
+        },
         body: jsonEncode({
           'restaurantId': cart.restaurantId,
           'paymentMethod': payment.name,
@@ -63,13 +81,25 @@ class ApiOrderRepository implements OrderRepository {
     });
   }
 
+  Map<String, String> _auth(Order order, String? sessionToken) =>
+      {'Authorization': 'Bearer ${order.accessToken ?? sessionToken}'};
+
   @override
-  Future<PaymentStatus> paymentStatus(Order order) async {
+  Future<PaymentStatus> paymentStatus(Order order, {String? sessionToken}) async {
     final body = await _send(
-      () => _client.get(Uri.parse('$_base/orders/${order.id}'), headers: {'Authorization': 'Bearer ${order.accessToken}'}),
+      () => _client.get(Uri.parse('$_base/orders/${order.id}'), headers: _auth(order, sessionToken)),
       expected: 200,
     );
     return PaymentStatus.values.byName((body['order'] as Map<String, dynamic>)['paymentStatus'] as String);
+  }
+
+  @override
+  Future<String> paymentLink(Order order, {String? sessionToken}) async {
+    final body = await _send(
+      () => _client.post(Uri.parse('$_base/orders/${order.id}/pay-link'), headers: _auth(order, sessionToken)),
+      expected: 200,
+    );
+    return body['checkoutUrl'] as String;
   }
 
   Future<Map<String, dynamic>> _send(Future<http.Response> Function() request, {required int expected}) async {
