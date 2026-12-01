@@ -360,8 +360,10 @@ class Order {
   /// The server page that sends the customer to PayHere.
   final String? checkoutUrl;
 
-  /// An online order isn't confirmed until the server says it is paid.
-  bool get awaitingPayment => payment == PaymentMethod.online && accessToken != null && paymentStatus != PaymentStatus.paid;
+  /// An online order isn't confirmed until the server says it is paid. Demo orders never wait:
+  /// their status stays [PaymentStatus.cod].
+  bool get awaitingPayment =>
+      payment == PaymentMethod.online && paymentStatus != PaymentStatus.cod && paymentStatus != PaymentStatus.paid;
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -417,4 +419,30 @@ class Customer {
   final String city;
 
   Map<String, Object?> toJson() => {'name': name, 'email': email, 'phone': phone, 'address': address, 'city': city};
+}
+
+/// A saved delivery address.
+@immutable
+class Address {
+  const Address({this.id = '', required this.label, required this.line, required this.city, this.isDefault = false});
+
+  factory Address.fromJson(Map<String, dynamic> json) => Address(
+    id: json['id'] as String,
+    label: json['label'] as String,
+    line: json['line'] as String,
+    city: json['city'] as String,
+    isDefault: json['isDefault'] as bool? ?? false,
+  );
+
+  /// Empty for an address that hasn't been saved yet.
+  final String id;
+  final String label;
+  final String line;
+  final String city;
+  final bool isDefault;
+
+  Address copyWith({String? id, bool? isDefault}) =>
+      Address(id: id ?? this.id, label: label, line: line, city: city, isDefault: isDefault ?? this.isDefault);
+
+  Map<String, Object?> toJson() => {'id': id, 'label': label, 'line': line, 'city': city, 'isDefault': isDefault};
 }
