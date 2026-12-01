@@ -48,6 +48,15 @@ The app reads restaurants and menus from Neon (Postgres) through a Node/Express 
 ## Later
 Real login, server-side orders, addresses, favorites and pricing, status polling, API hosting, release APK.
 
+## 9. Accounts
+- [x] Sign-up, login, sessions and logout on the API
+- [x] Hashed passwords and rate limiting
+- [x] App login with the token in secure storage
+- [x] Check sign-up, restart, logout and a wrong password on the emulator
+- [ ] Google sign-in without Firebase
+- [ ] Saved addresses, favorites and order history per account on the server
+- [ ] Password reset and email verification
+
 ## 8. Payments (PayHere sandbox)
 - [x] Price and save orders on the server
 - [x] Signed sandbox checkout and verified payment notifications
