@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
@@ -119,6 +120,23 @@ class ProfileScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                if (ref.watch(authProvider) case final user? when !user.emailVerified) ...[
+                  const SizedBox(height: 10),
+                  CardBox(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+                    radius: 20,
+                    child: Row(
+                      children: [
+                        Icon(Icons.mark_email_unread_outlined, size: 22, color: context.c.accent),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text('Your email isn’t confirmed yet', style: AppText.body(14, weight: FontWeight.w600)),
+                        ),
+                        TextButton(onPressed: () => confirmEmail(context), child: const Text('Confirm')),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 // Quick stats
                 Row(

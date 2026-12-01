@@ -7,6 +7,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../data/auth_repository.dart';
 import '../../data/models.dart';
@@ -99,6 +100,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         _busy = false;
         _error = e is AuthException ? e.message : 'Google sign-in failed. Try again.';
       });
+    }
+  }
+
+  Future<void> _forgot() async {
+    if (ref.read(authRepositoryProvider) == null) {
+      showYLSnack(context, 'Accounts need the server, which this build doesn’t use', icon: Icons.info_outline_rounded);
+      return;
+    }
+    final changed = await resetPassword(context, email: _email.text.trim());
+    if (changed && mounted) {
+      _password.clear();
+      showYLSnack(context, 'Password changed. Log in with the new one.', icon: Icons.check_circle_outline_rounded);
     }
   }
 
@@ -254,8 +267,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () =>
-                                showYLSnack(context, 'Password reset isn’t available yet', icon: Icons.info_outline_rounded),
+                            onPressed: _forgot,
                             child: Text(
                               'Forgot password?',
                               style: AppText.body(14, weight: FontWeight.w600, color: context.c.accent),
