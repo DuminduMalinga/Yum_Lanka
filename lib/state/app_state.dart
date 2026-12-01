@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -6,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
+import '../data/account_repository.dart';
+import '../data/auth_repository.dart';
 import '../data/catalog.dart';
 import '../data/catalog_repository.dart';
 import '../data/mock_data.dart';
@@ -13,6 +16,7 @@ import '../data/models.dart';
 import '../data/order_repository.dart';
 import '../data/sample_orders.dart';
 import 'auth_state.dart';
+import 'saved_state.dart';
 
 /// Overridden in `main()` with the loaded instance.
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider not overridden'));
@@ -120,19 +124,70 @@ final restaurantsProvider = Provider<AsyncValue<List<Restaurant>>>((ref) {
 // Favorites
 // ---------------------------------------------------------------------------
 
+/// With an account, favorites are saved on the server and copied here for offline use.
+/// The heart changes at once and is put back if the server can't save it.
 class FavoritesNotifier extends Notifier<List<String>> {
+  late String _key;
+  int _revision = 0;
+  Future<void> _queue = Future.value();
   SharedPreferences get _p => ref.read(prefsProvider);
 
   @override
-  List<String> build() => _p.getStringList(_key) ?? const ['nuga-gama', 'balaji-dosai', 'pedlars-inn-cafe'];
+  List<String> build() {
+    final userId = ref.watch(authProvider.select((user) => user?.id));
+    _key = userId == null ? 'favoriteIds' : 'favoriteIds:$userId';
+    if (userId != null && ref.watch(accountRepositoryProvider) != null) scheduleMicrotask(sync);
+    // Demo mode starts with a few favorites; a new account starts with none.
+    return _p.getStringList(_key) ?? (userId == null ? const ['nuga-gama', 'balaji-dosai', 'pedlars-inn-cafe'] : const []);
+  }
 
-  /// A new key, so ids saved against the old sample data are not carried over.
-  static const _key = 'favoriteIds';
+  (AccountRepository, String)? get _remote {
+    final repository = ref.read(accountRepositoryProvider);
+    final token = ref.read(authProvider) == null ? null : ref.read(authProvider.notifier).token;
+    return repository == null || token == null ? null : (repository, token);
+  }
+
+  Future<void> sync() async {
+    if (!ref.mounted) return;
+    final remote = _remote;
+    if (remote == null) return;
+    final key = _key, revision = _revision;
+    try {
+      final list = await remote.$1.favorites(remote.$2);
+      if (ref.mounted && key == _key && revision == _revision) _save(list);
+    } on AuthException catch (e) {
+      if (e.unauthorized && ref.mounted) await ref.read(authProvider.notifier).verify();
+    }
+  }
 
   bool isFav(String id) => state.contains(id);
 
-  void toggle(String id) => _save(state.contains(id) ? [...state.where((x) => x != id)] : [...state, id]);
-  void remove(String id) => _save([...state.where((x) => x != id)]);
+  Future<void> toggle(String id) => _setSaved(id, !state.contains(id));
+  Future<void> remove(String id) => _setSaved(id, false);
+
+  Future<void> _setSaved(String id, bool saved) {
+    if (state.contains(id) == saved) return _queue;
+    _revision++;
+    _apply(id, saved);
+    final remote = _remote;
+    if (remote == null) return Future.value();
+    final key = _key;
+    // One request at a time, so quick taps reach the server in the order they were made.
+    return _queue = _queue.then((_) async {
+      try {
+        await remote.$1.setFavorite(remote.$2, id, saved);
+      } on AuthException catch (e) {
+        if (!ref.mounted || key != _key) return;
+        _apply(id, !saved);
+        ref.read(syncProblemProvider.notifier).report('Couldn’t save your favorite. ${e.message}');
+        if (e.unauthorized) await ref.read(authProvider.notifier).verify();
+      }
+    });
+  }
+
+  void _apply(String id, bool saved) {
+    if (state.contains(id) != saved) _save(saved ? [...state, id] : [...state.where((x) => x != id)]);
+  }
 
   void _save(List<String> next) {
     state = next;
@@ -314,6 +369,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
   List<Order> build() {
     final userId = ref.watch(authProvider.select((user) => user?.id));
     _key = userId == null ? 'orders' : 'orders:$userId';
+    if (userId != null && ref.watch(accountRepositoryProvider) != null) scheduleMicrotask(sync);
     // Sample history is for demo mode only; a new account starts empty.
     List<Order> fallback() => userId == null ? sampleOrders() : [];
     final raw = _p.getString(_key);
@@ -330,6 +386,52 @@ class OrdersNotifier extends Notifier<List<Order>> {
     _p.setString(_key, jsonEncode([for (final o in next) o.toJson()]));
   }
 
+  String? get _sessionToken => ref.read(authProvider) == null ? null : ref.read(authProvider.notifier).token;
+
+  /// Brings in the account's order history from the server. Returns false if it couldn't.
+  /// Delivery progress is still simulated on this device, so a local copy keeps its own.
+  Future<bool> sync() async {
+    if (!ref.mounted) return false;
+    final repository = ref.read(accountRepositoryProvider);
+    final token = _sessionToken;
+    if (repository == null || token == null) return true;
+    final key = _key;
+    final List<Order> remote;
+    try {
+      remote = await repository.orders(token);
+    } on AuthException catch (e) {
+      if (e.unauthorized && ref.mounted) await ref.read(authProvider.notifier).verify();
+      return false;
+    }
+    if (!ref.mounted || key != _key) return false;
+    final local = {for (final o in state) o.id: o};
+    final newlyPaid = <Order>[];
+    final merged = [
+      for (final order in remote)
+        if (local.remove(order.id) case final mine?) mine.copyWith(paymentStatus: order.paymentStatus) else order,
+    ];
+    for (final order in merged) {
+      final before = byId(order.id);
+      if (before != null && before.awaitingPayment && order.paymentStatus == PaymentStatus.paid) newlyPaid.add(order);
+    }
+    // Anything only this device knows about, such as an order from before accounts kept history.
+    _set([...merged, ...local.values]..sort((a, b) => b.placedAt.compareTo(a.placedAt)));
+    newlyPaid.forEach(_clearCartIfPaidFor);
+    return true;
+  }
+
+  /// A page where this order can be paid, or null if none can be had.
+  Future<String?> paymentLink(String id) async {
+    final repository = ref.read(orderRepositoryProvider);
+    final order = byId(id);
+    if (repository == null || order == null) return null;
+    try {
+      return await repository.paymentLink(order, sessionToken: _sessionToken);
+    } on OrderException {
+      return order.checkoutUrl;
+    }
+  }
+
   /// Places the cart. With an API the server prices and saves the order. A cash order empties
   /// the cart now; an online order keeps it until payment is confirmed.
   Future<Order> submit({required CartState cart, required PaymentMethod payment}) async {
@@ -340,7 +442,15 @@ class OrdersNotifier extends Notifier<List<Order>> {
       ref.read(cartProvider.notifier).clear();
       return order;
     }
-    final order = await repository.place(cart: cart, payment: payment, customer: ref.read(accountProvider));
+    final token = _sessionToken;
+    final Order order;
+    try {
+      order = await repository.place(cart: cart, payment: payment, customer: ref.read(accountProvider), sessionToken: token);
+    } on OrderException {
+      // If the session has ended, this signs out.
+      if (token != null) await ref.read(authProvider.notifier).verify();
+      rethrow;
+    }
     _set([order, ...state]);
     if (payment == PaymentMethod.cash) ref.read(cartProvider.notifier).clear();
     return order;
@@ -351,7 +461,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
     final repository = ref.read(orderRepositoryProvider);
     final order = byId(id);
     if (repository == null || order == null || !order.awaitingPayment) return;
-    final status = await repository.paymentStatus(order);
+    final status = await repository.paymentStatus(order, sessionToken: _sessionToken);
     if (!ref.mounted || status == byId(id)?.paymentStatus) return;
     _set([for (final o in state) o.id == id ? o.copyWith(paymentStatus: status) : o]);
     if (status == PaymentStatus.paid) _clearCartIfPaidFor(order);
@@ -382,7 +492,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
       placedAt: DateTime.now(),
       status: OrderStatus.placed,
       payment: payment,
-      address: MockData.homeAddress,
+      address: ref.read(accountProvider).address,
     );
     _set([order, ...state]);
     return order;
