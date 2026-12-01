@@ -1,12 +1,12 @@
 // Sign-up, login and sessions. A session is a random token; the database keeps only its hash,
 // so logging out (deleting the row) really ends it.
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
 import { ownsEmail } from './google.js';
 import { hashPassword, verifyPassword } from './passwords.js';
+import { bearerToken as bearer, findSessionUser, sha256 } from './session.js';
 
 const SESSION_DAYS = 30;
-const sha256 = (text) => createHash('sha256').update(text).digest('hex');
 
 export class AuthError extends Error {
   constructor(message, status = 400) {
@@ -82,8 +82,6 @@ export function authRoutes(db, { limiter = createLimiter(), google = null } = {}
     return token;
   }
 
-  const bearer = (req) => req.get('authorization')?.match(/^Bearer (\S+)$/)?.[1];
-
   router.post('/auth/signup', json, async (req, res) => {
     allow(`signup ${req.ip}`);
     const name = cleanName(field(req.body?.name, 'Name', { min: 2, max: 100 }));
@@ -156,16 +154,9 @@ export function authRoutes(db, { limiter = createLimiter(), google = null } = {}
   });
 
   async function sessionUser(req) {
-    const token = bearer(req);
-    const { rows } = token
-      ? await db.query(
-          `SELECT u.id, u.name, u.email, u.phone FROM sessions s JOIN users u ON u.id = s.user_id
-           WHERE s.token_hash = $1 AND s.expires_at > now()`,
-          [sha256(token)],
-        )
-      : { rows: [] };
-    if (!rows[0]) throw new AuthError('Please log in again', 401);
-    return rows[0];
+    const user = await findSessionUser(db, bearer(req));
+    if (!user) throw new AuthError('Please log in again', 401);
+    return user;
   }
 
   router.get('/auth/me', async (req, res) => {
