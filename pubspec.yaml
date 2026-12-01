@@ -53,6 +53,7 @@ dependencies:
   latlong2: ^0.10.1
   http: ^1.6.0
   flutter_secure_storage: ^11.2.0
+  google_sign_in: ^7.2.0
 
 dev_dependencies:
   flutter_test:
