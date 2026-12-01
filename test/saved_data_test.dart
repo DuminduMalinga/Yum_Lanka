@@ -254,7 +254,7 @@ void main() {
     expect(container.read(signedInProvider), isFalse);
   });
 
-  test('order history merges the server’s list with this device’s progress', () async {
+  test('order history takes the server’s status and keeps what only this device has', () async {
     server.history['token-a'] = [order('YL-SAME', payment: PaymentStatus.pending, day: 2)];
     await prefs.setString(
       'orders:a',
@@ -272,7 +272,8 @@ void main() {
     expect(await container.read(ordersProvider.notifier).sync(), isTrue);
     final orders = container.read(ordersProvider);
     expect(orders.map((o) => o.id), ['YL-OTHER-DEVICE', 'YL-SAME', 'YL-LOCAL']);
-    expect((orders[1].status, orders[1].paymentStatus), (OrderStatus.preparing, PaymentStatus.paid));
+    // The server decides the status, so its "placed" replaces this device's older "preparing".
+    expect((orders[1].status, orders[1].paymentStatus), (OrderStatus.placed, PaymentStatus.paid));
     // Unpaid, and known only from the server: it still waits for payment here.
     expect(orders.first.awaitingPayment, isTrue);
   });

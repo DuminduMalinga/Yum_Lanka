@@ -59,4 +59,4 @@ cd backend && npm test
 
 With the API, sign-up and login are real: passwords are stored hashed, and the session token is kept in the device's secure storage. Without it the app runs in demo mode with no accounts. Google sign-in (Android, without Firebase) is built; to turn it on, follow [GOOGLE_SIGNIN_SETUP.md](GOOGLE_SIGNIN_SETUP.md). Phone sign-in, password reset and email verification aren't built. A signed-in account's addresses, favorites and order history are saved on the server.
 
-Delivery tracking is simulated. Payments use PayHere's sandbox only. With the API, orders are priced and saved on the server; without it they stay on the device. See [TASKS.md](TASKS.md).
+With the API, an order's status comes from the server and is moved along on the kitchen page (`/admin`, see [backend/README.md](backend/README.md)); the rider's route on the map is illustrative. Without the API, delivery is simulated. Payments use PayHere's sandbox only. With the API, orders are priced and saved on the server; without it they stay on the device. See [TASKS.md](TASKS.md).

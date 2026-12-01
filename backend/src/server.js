@@ -1,5 +1,6 @@
 import pg from 'pg';
 import { createApp } from './app.js';
+import { validAdminToken } from './admin.js';
 import { googleVerifier } from './google.js';
 import { payhereConfig } from './payhere.js';
 
@@ -15,8 +16,10 @@ pool.on('error', (err) => console.error('Idle database connection error:', err.m
 
 const payhere = payhereConfig(process.env);
 const google = googleVerifier(process.env);
-createApp(pool, { payhere, google }).listen(Number(PORT), HOST, () => {
+const adminToken = validAdminToken(process.env.ADMIN_TOKEN) ? process.env.ADMIN_TOKEN : null;
+createApp(pool, { payhere, google, adminToken }).listen(Number(PORT), HOST, () => {
   console.log(`YumLanka API on http://${HOST}:${PORT}`);
+  console.log(`Kitchen page: ${adminToken ? `on, at /admin` : 'off (set ADMIN_TOKEN, 24+ characters)'}`);
   console.log(`Google sign-in: ${google ? 'on' : 'off (see GOOGLE_SIGNIN_SETUP.md)'}`);
   console.log(payhere ? `PayHere sandbox: on, public URL ${payhere.publicUrl}` : 'PayHere sandbox: off (see .env.example)');
 });

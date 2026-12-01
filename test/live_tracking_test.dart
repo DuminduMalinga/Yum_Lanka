@@ -1,0 +1,172 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:yum_lanka/core/theme/app_theme.dart';
+import 'package:yum_lanka/data/models.dart';
+import 'package:yum_lanka/data/order_repository.dart';
+import 'package:yum_lanka/features/tracking/tracking_screen.dart';
+import 'package:yum_lanka/state/app_state.dart';
+
+import 'support/fixture.dart';
+
+const _paradise = 'little-paradise-anuradhapura';
+
+/// A kitchen that moves the order when the test says so.
+class FakeKitchen implements OrderRepository {
+  OrderStatus status = OrderStatus.placed;
+  DateTime? changedAt;
+  var asked = 0;
+
+  @override
+  Future<Order> place({
+    required CartState cart,
+    required PaymentMethod payment,
+    required Customer customer,
+    String? sessionToken,
+    DateTime? scheduledFor,
+  }) async => Order(
+    id: 'YL-LIVE0001',
+    restaurantId: cart.restaurantId!,
+    restaurantName: cart.restaurant!.name,
+    restaurantImage: cart.restaurant!.image,
+    etaMinutes: 30,
+    lines: const [],
+    total: cart.total,
+    placedAt: DateTime.now(),
+    status: OrderStatus.placed,
+    payment: payment,
+    paymentStatus: PaymentStatus.cod,
+    address: 'Test',
+    accessToken: 'token',
+  );
+
+  @override
+  Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
+    asked++;
+    return order.copyWith(status: status, statusChangedAt: changedAt);
+  }
+
+  @override
+  Future<String> paymentLink(Order order, {String? sessionToken}) async => throw UnimplementedError();
+}
+
+void main() {
+  GoogleFonts.config.allowRuntimeFetching = false;
+  late SharedPreferences prefs;
+  late FakeKitchen kitchen;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+    kitchen = FakeKitchen();
+  });
+
+  Future<(ProviderContainer, Order)> placed() async {
+    final container = ProviderContainer(
+      overrides: [prefsProvider.overrideWithValue(prefs), orderRepositoryProvider.overrideWithValue(kitchen)],
+    );
+    addTearDown(container.dispose);
+    final dish = dishById('$_paradise--lime-juice');
+    container.read(cartProvider.notifier).add(restaurantById(_paradise), dish);
+    final order = await container.read(ordersProvider.notifier).submit(cart: container.read(cartProvider), payment: PaymentMethod.cash);
+    return (container, order);
+  }
+
+  test('an order takes the status the kitchen gives it, and when it changed', () async {
+    final (container, order) = await placed();
+    final sent = DateTime.now().subtract(const Duration(minutes: 3));
+    kitchen
+      ..status = OrderStatus.onTheWay
+      ..changedAt = sent;
+    await container.read(ordersProvider.notifier).refresh(order.id);
+    final now = container.read(ordersProvider).first;
+    expect((now.status, now.statusChangedAt), (OrderStatus.onTheWay, sent));
+    expect(now.accessToken, 'token'); // what only this device has is kept
+    expect(Order.fromJson(now.toJson()).statusChangedAt?.toUtc(), sent.toUtc());
+  });
+
+  test('without a server nothing is asked, because the order is simulated here', () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer(overrides: [prefsProvider.overrideWithValue(await SharedPreferences.getInstance())]);
+    addTearDown(container.dispose);
+    final notifier = container.read(ordersProvider.notifier);
+    expect(notifier.followsServer, isFalse);
+    await notifier.refresh(container.read(ordersProvider).first.id);
+  });
+
+  test('the API client reads the order and when its status changed', () async {
+    final repository = ApiOrderRepository(
+      'http://localhost:3000',
+      client: MockClient((request) async {
+        expect(request.headers['Authorization'], 'Bearer token');
+        return http.Response(
+          jsonEncode({
+            'order': {
+              'id': 'YL-LIVE0001', 'restaurantId': _paradise, 'restaurantName': 'P', 'restaurantImage': 'x.svg',
+              'etaMinutes': 30, 'total': 100, 'lines': [], 'placedAt': '2026-12-02T10:00:00.000Z',
+              'status': 'preparing', 'paymentMethod': 'cash', 'paymentStatus': 'cod', 'address': 'Here',
+              'statusChangedAt': '2026-12-02T10:05:00.000Z',
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    final (_, order) = await placed();
+    final fresh = await repository.fetchOrder(order);
+    expect((fresh.status, fresh.statusChangedAt?.toUtc()), (OrderStatus.preparing, DateTime.utc(2026, 12, 2, 10, 5)));
+  });
+
+  testWidgets('the tracking screen follows the kitchen and runs no timer of its own', (tester) async {
+    final original = FlutterError.onError;
+    FlutterError.onError = (d) {
+      final text = d.exceptionAsString();
+      if (text.contains('google_fonts') || text.contains('GoogleFonts') || text.contains('NetworkImage')) return;
+      original?.call(d);
+    };
+    addTearDown(() => FlutterError.onError = original);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final (container, order) = await placed();
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(theme: AppTheme.dark, home: TrackingScreen(orderId: order.id)),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('We’ve received your order'), findsOneWidget);
+
+    // The simulation would have moved it on after 4 and 8 seconds. It must not.
+    await tester.pump(const Duration(seconds: 12));
+    expect(find.text('We’ve received your order'), findsOneWidget);
+    expect(kitchen.asked, greaterThan(1));
+
+    kitchen.status = OrderStatus.preparing;
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('The kitchen is preparing your food'), findsOneWidget);
+
+    kitchen
+      ..status = OrderStatus.onTheWay
+      ..changedAt = DateTime.now().subtract(const Duration(minutes: 2));
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('Kasun is on the way to you'), findsOneWidget);
+    // Two minutes into a twelve-minute ride: about ten minutes left.
+    expect(find.textContaining(RegExp(r'^(9:5\d|10:0\d) min$')), findsOneWidget);
+
+    kitchen.status = OrderStatus.delivered;
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('Your food has arrived'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+}

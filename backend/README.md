@@ -40,6 +40,17 @@ npm test                  # runs without a database
 
 The `/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history.
 
+## Kitchen page
+
+Orders only move along when the kitchen says so. Set `ADMIN_TOKEN` in `.env` to a random string of at least 24 characters, restart, and open `http://127.0.0.1:3000/admin`. Paste the token once (it stays in that browser tab only). The page lists active orders and moves each one: placed → preparing → on the way → delivered, or cancelled. An online order cannot be cooked until it is paid. Without a token the page and its routes are off. Wrong tokens are rate limited.
+
+| Method | Path | Does |
+|---|---|---|
+| GET | `/admin/api/orders` | `{ active, recent }`, with customer details |
+| POST | `/admin/api/orders/:id/status` | `{ status, from }`; refused with 409 if the order has moved since `from` |
+
+The app polls the order every few seconds, so a change shows up quickly. Without `API_URL` the app still simulates delivery on the device.
+
 Run `npm run db:tables` to create any missing tables without touching existing data. For payment routes see [PAYHERE_SETUP.md](../PAYHERE_SETUP.md).
 
 Passwords are hashed with scrypt. Sessions last 30 days and only a hash of each token is stored. Login and sign-up attempts are limited in memory, which works for a single server. Behind a hosting proxy, set Express's `trust proxy` so the limit sees real addresses.

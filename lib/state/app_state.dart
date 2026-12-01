@@ -427,7 +427,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
   String? get _sessionToken => ref.read(authProvider) == null ? null : ref.read(authProvider.notifier).token;
 
   /// Brings in the account's order history from the server. Returns false if it couldn't.
-  /// Delivery progress is still simulated on this device, so a local copy keeps its own.
+  /// The server decides each order's status; this device keeps only what is its own, such as the order token.
   Future<bool> sync() async {
     if (!ref.mounted) return false;
     final repository = ref.read(accountRepositoryProvider);
@@ -446,7 +446,10 @@ class OrdersNotifier extends Notifier<List<Order>> {
     final newlyPaid = <Order>[];
     final merged = [
       for (final order in remote)
-        if (local.remove(order.id) case final mine?) mine.copyWith(paymentStatus: order.paymentStatus) else order,
+        if (local.remove(order.id) case final mine?)
+          mine.copyWith(status: order.status, paymentStatus: order.paymentStatus, statusChangedAt: order.statusChangedAt)
+        else
+          order,
     ];
     for (final order in merged) {
       final before = byId(order.id);
@@ -501,15 +504,32 @@ class OrdersNotifier extends Notifier<List<Order>> {
   }
 
   /// Asks the server whether an online order has been paid.
-  Future<void> refreshPayment(String id) async {
+  Future<void> refreshPayment(String id) => refresh(id);
+
+  /// Asks the server how an order stands now: its payment and where it is in the kitchen.
+  /// Without a server the order is simulated on this device instead, so there is nothing to ask.
+  Future<void> refresh(String id) async {
     final repository = ref.read(orderRepositoryProvider);
     final order = byId(id);
-    if (repository == null || order == null || !order.awaitingPayment) return;
-    final status = await repository.paymentStatus(order, sessionToken: _sessionToken);
-    if (!ref.mounted || status == byId(id)?.paymentStatus) return;
-    _set([for (final o in state) o.id == id ? o.copyWith(paymentStatus: status) : o]);
-    if (status == PaymentStatus.paid) _clearCartIfPaidFor(order);
+    if (repository == null || order == null) return;
+    final fresh = await repository.fetchOrder(order, sessionToken: _sessionToken);
+    final now = byId(id);
+    if (!ref.mounted || now == null) return;
+    final unchanged =
+        fresh.status == now.status && fresh.paymentStatus == now.paymentStatus && fresh.statusChangedAt == now.statusChangedAt;
+    if (unchanged) return;
+    _set([
+      for (final o in state)
+        if (o.id == id)
+          o.copyWith(status: fresh.status, paymentStatus: fresh.paymentStatus, statusChangedAt: fresh.statusChangedAt)
+        else
+          o,
+    ]);
+    if (order.awaitingPayment && fresh.paymentStatus == PaymentStatus.paid) _clearCartIfPaidFor(order);
   }
+
+  /// Whether the kitchen, not this device, decides how far this order has got.
+  bool get followsServer => ref.read(orderRepositoryProvider) != null;
 
   /// Leaves the cart alone if it has been changed since the order was placed.
   void _clearCartIfPaidFor(Order order) {

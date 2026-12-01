@@ -63,7 +63,8 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Create the Google OAuth clients and turn Google sign-in on in the API
 - [x] Sign in with a real Google account on the emulator
 - [x] Saved addresses, favorites and order history per account on the server
-- [ ] Live delivery status from the server (progress is still simulated on each device)
+- [x] Live delivery status: the server decides it, a kitchen page moves orders along, the app follows
+- [ ] Real rider positions (the rider's route on the map is illustrative, placed from the status time)
 - [ ] Password reset and email verification
 
 ## 8. Payments (PayHere sandbox)
