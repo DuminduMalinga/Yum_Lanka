@@ -60,6 +60,29 @@ class FakeAuth implements AuthRepository {
 
   @override
   Future<void> logOut(String token) async => loggedOut.add(token);
+
+  final forgotten = <String>[];
+  final resets = <String>[];
+  var codesSent = 0;
+  static const emailedCode = '123456';
+
+  @override
+  Future<void> forgotPassword(String email) async => forgotten.add(email);
+
+  @override
+  Future<void> resetPassword({required String email, required String code, required String password}) async {
+    if (code != emailedCode) throw const AuthException('That code is wrong or has expired');
+    resets.add('$email $password');
+  }
+
+  @override
+  Future<void> sendVerification(String token) async => codesSent++;
+
+  @override
+  Future<User> verifyEmail(String token, String code) async {
+    if (code != emailedCode) throw const AuthException('That code is wrong or has expired');
+    return User(id: _user.id, name: _user.name, email: _user.email, phone: _user.phone, emailVerified: true);
+  }
 }
 
 class FakeGoogle implements GoogleIdentity {
@@ -204,6 +227,102 @@ void main() {
     expect(await container.read(authProvider.notifier).signInWithGoogle(), isFalse);
     expect(auth.googleTokens, isEmpty);
     expect(container.read(signedInProvider), isFalse);
+  });
+
+  test('the API client sends reset and confirmation requests and accepts empty answers', () async {
+    final seen = <String>[];
+    final repository = ApiAuthRepository(
+      'http://localhost:3000',
+      client: MockClient((request) async {
+        seen.add('${request.url.path} ${request.headers['Authorization'] ?? '-'} ${request.body}');
+        if (request.url.path == '/auth/verify') {
+          return http.Response('{"user":{"id":"u1","name":"N","email":"n@e.test","phone":"1","emailVerified":true}}', 200);
+        }
+        return request.url.path == '/auth/reset' ? http.Response('{"error":"That code is wrong or has expired"}', 400) : http.Response('', 204);
+      }),
+    );
+    await repository.forgotPassword('n@e.test');
+    await repository.sendVerification('tok');
+    expect((await repository.verifyEmail('tok', '123456')).emailVerified, isTrue);
+    await expectLater(
+      repository.resetPassword(email: 'n@e.test', code: '000000', password: 'a new password'),
+      throwsA(isA<AuthException>().having((e) => e.message, 'message', 'That code is wrong or has expired')),
+    );
+    expect(seen, [
+      '/auth/forgot - {"email":"n@e.test"}',
+      '/auth/verify/send Bearer tok ',
+      '/auth/verify Bearer tok {"code":"123456"}',
+      '/auth/reset - {"email":"n@e.test","code":"000000","password":"a new password"}',
+    ]);
+  });
+
+  test('confirming the email updates the signed-in user, and a wrong code does not', () async {
+    final container = newContainer();
+    final notifier = container.read(authProvider.notifier);
+    await notifier.logIn(email: _user.email, password: _password);
+    expect(container.read(authProvider)?.emailVerified, isFalse);
+    await notifier.sendVerification();
+    expect(auth.codesSent, 1);
+    await expectLater(notifier.verifyEmail('000000'), throwsA(isA<AuthException>()));
+    expect(container.read(authProvider)?.emailVerified, isFalse);
+    await notifier.verifyEmail(FakeAuth.emailedCode);
+    expect(container.read(authProvider)?.emailVerified, isTrue);
+  });
+
+  testWidgets('Forgot password sends a code, then sets a new password with it', (tester) async {
+    final original = FlutterError.onError;
+    FlutterError.onError = (d) {
+      if (d.exceptionAsString().contains('google_fonts') || d.exceptionAsString().contains('GoogleFonts')) return;
+      original?.call(d);
+    };
+    addTearDown(() => FlutterError.onError = original);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final container = newContainer();
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const YumLankaApp()));
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
+    }
+
+    await settle();
+    appRouter.go(Routes.login);
+    await settle();
+    await tester.tap(find.text('Forgot password?'));
+    await settle();
+    expect(find.text('Reset your password'), findsOneWidget);
+    final fields = find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField));
+
+    await tester.enterText(fields.first, 'not an email');
+    await tester.tap(find.text('Send code'));
+    await settle();
+    expect(find.text('Enter the email you signed up with.'), findsOneWidget);
+    expect(auth.forgotten, isEmpty);
+
+    await tester.enterText(fields.first, _user.email);
+    await tester.tap(find.text('Send code'));
+    await settle();
+    expect(auth.forgotten, [_user.email]);
+    expect(fields, findsNWidgets(3));
+
+    await tester.enterText(fields.at(1), '000000');
+    await tester.enterText(fields.at(2), 'a brand new password');
+    await tester.tap(find.text('Reset password'));
+    await settle();
+    expect(find.text('That code is wrong or has expired'), findsOneWidget);
+    expect(auth.resets, isEmpty);
+
+    await tester.enterText(fields.at(1), FakeAuth.emailedCode);
+    await tester.tap(find.text('Reset password'));
+    await settle();
+    expect(auth.resets, ['${_user.email} a brand new password']);
+    expect(find.text('Reset your password'), findsNothing);
+    expect(find.text('Password changed. Log in with the new one.'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('the Google button asks a new user for a phone number', (tester) async {
