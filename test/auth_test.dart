@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yum_lanka/core/router/app_router.dart';
 import 'package:yum_lanka/data/auth_repository.dart';
+import 'package:yum_lanka/data/google_identity.dart';
 import 'package:yum_lanka/data/mock_data.dart';
 import 'package:yum_lanka/main.dart';
 import 'package:yum_lanka/state/app_state.dart';
@@ -37,6 +38,20 @@ class FakeAuth implements AuthRepository {
     return (token: 'token-1', user: _user);
   }
 
+  /// What a Google account looks like on first sign-in: no phone yet.
+  static const googleUser = User(id: 'g1', name: 'Gayani Silva', email: 'gayani@gmail.com', phone: '');
+  final googleTokens = <String>[];
+
+  @override
+  Future<AuthSession> google(String idToken) async {
+    googleTokens.add(idToken);
+    return (token: 'google-session', user: googleUser);
+  }
+
+  @override
+  Future<User> updatePhone(String token, String phone) async =>
+      User(id: googleUser.id, name: googleUser.name, email: googleUser.email, phone: phone);
+
   @override
   Future<User> currentUser(String token) async {
     if (sessionProblem != null) throw sessionProblem!;
@@ -45,6 +60,16 @@ class FakeAuth implements AuthRepository {
 
   @override
   Future<void> logOut(String token) async => loggedOut.add(token);
+}
+
+class FakeGoogle implements GoogleIdentity {
+  String? token = 'google-id-token';
+  int signOuts = 0;
+
+  @override
+  Future<String?> idToken() async => token;
+  @override
+  Future<void> signOut() async => signOuts++;
 }
 
 class MemoryTokenStore implements TokenStore {
@@ -63,12 +88,14 @@ void main() {
   late SharedPreferences prefs;
   late FakeAuth auth;
   late MemoryTokenStore store;
+  late FakeGoogle google;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     auth = FakeAuth();
     store = MemoryTokenStore();
+    google = FakeGoogle();
   });
 
   ProviderContainer newContainer() {
@@ -77,6 +104,7 @@ void main() {
         prefsProvider.overrideWithValue(prefs),
         authRepositoryProvider.overrideWithValue(auth),
         tokenStoreProvider.overrideWithValue(store),
+        googleIdentityProvider.overrideWithValue(google),
         initialTokenProvider.overrideWithValue(store.token),
         catalogRepositoryProvider.overrideWithValue(FixtureCatalogRepository()),
       ],
@@ -157,6 +185,66 @@ void main() {
       ),
     );
     expect(sent, {'email': 'a@b.test', 'password': 'wrong password'});
+  });
+
+  test('Google sign-in sends the ID token to the server and starts a session', () async {
+    final container = newContainer();
+    expect(await container.read(authProvider.notifier).signInWithGoogle(), isTrue);
+    expect(auth.googleTokens, ['google-id-token']);
+    expect(store.token, 'google-session');
+    await container.read(authProvider.notifier).updatePhone('+94 77 222 2222');
+    expect(container.read(accountProvider).phone, '+94 77 222 2222');
+    await container.read(authProvider.notifier).logOut();
+    expect(google.signOuts, 1);
+  });
+
+  test('backing out of Google sign-in changes nothing', () async {
+    google.token = null;
+    final container = newContainer();
+    expect(await container.read(authProvider.notifier).signInWithGoogle(), isFalse);
+    expect(auth.googleTokens, isEmpty);
+    expect(container.read(signedInProvider), isFalse);
+  });
+
+  testWidgets('the Google button asks a new user for a phone number', (tester) async {
+    final original = FlutterError.onError;
+    FlutterError.onError = (d) {
+      if (d.exceptionAsString().contains('google_fonts') || d.exceptionAsString().contains('GoogleFonts')) return;
+      original?.call(d);
+    };
+    addTearDown(() => FlutterError.onError = original);
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final container = newContainer();
+    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const YumLankaApp()));
+    Future<void> settle() async {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
+    }
+
+    await settle();
+    appRouter.go(Routes.login);
+    await settle();
+    await tester.ensureVisible(find.text('Google'));
+    await tester.tap(find.text('Google'));
+    await settle();
+    expect(find.text('Your phone number'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, '12');
+    await tester.tap(find.text('Save'));
+    await settle();
+    expect(find.text('Enter a valid phone number.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, '0772222222');
+    await tester.tap(find.text('Save'));
+    await settle();
+    expect(find.text('Ayubowan, Gayani'), findsOneWidget);
+    expect(container.read(authProvider)?.phone, '0772222222');
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('the login screen shows errors, then signs in, and logout returns to it', (tester) async {
