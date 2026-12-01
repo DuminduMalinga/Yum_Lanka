@@ -1,5 +1,6 @@
 import express from 'express';
 import { accountRoutes } from './account.js';
+import { adminRoutes } from './admin.js';
 import { AuthError, authRoutes } from './auth.js';
 import { findRestaurant, fullCatalog, listRestaurants } from './catalog.js';
 import { orderRoutes } from './orders.js';
@@ -9,7 +10,7 @@ import { OrderError } from './pricing.js';
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** @param db anything with a pg-style `query(sql, params)` method. */
-export function createApp(db, { logError = console.error, payhere = null, google = null } = {}) {
+export function createApp(db, { logError = console.error, payhere = null, google = null, adminToken = null, adminLimiter } = {}) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -53,6 +54,7 @@ export function createApp(db, { logError = console.error, payhere = null, google
   app.use(authRoutes(db, { google }));
   app.use(accountRoutes(db));
   app.use(orderRoutes(db, payhere));
+  app.use(adminRoutes(db, { adminToken, limiter: adminLimiter }));
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 

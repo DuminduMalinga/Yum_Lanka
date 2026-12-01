@@ -79,7 +79,7 @@ const ORDER_COLUMNS = `id, restaurant_id AS "restaurantId", restaurant_name AS "
   subtotal, delivery_fee AS "deliveryFee", service_fee AS "serviceFee", discount, total,
   payment_method AS "paymentMethod", payment_status AS "paymentStatus", customer, status,
   created_at AS "placedAt", access_token_hash AS "accessTokenHash", pay_key_hash AS "payKeyHash",
-  user_id AS "userId", scheduled_for AS "scheduledFor"`;
+  user_id AS "userId", scheduled_for AS "scheduledFor", status_changed_at AS "statusChangedAt"`;
 
 async function findOrder(db, id) {
   const { rows } = await db.query(`SELECT ${ORDER_COLUMNS} FROM orders WHERE id = $1`, [id]);
