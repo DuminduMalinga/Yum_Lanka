@@ -65,7 +65,8 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Saved addresses, favorites and order history per account on the server
 - [x] Live delivery status: the server decides it, a kitchen page moves orders along, the app follows
 - [ ] Real rider positions (the rider's route on the map is illustrative, placed from the status time)
-- [ ] Password reset and email verification
+- [x] Password reset and email confirmation with emailed codes (needs `RESEND_API_KEY` and `MAIL_FROM` to send)
+- [ ] Send a real reset email once Resend is configured, and check it on a phone
 
 ## 8. Payments (PayHere sandbox)
 - [x] Price and save orders on the server

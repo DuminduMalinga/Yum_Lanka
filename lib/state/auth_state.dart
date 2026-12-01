@@ -94,6 +94,24 @@ class AuthNotifier extends Notifier<User?> {
     if (ref.mounted && _token == token) _remember(user);
   }
 
+  Future<void> forgotPassword(String email) => ref.read(authRepositoryProvider)!.forgotPassword(email);
+
+  Future<void> resetPassword({required String email, required String code, required String password}) =>
+      ref.read(authRepositoryProvider)!.resetPassword(email: email, code: code, password: password);
+
+  Future<void> sendVerification() async {
+    final token = _token;
+    if (token == null) throw const AuthException('Please log in again', unauthorized: true);
+    await ref.read(authRepositoryProvider)!.sendVerification(token);
+  }
+
+  Future<void> verifyEmail(String code) async {
+    final token = _token;
+    if (token == null) throw const AuthException('Please log in again', unauthorized: true);
+    final user = await ref.read(authRepositoryProvider)!.verifyEmail(token, code);
+    if (ref.mounted && _token == token) _remember(user);
+  }
+
   Future<void> logOut() async {
     final token = _token;
     final repository = ref.read(authRepositoryProvider);

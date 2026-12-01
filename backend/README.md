@@ -26,6 +26,10 @@ npm test                  # runs without a database
 | PATCH | `/auth/me` | `{ phone }` → `{ user }` |
 | GET | `/auth/me` | The user for `Authorization: Bearer <token>` |
 | POST | `/auth/logout` | Ends that session |
+| POST | `/auth/forgot` | `{ email }` → 204 always; emails a 6-digit reset code if the account exists |
+| POST | `/auth/reset` | `{ email, code, password }` → 204; sets the password and ends every session |
+| POST | `/auth/verify/send` | Emails the signed-in user a confirmation code (204) |
+| POST | `/auth/verify` | `{ code }` → `{ user }` with `emailVerified: true` |
 | POST | `/orders` | Prices and saves an order |
 | GET | `/orders/:id` | One order, for its account or the holder of its order token |
 | POST | `/orders/:id/pay-link` | A new payment link; the old one stops working |
@@ -39,6 +43,10 @@ npm test                  # runs without a database
 `POST /orders` also takes `scheduledFor` (an ISO time between 15 minutes and 24 hours ahead). A cart that is out of date is refused with HTTP 409 and `"code": "cart_outdated"`.
 
 The `/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history.
+
+## Email codes
+
+Sign-up, "Forgot password" and "Confirm your email" use six-digit codes sent through [Resend](https://resend.com). Set both `RESEND_API_KEY` and `MAIL_FROM` (for example `YumLanka <no-reply@mail.yourdomain.com>`, on a domain you have verified in Resend). Until both are set, the reset and confirm routes answer 503 and sign-up still works. A code works once, expires after 15 minutes, and is burnt after 5 wrong tries. Only a hash of it is stored. Codes are limited to 3 emails per address per 15 minutes, and "forgot" answers the same, after the same delay, for unknown addresses. Resetting a password also marks the email confirmed and signs the account out everywhere. Google accounts are confirmed already.
 
 ## Kitchen page
 
