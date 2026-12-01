@@ -35,9 +35,7 @@ need changing. This setup is for the emulator only; a real phone can't use `10.0
 
 If the API can't be reached, the app shows an error with a Retry button. It doesn't switch to the sample data.
 
-## Online payment
 
-Checkout offers cash on delivery, or online payment through the PayHere **sandbox** when the API is in use. Follow [PAYHERE_SETUP.md](PAYHERE_SETUP.md) to turn it on.
 
 ## How the data flows
 
