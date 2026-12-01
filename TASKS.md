@@ -56,7 +56,8 @@ Real login, server-side orders, addresses, favorites and pricing, status polling
 - [x] Google sign-in code without Firebase (Android), with phone entry
 - [x] Create the Google OAuth clients and turn Google sign-in on in the API
 - [x] Sign in with a real Google account on the emulator
-- [ ] Saved addresses, favorites and order history per account on the server
+- [x] Saved addresses, favorites and order history per account on the server
+- [ ] Live delivery status from the server (progress is still simulated on each device)
 - [ ] Password reset and email verification
 
 ## 8. Payments (PayHere sandbox)

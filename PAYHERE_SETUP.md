@@ -63,6 +63,6 @@ Reference: [PayHere Checkout API](https://support.payhere.lk/api-&-mobile-sdk/ch
 
 ## Current limits
 
-- Orders aren't linked to accounts on the server yet. A signed-in user's name, email and phone are sent with the order, but the delivery address is still a placeholder. Each order can be read only with the token saved on the device that placed it.
+- An order can be read or paid by the account that placed it, or with the order token saved on the device that placed it.
 - There is no rate limiting, so don't leave the API public.
 - Delivery progress is still simulated in the app.
