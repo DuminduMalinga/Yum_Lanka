@@ -49,18 +49,44 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     return [for (final (dLat, dLng) in _routeOffsets) LatLng(kitchen.latitude + dLat, kitchen.longitude + dLng)];
   }();
 
+  bool get _server => ref.read(ordersProvider.notifier).followsServer;
+
   @override
   void initState() {
     super.initState();
     final o = _order;
     if (o != null && o.status == OrderStatus.delivered) _secs = 0;
-    // Simulated live updates: placed → preparing → on the way → delivered.
+    // With a server the kitchen decides the status and this asks for it. Without one, the
+    // progress is simulated: placed → preparing → on the way → delivered.
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _advance());
+    if (_server) _poll();
+  }
+
+  Future<void> _poll() async {
+    try {
+      await ref.read(ordersProvider.notifier).refresh(widget.orderId);
+    } catch (_) {
+      // Offline or the server is busy: keep what is shown and ask again soon.
+    }
+  }
+
+  /// Seconds left of the ride, from when the kitchen sent the rider out.
+  int _remaining(Order o) {
+    if (o.status == OrderStatus.delivered) return 0;
+    final sent = o.statusChangedAt;
+    if (o.status != OrderStatus.onTheWay || sent == null) return _tripSeconds;
+    return (_tripSeconds - DateTime.now().difference(sent).inSeconds).clamp(0, _tripSeconds);
   }
 
   void _advance() {
     final o = _order;
     if (o == null || !o.status.isActive || o.awaitingPayment) return _timer?.cancel();
+    if (_server) {
+      // Redraw each second for the countdown, and ask the server every few seconds.
+      setState(() => _tick++);
+      if (_tick % 4 == 0) _poll();
+      return;
+    }
     final notifier = ref.read(ordersProvider.notifier);
     setState(() {
       _tick++;
@@ -135,9 +161,10 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       OrderStatus.onTheWay => 2,
       OrderStatus.delivered => 3,
     };
-    final frac = step < 2 ? 0.0 : (step >= 3 ? 1.0 : 1 - _secs / _tripSeconds);
+    final secs = _server ? _remaining(order) : _secs;
+    final frac = step < 2 ? 0.0 : (step >= 3 ? 1.0 : 1 - secs / _tripSeconds);
     final rider = _along(frac);
-    final mm = _secs ~/ 60, ss = (_secs % 60).toString().padLeft(2, '0');
+    final mm = secs ~/ 60, ss = (secs % 60).toString().padLeft(2, '0');
     final etaLabel = cancelled ? 'Status' : (step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in' : 'Estimated arrival'));
     final eta = cancelled ? 'Cancelled' : (step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : order.etaLabel));
     final status = cancelled
@@ -241,16 +268,23 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     onPressed: () => context.canPop() ? context.pop() : context.go(Routes.orders),
                   ),
                   const Spacer(),
-                  Container(
-                    height: 44,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: c.background.withValues(alpha: .85),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: c.border),
+                  Flexible(
+                    child: Container(
+                      height: 44,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: c.background.withValues(alpha: .85),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: c.border),
+                      ),
+                      child: Text(
+                        'Order #${order.id}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(13, weight: FontWeight.w600),
+                      ),
                     ),
-                    child: Text('Order #${order.id}', style: AppText.body(13, weight: FontWeight.w600)),
                   ),
                   const Spacer(),
                   CircleIconButton(
