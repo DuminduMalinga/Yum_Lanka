@@ -114,9 +114,7 @@ final restaurantsProvider = Provider<AsyncValue<List<Restaurant>>>((ref) {
   return ref
       .watch(catalogProvider)
       .whenData(
-        (catalog) => district == null
-            ? catalog.restaurants
-            : catalog.restaurants.where((r) => r.district == district).toList(),
+        (catalog) => district == null ? catalog.restaurants : catalog.restaurants.where((r) => r.district == district).toList(),
       );
 });
 
@@ -232,6 +230,10 @@ class CartNotifier extends Notifier<CartState> {
 
   @override
   CartState build() {
+    // Whenever the menu is loaded or reloaded, bring the saved cart up to date with it.
+    ref.listen(catalogProvider, (_, next) {
+      if (next.hasValue) refreshPrices(next.requireValue);
+    });
     final raw = _p.getString('cart');
     if (raw == null) return const CartState();
     try {
@@ -324,6 +326,41 @@ class CartNotifier extends Notifier<CartState> {
 
   void clear() => _set(const CartState());
 
+  /// Re-prices the cart from the current menu: dishes that are gone, or whose size is gone,
+  /// are removed, extras that are gone are dropped, and the rest take their current prices.
+  /// Tells the user if the total changed or something was removed.
+  void refreshPrices(Catalog catalog) {
+    final before = state;
+    if (before.isEmpty) return;
+    var removed = 0;
+    final items = <CartItem>[];
+    for (final item in before.items) {
+      final dish = catalog.dish(item.dish.id);
+      final size = item.size == null ? null : dish?.sizes.where((s) => s.id == item.size!.id).firstOrNull;
+      if (dish == null || (item.size != null && size == null)) {
+        removed++;
+        continue;
+      }
+      final addons = [for (final a in item.addons) ?dish.addons.where((x) => x.id == a.id).firstOrNull];
+      items.add(CartItem(key: item.key, dish: dish, qty: item.qty, size: size, addons: addons, note: item.note));
+    }
+    final next = items.isEmpty
+        ? const CartState()
+        : CartState(
+            restaurant: catalog.restaurant(before.restaurant!.id) ?? before.restaurant,
+            items: items,
+            promoCode: before.promoCode,
+          );
+    String fingerprint(CartState s) => jsonEncode([s.restaurant?.toJson(), for (final i in s.items) i.toJson()]);
+    if (fingerprint(next) == fingerprint(before)) return;
+    _set(next);
+    if (removed > 0) {
+      ref.read(syncProblemProvider.notifier).report('Some items are no longer on the menu and were removed from your cart.');
+    } else if (next.total != before.total) {
+      ref.read(syncProblemProvider.notifier).report('Prices in your cart were updated.');
+    }
+  }
+
   /// Re-adds the lines of a past order that are still on the menu, at current prices and
   /// in the first size. Returns the number of items added; at zero the cart is untouched.
   int reorder(Order order, Catalog catalog) {
@@ -357,7 +394,8 @@ final orderRepositoryProvider = Provider<OrderRepository?>((ref) {
 
 /// Opens a web page outside the app. A provider so tests don't launch a browser.
 final openUrlProvider = Provider<Future<bool> Function(Uri)>(
-  (ref) => (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+  (ref) =>
+      (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
 );
 
 class OrdersNotifier extends Notifier<List<Order>> {
@@ -434,18 +472,24 @@ class OrdersNotifier extends Notifier<List<Order>> {
 
   /// Places the cart. With an API the server prices and saves the order. A cash order empties
   /// the cart now; an online order keeps it until payment is confirmed.
-  Future<Order> submit({required CartState cart, required PaymentMethod payment}) async {
+  Future<Order> submit({required CartState cart, required PaymentMethod payment, DateTime? scheduledFor}) async {
     final repository = ref.read(orderRepositoryProvider);
     if (repository == null) {
       if (payment == PaymentMethod.online) throw const OrderException('Online payment needs the YumLanka server');
-      final order = place(cart: cart, payment: payment);
+      final order = place(cart: cart, payment: payment, scheduledFor: scheduledFor);
       ref.read(cartProvider.notifier).clear();
       return order;
     }
     final token = _sessionToken;
     final Order order;
     try {
-      order = await repository.place(cart: cart, payment: payment, customer: ref.read(accountProvider), sessionToken: token);
+      order = await repository.place(
+        cart: cart,
+        payment: payment,
+        customer: ref.read(accountProvider),
+        sessionToken: token,
+        scheduledFor: scheduledFor,
+      );
     } on OrderException {
       // If the session has ended, this signs out.
       if (token != null) await ref.read(authProvider.notifier).verify();
@@ -475,7 +519,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
     if (cart.restaurantId == order.restaurantId && listEquals(inCart, ordered)) ref.read(cartProvider.notifier).clear();
   }
 
-  Order place({required CartState cart, required PaymentMethod payment}) {
+  Order place({required CartState cart, required PaymentMethod payment, DateTime? scheduledFor}) {
     final digits = _uuid.v4().replaceAll(RegExp(r'[^0-9]'), '');
     final id = 'YL-${digits.padRight(5, '7').substring(0, 5)}';
     final kitchen = cart.restaurant!;
@@ -493,6 +537,7 @@ class OrdersNotifier extends Notifier<List<Order>> {
       status: OrderStatus.placed,
       payment: payment,
       address: ref.read(accountProvider).address,
+      scheduledFor: scheduledFor,
     );
     _set([order, ...state]);
     return order;
