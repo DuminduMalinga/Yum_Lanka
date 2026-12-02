@@ -86,7 +86,7 @@ export function recoveryRoutes(db, { mailer = null, logError = console.error, mi
       if (!(await useCode(db, user.id, 'verify', req.body?.code))) throw new AuthError('That code is wrong or has expired', 400);
       await db.query('UPDATE users SET email_verified = true WHERE id = $1', [user.id]);
     }
-    noStore(res).json({ user: { id: user.id, name: user.name, email: user.email, phone: user.phone, emailVerified: true } });
+    noStore(res).json({ user: { id: user.id, name: user.name, email: user.email, phone: user.phone, emailVerified: true, hasPassword: user.hasPassword === true } });
   });
 
   return router;

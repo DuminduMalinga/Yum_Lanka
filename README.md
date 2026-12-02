@@ -80,6 +80,7 @@ npm test                  # runs without a database
 | `ADMIN_TOKEN` | The kitchen page. At least 24 random characters. |
 | `RESEND_API_KEY`, `MAIL_FROM` | Emailed codes. Both must be set. |
 | `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PUBLIC_URL` | Online payment. All three must be set. |
+| `SUPPORT_EMAIL` | Optional. Shown on the Terms and Privacy pages as the contact address |
 | `HOST`, `TRUST_PROXY=1` | Only behind a hosting proxy |
 
 The server prints which features are on when it starts. It listens on `127.0.0.1` and allows browser requests only from localhost by default.
@@ -101,12 +102,15 @@ The server prints which features are on when it starts. It listens on `127.0.0.1
 | POST | `/orders` | Prices and saves an order (`scheduledFor` is optional) |
 | GET | `/orders/:id` | One order, for its account or the holder of its order token |
 | POST | `/orders/:id/pay-link` | A new payment link; the old one stops working |
+| POST | `/orders/:id/cancel` | Cancels an order the kitchen hasn't started on (409 `started`, or `paid` for a paid online order) |
 | GET | `/me/orders` | The account's latest 50 orders |
 | GET, POST | `/me/addresses` | List or add addresses; PUT/DELETE `/me/addresses/:id`; PUT `/me/addresses/:id/default` |
 | GET | `/me/favorites` | Saved restaurant ids; PUT/DELETE `/me/favorites/:restaurantId` |
+| DELETE | `/me` | Deletes the account (`{ password }` if it has one) and erases personal details from its orders |
+| GET | `/terms`, `/privacy` | The public Terms of use and Privacy policy pages |
 | GET, POST | `/admin`, `/admin/api/...` | The kitchen page (needs `ADMIN_TOKEN`) |
 
-`/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history. A cart that is out of date is refused with HTTP 409 and `"code": "cart_outdated"`.
+`/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history. A cart that is out of date is refused with HTTP 409 and `"code": "cart_outdated"`. A cart below the kitchen's minimum order is refused with 400 `below_minimum`, and a delivery address outside the kitchen's district with 400 `out_of_area` (a kitchen delivers within its own district; the app has people pick the district).
 
 Passwords are hashed with scrypt. Sessions last 30 days and only a hash of each token is stored. Login, sign-up and code attempts are limited in memory, which suits a single server.
 
@@ -143,7 +147,7 @@ Sandbox test cards (any name, CVV and future expiry): success `4916217501611292`
 
 ## Live order tracking
 
-Orders move placed, preparing, on the way, delivered (or cancelled), and only the kitchen moves them. Set `ADMIN_TOKEN` (24+ random characters), restart, and open `/admin`. Paste the token once (it stays in that browser tab). The page lists active orders and moves each one; an online order can't be cooked until it is paid, and cancelling a paid one warns about the refund. Wrong tokens are rate limited. The app polls every few seconds; the rider's route on the map is illustrative, placed from when the status changed. Without `API_URL` the app simulates delivery on the device.
+Orders move placed, preparing, on the way, delivered (or cancelled), and only the kitchen moves them. Set `ADMIN_TOKEN` (24+ random characters), restart, and open `/admin`. Paste the token once (it stays in that browser tab). The page lists active orders and moves each one; an online order can't be cooked until it is paid, and cancelling a paid one warns about the refund. Wrong tokens are rate limited. The app polls every few seconds. The tracking map shows only the kitchen's location, and "arriving in about N min" is an estimate counted from when the kitchen sent the order out; there are no riders or live positions yet. A customer can cancel in the app until the kitchen starts on an order. Without `API_URL` the app simulates delivery on the device.
 
 ## Hosting
 
@@ -181,5 +185,7 @@ Done: the dataset, API and database, accounts (email, Google, reset, confirmatio
 Still to do:
 - **Go live:** a domain PayHere can match exactly, registered in PayHere with its own secret set on the host, then a sandbox card payment.
 - Release preparation: a proper app ID instead of `com.example.yum_lanka`, an icon, and a signed APK for a real phone.
+- Map tiles: the app uses OpenStreetMap's own server, which is for light use. Before launch set `--dart-define=MAP_TILE_URL=...` to a tile provider you have a key for.
 - Real rider positions (needs a rider app), restaurant cover photos, and replacing the weakly-sourced restaurants.
+- Review the Terms and Privacy text (`backend/src/legal.js`) before launch, and set `SUPPORT_EMAIL`.
 - Phone sign-in, and Google sign-in on web and iOS.

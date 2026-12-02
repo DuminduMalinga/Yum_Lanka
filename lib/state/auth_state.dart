@@ -112,6 +112,16 @@ class AuthNotifier extends Notifier<User?> {
     if (ref.mounted && _token == token) _remember(user);
   }
 
+  /// Permanently deletes the account on the server, then forgets it on this device.
+  Future<void> deleteAccount({String? password}) async {
+    final token = _token;
+    if (token == null) throw const AuthException('Please log in again', unauthorized: true);
+    await ref.read(authRepositoryProvider)!.deleteAccount(token, password: password);
+    // Saved lists belonged to the account; the next person on this device starts clean.
+    ref.read(googleIdentityProvider)?.signOut().ignore();
+    await _forget();
+  }
+
   Future<void> logOut() async {
     final token = _token;
     final repository = ref.read(authRepositoryProvider);

@@ -61,7 +61,10 @@ export function createLimiter({ limit = 10, windowMs = 15 * 60 * 1000, now = Dat
   };
 }
 
-const publicUser = ({ id, name, email, phone, emailVerified }) => ({ id, name, email, phone, emailVerified: Boolean(emailVerified) });
+// hasPassword tells the app whether deleting the account needs a password: Google accounts have none.
+const publicUser = ({ id, name, email, phone, emailVerified, hasPassword }) => ({
+  id, name, email, phone, emailVerified: Boolean(emailVerified), hasPassword: hasPassword === true,
+});
 
 export function authRoutes(db, { limiter = createLimiter(), google = null, mailer = null, logError = console.error } = {}) {
   const router = express.Router();
@@ -99,7 +102,7 @@ export function authRoutes(db, { limiter = createLimiter(), google = null, maile
     }
     // Best effort: the account exists either way, and the app can ask for the code again.
     if (mailer) await sendCode(db, mailer, user, 'verify').catch((err) => logError('Could not send a confirmation code:', err.message));
-    res.status(201).set('Cache-Control', 'no-store').json({ token: await startSession(user.id), user: { ...user, emailVerified: false } });
+    res.status(201).set('Cache-Control', 'no-store').json({ token: await startSession(user.id), user: { ...user, emailVerified: false, hasPassword: true } });
   });
 
   router.post('/auth/login', json, async (req, res) => {
@@ -110,7 +113,7 @@ export function authRoutes(db, { limiter = createLimiter(), google = null, maile
     const correct = await verifyPassword(password, rows[0]?.passwordHash ?? (await decoy));
     // One message for both cases, so login doesn't reveal which emails have accounts.
     if (!rows[0] || !correct) throw new AuthError('Email or password is incorrect', 401);
-    res.set('Cache-Control', 'no-store').json({ token: await startSession(rows[0].id), user: publicUser(rows[0]) });
+    res.set('Cache-Control', 'no-store').json({ token: await startSession(rows[0].id), user: publicUser({ ...rows[0], hasPassword: true }) });
   });
 
   /** Finds, links or creates the account for a verified Google identity. */
