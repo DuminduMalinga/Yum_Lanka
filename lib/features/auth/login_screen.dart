@@ -8,6 +8,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/legal.dart';
+import '../../core/utils/phone.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
@@ -127,9 +128,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     context.go(Routes.home);
   }
 
-  void _comingSoon(String what) =>
-      showYLSnack(context, '$what sign-in is coming soon', icon: Icons.info_outline_rounded, iconColor: context.c.accent);
-
   @override
   Widget build(BuildContext context) {
     final c = context.c;
@@ -221,7 +219,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           textInputAction: TextInputAction.next,
                           autofillHints: const [AutofillHints.telephoneNumber],
                           validator: (v) =>
-                              RegExp(r'^\+?[0-9 ]{9,19}$').hasMatch((v ?? '').trim()) ? null : 'Enter a valid phone number.',
+                              isSriLankanPhone(v ?? '') ? null : phoneHint,
                         ),
                         const SizedBox(height: 14),
                       ],
@@ -317,21 +315,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _SocialButton(icon: Icons.phone_outlined, label: 'Phone', onTap: () => _comingSoon('Phone')),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _SocialButton(
-                              icon: Icons.language_rounded,
-                              label: 'Google',
-                              onTap: _google,
-                            ),
-                          ),
-                        ],
-                      ),
+                      _SocialButton(icon: Icons.language_rounded, label: 'Google', onTap: _google),
                     ],
                     const SizedBox(height: 32),
                     Text.rich(

@@ -160,217 +160,219 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final mapHeight = MediaQuery.sizeOf(context).height * .5;
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          // Map
-          SizedBox(
-            height: mapHeight + 40,
-            child: Semantics(
-              label: 'Map showing where ${order.restaurantName} is',
-              child: Stack(
-                children: [
-                  // Offline fallback art under the tiles.
-                  Positioned.fill(child: SvgPicture.asset(FoodImages.map, fit: BoxFit.cover, excludeFromSemantics: true)),
-                  FlutterMap(
-                    options: MapOptions(
-                      backgroundColor: Colors.transparent,
-                      // The kitchen sits a little above the middle, clear of the sheet.
-                      initialCenter: LatLng(_kitchen.latitude - 0.0009, _kitchen.longitude),
-                      initialZoom: 15,
-                      interactionOptions: const InteractionOptions(flags: InteractiveFlag.pinchZoom | InteractiveFlag.drag),
-                    ),
-                    children: [
-                      TileLayer(
-                        urlTemplate: _tileUrl,
-                        tileBuilder: dark ? darkModeTileBuilder : null,
-                        userAgentPackageName: 'com.example.yum_lanka',
+    // Placing an order replaces the screens behind this one, so the system back button would leave
+    // the app. When there is nothing to go back to, it goes to the orders list instead.
+    return PopScope(
+      canPop: Navigator.canPop(context),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) context.go(Routes.orders);
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            // Map
+            SizedBox(
+              height: mapHeight + 40,
+              child: Semantics(
+                label: 'Map showing where ${order.restaurantName} is',
+                child: Stack(
+                  children: [
+                    // Offline fallback art under the tiles.
+                    Positioned.fill(child: SvgPicture.asset(FoodImages.map, fit: BoxFit.cover, excludeFromSemantics: true)),
+                    FlutterMap(
+                      options: MapOptions(
+                        backgroundColor: Colors.transparent,
+                        // The kitchen sits a little above the middle, clear of the sheet.
+                        initialCenter: LatLng(_kitchen.latitude - 0.0009, _kitchen.longitude),
+                        initialZoom: 15,
+                        interactionOptions: const InteractionOptions(flags: InteractiveFlag.pinchZoom | InteractiveFlag.drag),
                       ),
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: _kitchen,
-                            width: 150,
-                            height: 80,
-                            alignment: Alignment.topCenter,
-                            child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
-                          ),
-                        ],
-                      ),
-                      Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Container(
-                          margin: const EdgeInsets.fromLTRB(8, 0, 8, 46),
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(color: Colors.white70, borderRadius: BorderRadius.circular(4)),
-                          child: Text(
-                            '© OpenStreetMap contributors',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppText.body(9, color: Colors.black87),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Top bar
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Row(
-                children: [
-                  CircleIconButton(
-                    icon: Icons.arrow_back_rounded,
-                    tooltip: 'Back',
-                    translucent: true,
-                    onPressed: () => context.canPop() ? context.pop() : context.go(Routes.orders),
-                  ),
-                  Expanded(
-                    child: Center(
-                      // Without this the Center would fill the screen's height and push the whole row down.
-                      heightFactor: 1,
-                      child: Container(
-                        height: 44,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: c.background.withValues(alpha: .85),
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: c.border),
-                        ),
-                        child: Text(
-                          'Order #${order.id}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.body(13, weight: FontWeight.w600),
-                        ),
-                      ),
-                    ),
-                  ),
-                  CircleIconButton(
-                    icon: Icons.help_outline_rounded,
-                    tooltip: 'Help',
-                    translucent: true,
-                    onPressed: () => _help(context),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Sheet
-          DraggableScrollableSheet(
-            initialChildSize: .52,
-            minChildSize: .3,
-            maxChildSize: .9,
-            snap: true,
-            snapSizes: const [.52],
-            builder: (context, scroll) => Container(
-              decoration: BoxDecoration(
-                color: c.sheet,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-                border: Border(top: BorderSide(color: c.border)),
-                boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 50, offset: Offset(0, -20))],
-              ),
-              child: ListView(
-                controller: scroll,
-                padding: EdgeInsets.fromLTRB(20, 10, 20, 20 + MediaQuery.paddingOf(context).bottom),
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 5,
-                      decoration: BoxDecoration(color: c.dotInactive, borderRadius: BorderRadius.circular(5)),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Semantics(
-                          liveRegion: true,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(etaLabel, style: AppText.body(13, color: c.textSecondary)),
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 250),
-                                transitionBuilder: (child, a) => FadeTransition(opacity: a, child: child),
-                                child: Text(
-                                  eta,
-                                  key: ValueKey(eta.length > 6 ? eta.substring(0, 2) : eta),
-                                  style: AppText.heading(34, letterSpacing: -1, height: 1.1),
-                                ),
-                              ),
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 300),
-                                child: Text(
-                                  status,
-                                  key: ValueKey(status),
-                                  style: AppText.body(13, weight: FontWeight.w600, color: context.c.accent),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(color: Brand.orange.withValues(alpha: .14), shape: BoxShape.circle),
-                        child: Icon(
-                          [
-                            Icons.receipt_long_rounded,
-                            Icons.soup_kitchen_rounded,
-                            Icons.delivery_dining_rounded,
-                            Icons.check_rounded,
-                          ][step],
-                          color: context.c.accent,
-                          size: 30,
-                        ),
-                      ).animate(key: ValueKey(step)).scale(curve: Curves.elasticOut, duration: 700.ms),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  _Stepper(step: step),
-                  const SizedBox(height: 20),
-                  CardBox(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                    color: c.surfaceAlt,
-                    child: Column(
                       children: [
-                        _Detail('Items', order.itemsLabel),
-                        _Detail('Deliver to', order.address),
-                        _Detail('Total', '${rs(order.total)} · ${order.payment.short}', accent: true),
+                        TileLayer(
+                          urlTemplate: _tileUrl,
+                          tileBuilder: dark ? darkModeTileBuilder : null,
+                          userAgentPackageName: 'com.example.yum_lanka',
+                        ),
+                        MarkerLayer(
+                          markers: [
+                            Marker(
+                              point: _kitchen,
+                              width: 150,
+                              height: 80,
+                              alignment: Alignment.topCenter,
+                              child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
+                            ),
+                          ],
+                        ),
+                        Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Container(
+                            margin: const EdgeInsets.fromLTRB(8, 0, 8, 46),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(color: Colors.white70, borderRadius: BorderRadius.circular(4)),
+                            child: Text(
+                              '© OpenStreetMap contributors',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.body(9, color: Colors.black87),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  if (order.status == OrderStatus.placed) ...[
-                    OutlinePill(
-                      label: 'Cancel order',
-                      icon: Icons.close_rounded,
-                      height: 50,
-                      fontSize: 15,
-                      onPressed: _cancel,
-                    ),
-                    const SizedBox(height: 12),
                   ],
-                  OutlinePill(
-                    label: step == 3 || cancelled ? 'Back to home' : 'Need help with this order?',
-                    icon: step == 3 || cancelled ? Icons.home_outlined : Icons.chat_bubble_outline_rounded,
-                    height: 50,
-                    fontSize: 15,
-                    onPressed: step == 3 || cancelled ? () => context.go(Routes.home) : () => _help(context),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ],
+            // Top bar
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: Row(
+                  children: [
+                    CircleIconButton(
+                      icon: Icons.arrow_back_rounded,
+                      tooltip: 'Back',
+                      translucent: true,
+                      onPressed: () => context.canPop() ? context.pop() : context.go(Routes.orders),
+                    ),
+                    Expanded(
+                      child: Center(
+                        // Without this the Center would fill the screen's height and push the whole row down.
+                        heightFactor: 1,
+                        child: Container(
+                          height: 44,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: c.background.withValues(alpha: .85),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: c.border),
+                          ),
+                          child: Text(
+                            'Order #${order.id}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.body(13, weight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                    ),
+                    CircleIconButton(
+                      icon: Icons.help_outline_rounded,
+                      tooltip: 'Help',
+                      translucent: true,
+                      onPressed: () => _help(context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // Sheet
+            DraggableScrollableSheet(
+              initialChildSize: .52,
+              minChildSize: .3,
+              maxChildSize: .9,
+              snap: true,
+              snapSizes: const [.52],
+              builder: (context, scroll) => Container(
+                decoration: BoxDecoration(
+                  color: c.sheet,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+                  border: Border(top: BorderSide(color: c.border)),
+                  boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 50, offset: Offset(0, -20))],
+                ),
+                child: ListView(
+                  controller: scroll,
+                  padding: EdgeInsets.fromLTRB(20, 10, 20, 20 + MediaQuery.paddingOf(context).bottom),
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 5,
+                        decoration: BoxDecoration(color: c.dotInactive, borderRadius: BorderRadius.circular(5)),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(etaLabel, style: AppText.body(13, color: c.textSecondary)),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 250),
+                                  transitionBuilder: (child, a) => FadeTransition(opacity: a, child: child),
+                                  child: Text(
+                                    eta,
+                                    key: ValueKey(eta.length > 6 ? eta.substring(0, 2) : eta),
+                                    style: AppText.heading(34, letterSpacing: -1, height: 1.1),
+                                  ),
+                                ),
+                                AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 300),
+                                  child: Text(
+                                    status,
+                                    key: ValueKey(status),
+                                    style: AppText.body(13, weight: FontWeight.w600, color: context.c.accent),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Container(
+                          width: 64,
+                          height: 64,
+                          decoration: BoxDecoration(color: Brand.orange.withValues(alpha: .14), shape: BoxShape.circle),
+                          child: Icon(
+                            [
+                              Icons.receipt_long_rounded,
+                              Icons.soup_kitchen_rounded,
+                              Icons.delivery_dining_rounded,
+                              Icons.check_rounded,
+                            ][step],
+                            color: context.c.accent,
+                            size: 30,
+                          ),
+                        ).animate(key: ValueKey(step)).scale(curve: Curves.elasticOut, duration: 700.ms),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    _Stepper(step: step),
+                    const SizedBox(height: 20),
+                    CardBox(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      color: c.surfaceAlt,
+                      child: Column(
+                        children: [
+                          _Detail('Items', order.itemsLabel),
+                          _Detail('Deliver to', order.address),
+                          _Detail('Total', '${rs(order.total)} · ${order.payment.short}', accent: true),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    if (order.status == OrderStatus.placed) ...[
+                      OutlinePill(label: 'Cancel order', icon: Icons.close_rounded, height: 50, fontSize: 15, onPressed: _cancel),
+                      const SizedBox(height: 12),
+                    ],
+                    OutlinePill(
+                      label: step == 3 || cancelled ? 'Back to home' : 'Need help with this order?',
+                      icon: step == 3 || cancelled ? Icons.home_outlined : Icons.chat_bubble_outline_rounded,
+                      height: 50,
+                      fontSize: 15,
+                      onPressed: step == 3 || cancelled ? () => context.go(Routes.home) : () => _help(context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -388,7 +390,10 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep order')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text('Cancel order', style: AppText.body(14, weight: FontWeight.w600, color: Brand.dangerText)),
+            child: Text(
+              'Cancel order',
+              style: AppText.body(14, weight: FontWeight.w600, color: Brand.dangerText),
+            ),
           ),
         ],
       ),

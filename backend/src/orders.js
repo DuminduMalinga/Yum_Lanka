@@ -4,6 +4,7 @@ import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import { AuthError } from './auth.js';
 import { findRestaurant } from './catalog.js';
+import { normalizePhone } from './phone.js';
 import { checkoutPage, formatAmount, isGenuineNotification, page, paymentStatusFor, CURRENCY } from './payhere.js';
 import { checkDeliveryArea, OrderError, priceOrder } from './pricing.js';
 
@@ -34,8 +35,8 @@ export function parseOrderRequest(body, now = Date.now()) {
   if (paymentMethod !== 'cash' && paymentMethod !== 'online') throw new OrderError('Choose a payment method');
   const email = text(customer?.email, 'Email', 100);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new OrderError('Email is not valid');
-  const phone = text(customer?.phone, 'Phone', 20);
-  if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new OrderError('Phone number is not valid');
+  const phone = normalizePhone(customer?.phone);
+  if (!phone) throw new OrderError('Enter a Sri Lankan phone number, like 077 123 4567');
 
   let scheduledFor = null;
   if (body.scheduledFor !== undefined && body.scheduledFor !== null) {

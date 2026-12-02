@@ -87,10 +87,13 @@ class AuthNotifier extends Notifier<User?> {
     return true;
   }
 
-  Future<void> updatePhone(String phone) async {
+  Future<void> updatePhone(String phone) => updateProfile(phone: phone);
+
+  /// Changes the name and/or phone number on the server, then here.
+  Future<void> updateProfile({String? name, String? phone}) async {
     final token = _token;
     if (token == null) throw const AuthException('Please log in again', unauthorized: true);
-    final user = await ref.read(authRepositoryProvider)!.updatePhone(token, phone);
+    final user = await ref.read(authRepositoryProvider)!.updateProfile(token, name: name, phone: phone);
     if (ref.mounted && _token == token) _remember(user);
   }
 

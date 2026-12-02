@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/auth_repository.dart';
+import '../utils/phone.dart';
 import '../../state/auth_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -31,8 +32,8 @@ class _PhoneDialogState extends ConsumerState<_PhoneDialog> {
   Future<void> _save() async {
     if (_busy) return;
     final phone = _phone.text.trim();
-    if (!RegExp(r'^\+?[0-9 ]{9,19}$').hasMatch(phone)) {
-      setState(() => _error = 'Enter a valid phone number.');
+    if (!isSriLankanPhone(phone)) {
+      setState(() => _error = phoneHint);
       return;
     }
     setState(() {
@@ -68,7 +69,7 @@ class _PhoneDialogState extends ConsumerState<_PhoneDialog> {
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumber],
             onSubmitted: (_) => _save(),
-            decoration: InputDecoration(labelText: 'Phone', hintText: '+94 7X XXX XXXX', errorText: _error, errorMaxLines: 3),
+            decoration: InputDecoration(labelText: 'Phone', hintText: '077 123 4567', errorText: _error, errorMaxLines: 3),
           ),
         ],
       ),

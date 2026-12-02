@@ -47,6 +47,16 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
     _tabs.addListener(() => setState(() {}));
   }
 
+  /// True once the person has chosen a tab themselves, so a late sync never moves them.
+  bool _chosen = false;
+
+  /// Orders can arrive after this screen opened (the first sync takes a moment). If nothing was
+  /// active then and something is now, show Active instead of leaving the person on Past.
+  void _showActiveIfAppeared(List<Order> orders) {
+    if (_chosen || _tabs.index == 0 || !orders.any((o) => o.status.isActive)) return;
+    _tabs.animateTo(0);
+  }
+
   @override
   void dispose() {
     _refresher?.cancel();
@@ -107,6 +117,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
   @override
   Widget build(BuildContext context) {
     final orders = ref.watch(ordersProvider);
+    ref.listen(ordersProvider, (_, next) => _showActiveIfAppeared(next));
     final active = orders.where((o) => o.status.isActive).toList();
     final past = orders.where((o) => !o.status.isActive).toList();
 
@@ -128,7 +139,10 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> with SingleTickerPr
                   child: SegmentedTabs(
                     labels: ['Active (${active.length})', 'Past'],
                     index: _tabs.index,
-                    onChanged: (i) => _tabs.animateTo(i),
+                    onChanged: (i) {
+                      _chosen = true;
+                      _tabs.animateTo(i);
+                    },
                   ),
                 ),
                 Expanded(

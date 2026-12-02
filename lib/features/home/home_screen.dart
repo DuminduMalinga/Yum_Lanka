@@ -109,12 +109,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ),
                           const SizedBox(width: 10),
                           CircleIconButton(
-                            icon: Icons.notifications_none_rounded,
-                            tooltip: 'Notifications',
-                            onPressed: () => showYLSnack(context, 'You’re all caught up', icon: Icons.notifications_none_rounded),
-                          ),
-                          const SizedBox(width: 10),
-                          CircleIconButton(
                             icon: Icons.shopping_bag_outlined,
                             tooltip: cartCount == 0 ? 'Cart, empty' : 'Cart, ${itemCount(cartCount)}',
                             filled: true,

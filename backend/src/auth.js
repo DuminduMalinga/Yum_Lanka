@@ -3,6 +3,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
 import { sendCode } from './codes.js';
+import { normalizePhone } from './phone.js';
 import { ownsEmail } from './google.js';
 import { hashPassword, verifyPassword } from './passwords.js';
 import { bearerToken as bearer, findSessionUser, sha256 } from './session.js';
@@ -37,8 +38,8 @@ export function readPassword(value) {
 }
 
 function readPhone(value) {
-  const phone = field(value, 'Phone', { max: 20 });
-  if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new AuthError('Phone number is not valid');
+  const phone = normalizePhone(value);
+  if (!phone) throw new AuthError('Enter a Sri Lankan phone number, like 077 123 4567');
   return phone;
 }
 
@@ -171,9 +172,13 @@ export function authRoutes(db, { limiter = createLimiter(), google = null, maile
 
   router.patch('/auth/me', json, async (req, res) => {
     const user = await sessionUser(req);
-    const phone = readPhone(req.body?.phone);
-    await db.query('UPDATE users SET phone = $2 WHERE id = $1', [user.id, phone]);
-    res.set('Cache-Control', 'no-store').json({ user: publicUser({ ...user, phone }) });
+    // Either field may be sent; whatever is sent is checked, and at least one must be.
+    const { name: sentName, phone: sentPhone } = req.body ?? {};
+    if (sentName === undefined && sentPhone === undefined) throw new AuthError('Nothing to change');
+    const name = sentName === undefined ? user.name : cleanName(field(sentName, 'Name', { min: 2, max: 100 }));
+    const phone = sentPhone === undefined ? user.phone : readPhone(sentPhone);
+    await db.query('UPDATE users SET name = $2, phone = $3 WHERE id = $1', [user.id, name, phone]);
+    res.set('Cache-Control', 'no-store').json({ user: publicUser({ ...user, name, phone }) });
   });
 
   router.post('/auth/logout', async (req, res) => {
