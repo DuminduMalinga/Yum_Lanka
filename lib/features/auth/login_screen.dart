@@ -128,9 +128,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     context.go(Routes.home);
   }
 
-  void _comingSoon(String what) =>
-      showYLSnack(context, '$what sign-in is coming soon', icon: Icons.info_outline_rounded, iconColor: context.c.accent);
-
   @override
   Widget build(BuildContext context) {
     final c = context.c;
@@ -318,21 +315,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _SocialButton(icon: Icons.phone_outlined, label: 'Phone', onTap: () => _comingSoon('Phone')),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _SocialButton(
-                              icon: Icons.language_rounded,
-                              label: 'Google',
-                              onTap: _google,
-                            ),
-                          ),
-                        ],
-                      ),
+                      _SocialButton(icon: Icons.language_rounded, label: 'Google', onTap: _google),
                     ],
                     const SizedBox(height: 32),
                     Text.rich(

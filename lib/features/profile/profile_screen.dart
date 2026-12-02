@@ -195,7 +195,6 @@ class ProfileScreen extends ConsumerWidget {
                         trailing: '${ref.watch(addressesProvider).length}',
                         onTap: () => showAddressSheet(context),
                       ),
-                      _Row(icon: Icons.credit_card_rounded, label: 'Payment methods', onTap: () => soon('Saved cards')),
                       _Row(icon: Icons.history_rounded, label: 'Order history', onTap: () => context.go(Routes.orders)),
                       _Row(
                         icon: dark ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
@@ -207,7 +206,6 @@ class ProfileScreen extends ConsumerWidget {
                           onChanged: (v) => ref.read(settingsProvider.notifier).setDarkMode(v),
                         ),
                       ),
-                      _Row(icon: Icons.help_outline_rounded, label: 'Help & support', onTap: () => soon('Support chat')),
                       _Row(
                         icon: Icons.info_outline_rounded,
                         label: 'About YumLanka',

@@ -233,7 +233,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     children: [
                       _SummaryRow('Subtotal', cart.subtotal),
                       _SummaryRow('Delivery fee', cart.deliveryFee, freeLabel: 'Free'),
-                      _SummaryRow('Taxes & fees', cart.serviceFee),
+                      _SummaryRow('Service fee', cart.serviceFee),
                       _SummaryRow('Discount', -cart.discount, highlight: true),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),

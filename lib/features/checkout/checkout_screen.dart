@@ -290,7 +290,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                                 for (final i in cart.items) _Line('${i.qty} × ${i.dish.name}', rs(i.lineTotal)),
                                                 Divider(color: c.border, height: 16),
                                                 _Line('Delivery fee', cart.deliveryFee == 0 ? 'Free' : rs(cart.deliveryFee)),
-                                                _Line('Taxes & fees', rs(cart.serviceFee)),
+                                                _Line('Service fee', rs(cart.serviceFee)),
                                                 if (cart.discount > 0) _Line('Discount (YUM20)', '− ${rs(cart.discount)}'),
                                               ],
                                             ),
