@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
+import '../../core/utils/legal.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
@@ -214,6 +215,11 @@ class ProfileScreen extends ConsumerWidget {
                               'Sri Lankan flavours, delivered hot.\n\n'
                               'Restaurant names come from public listings. Menus, prices, ratings '
                               'and delivery times are sample data for demonstration.',
+                          children: [
+                            const SizedBox(height: 8),
+                            TextButton(onPressed: () => openLegal(context, 'terms'), child: const Text('Terms of use')),
+                            TextButton(onPressed: () => openLegal(context, 'privacy'), child: const Text('Privacy policy')),
+                          ],
                         ),
                       ),
                     ],
