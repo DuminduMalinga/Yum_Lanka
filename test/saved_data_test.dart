@@ -116,6 +116,8 @@ class FakeAuth implements AuthRepository {
   Future<void> sendVerification(String token) => throw UnimplementedError();
   @override
   Future<User> verifyEmail(String token, String code) => throw UnimplementedError();
+  @override
+  Future<void> deleteAccount(String token, {String? password}) => throw UnimplementedError();
 }
 
 class MemoryTokenStore implements TokenStore {

@@ -75,6 +75,15 @@ class FakeAuth implements AuthRepository {
     resets.add('$email $password');
   }
 
+  final deleted = <String>[];
+  static const rightPassword = 'correct password';
+
+  @override
+  Future<void> deleteAccount(String token, {String? password}) async {
+    if (password != null && password != rightPassword) throw const AuthException('That password isn’t right');
+    deleted.add(token);
+  }
+
   @override
   Future<void> sendVerification(String token) async => codesSent++;
 
@@ -267,6 +276,38 @@ void main() {
     expect(container.read(authProvider)?.emailVerified, isFalse);
     await notifier.verifyEmail(FakeAuth.emailedCode);
     expect(container.read(authProvider)?.emailVerified, isTrue);
+  });
+
+  test('deleting the account signs this device out, and a wrong password changes nothing', () async {
+    final container = newContainer();
+    final notifier = container.read(authProvider.notifier);
+    await notifier.logIn(email: _user.email, password: _password);
+    await expectLater(notifier.deleteAccount(password: 'nope nope'), throwsA(isA<AuthException>()));
+    expect(container.read(signedInProvider), isTrue);
+    expect(auth.deleted, isEmpty);
+
+    await notifier.deleteAccount(password: FakeAuth.rightPassword);
+    expect(auth.deleted, ['token-1']);
+    expect(container.read(signedInProvider), isFalse);
+    expect(store.token, isNull);
+    expect(prefs.getString('user'), isNull);
+  });
+
+  test('the API client sends the delete with the session and the password', () async {
+    late http.BaseRequest seen;
+    late String body;
+    final repository = ApiAuthRepository(
+      'http://localhost:3000',
+      client: MockClient((request) async {
+        seen = request;
+        body = request.body;
+        return request.headers['Authorization'] == 'Bearer tok' ? http.Response('', 204) : http.Response('{"error":"nope"}', 401);
+      }),
+    );
+    await repository.deleteAccount('tok', password: 'secret pass');
+    expect((seen.method, seen.url.path, seen.headers['Authorization']), ('DELETE', '/me', 'Bearer tok'));
+    expect(jsonDecode(body), {'password': 'secret pass'});
+    await expectLater(repository.deleteAccount('bad'), throwsA(isA<AuthException>()));
   });
 
   testWidgets('Forgot password sends a code, then sets a new password with it', (tester) async {
