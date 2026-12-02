@@ -172,9 +172,13 @@ export function authRoutes(db, { limiter = createLimiter(), google = null, maile
 
   router.patch('/auth/me', json, async (req, res) => {
     const user = await sessionUser(req);
-    const phone = readPhone(req.body?.phone);
-    await db.query('UPDATE users SET phone = $2 WHERE id = $1', [user.id, phone]);
-    res.set('Cache-Control', 'no-store').json({ user: publicUser({ ...user, phone }) });
+    // Either field may be sent; whatever is sent is checked, and at least one must be.
+    const { name: sentName, phone: sentPhone } = req.body ?? {};
+    if (sentName === undefined && sentPhone === undefined) throw new AuthError('Nothing to change');
+    const name = sentName === undefined ? user.name : cleanName(field(sentName, 'Name', { min: 2, max: 100 }));
+    const phone = sentPhone === undefined ? user.phone : readPhone(sentPhone);
+    await db.query('UPDATE users SET name = $2, phone = $3 WHERE id = $1', [user.id, name, phone]);
+    res.set('Cache-Control', 'no-store').json({ user: publicUser({ ...user, name, phone }) });
   });
 
   router.post('/auth/logout', async (req, res) => {
