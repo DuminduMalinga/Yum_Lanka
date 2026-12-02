@@ -247,7 +247,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   SliverToBoxAdapter(
                     child: SizedBox(
-                      height: 176,
+                      height: 214,
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 350),
                         child: restaurants.when(
