@@ -84,7 +84,8 @@ export function adminRoutes(db, { adminToken, limiter = createFailureLimiter() }
       throw new AuthError('Someone already changed this order. The list has been refreshed.', 409);
     }
     const changed = await db.query(
-      'UPDATE orders SET status = $2, status_changed_at = now() WHERE id = $1 AND status = $3 RETURNING id',
+      `UPDATE orders SET status = $2, status_changed_at = now(), rider_lat = NULL, rider_lng = NULL, rider_at = NULL
+       WHERE id = $1 AND status = $3 RETURNING id`,
       [req.params.id, status, order.status],
     );
     if (changed.rows.length === 0) throw new AuthError('Someone already changed this order. The list has been refreshed.', 409);

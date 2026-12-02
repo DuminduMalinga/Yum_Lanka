@@ -21,6 +21,8 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         sync: false
+      - key: RIDER_TOKEN
+        sync: false
       - key: PAYHERE_MERCHANT_ID
         sync: false
       - key: PAYHERE_MERCHANT_SECRET
