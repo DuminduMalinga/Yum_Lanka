@@ -563,6 +563,22 @@ class OrdersNotifier extends Notifier<List<Order>> {
     return order;
   }
 
+  /// Cancels an order the kitchen hasn't started on. With a server it decides, and may refuse by
+  /// throwing an [OrderException]; without one the order is only a demo, so it is cancelled here.
+  Future<void> cancel(String id) async {
+    final order = byId(id);
+    if (order == null) return;
+    final repository = ref.read(orderRepositoryProvider);
+    final result = repository == null
+        ? order.copyWith(status: OrderStatus.cancelled)
+        : await repository.cancelOrder(order, sessionToken: _sessionToken);
+    if (!ref.mounted) return;
+    _set([
+      for (final o in state)
+        if (o.id == id) o.copyWith(status: result.status, statusChangedAt: result.statusChangedAt) else o,
+    ]);
+  }
+
   void setStatus(String id, OrderStatus status) {
     _set([for (final o in state) o.id == id ? o.copyWith(status: status) : o]);
   }

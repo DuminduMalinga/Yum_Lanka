@@ -16,6 +16,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../data/models.dart';
+import '../../data/order_repository.dart' show OrderException;
 import '../../state/app_state.dart';
 
 /// Used when a kitchen has no coordinates: Colombo 03.
@@ -346,6 +347,16 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  if (order.status == OrderStatus.placed) ...[
+                    OutlinePill(
+                      label: 'Cancel order',
+                      icon: Icons.close_rounded,
+                      height: 50,
+                      fontSize: 15,
+                      onPressed: _cancel,
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   OutlinePill(
                     label: step == 3 || cancelled ? 'Back to home' : 'Need help with this order?',
                     icon: step == 3 || cancelled ? Icons.home_outlined : Icons.chat_bubble_outline_rounded,
@@ -360,6 +371,42 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _cancel() async {
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Cancel this order?', style: AppText.heading(20)),
+        content: Text(
+          'The kitchen hasn’t started on it yet. You can order again any time.',
+          style: AppText.body(14, color: context.c.textSecondary),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep order')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text('Cancel order', style: AppText.body(14, weight: FontWeight.w600, color: Brand.dangerText)),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    try {
+      await ref.read(ordersProvider.notifier).cancel(widget.orderId);
+      if (mounted) showYLSnack(context, 'Order cancelled', icon: Icons.check_circle_outline_rounded);
+    } catch (e) {
+      // The kitchen may have just started: show its answer, and look again.
+      _poll();
+      if (mounted) {
+        showYLSnack(
+          context,
+          e is OrderException ? e.message : 'Couldn’t cancel the order. Try again.',
+          icon: Icons.error_outline_rounded,
+          iconColor: Brand.dangerText,
+        );
+      }
+    }
   }
 
   /// Help for this order. The only real contact the app has is the restaurant's own phone number.
