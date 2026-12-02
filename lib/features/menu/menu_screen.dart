@@ -457,13 +457,9 @@ class _Header extends StatelessWidget {
                 stops: const [0, .45, .8],
               ),
             ),
-            child: OverflowBox(
-              maxHeight: 400,
-              alignment: const Alignment(0, .1),
-              child: Hero(
-                tag: heroTag,
-                child: FoodImage(r.image, size: 300, semanticLabel: '${r.name} signature dish'),
-              ),
+            child: Hero(
+              tag: heroTag,
+              child: FoodImage(r.image, fill: true, semanticLabel: '${r.name} signature dish'),
             ),
           ),
         ),
