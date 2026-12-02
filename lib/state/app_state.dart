@@ -547,12 +547,23 @@ class OrdersNotifier extends Notifier<List<Order>> {
     final now = byId(id);
     if (!ref.mounted || now == null) return;
     final unchanged =
-        fresh.status == now.status && fresh.paymentStatus == now.paymentStatus && fresh.statusChangedAt == now.statusChangedAt;
+        fresh.status == now.status &&
+        fresh.paymentStatus == now.paymentStatus &&
+        fresh.statusChangedAt == now.statusChangedAt &&
+        fresh.riderLatitude == now.riderLatitude &&
+        fresh.riderLongitude == now.riderLongitude;
     if (unchanged) return;
     _set([
       for (final o in state)
         if (o.id == id)
-          o.copyWith(status: fresh.status, paymentStatus: fresh.paymentStatus, statusChangedAt: fresh.statusChangedAt)
+          o.copyWith(
+            status: fresh.status,
+            paymentStatus: fresh.paymentStatus,
+            statusChangedAt: fresh.statusChangedAt,
+            riderLatitude: fresh.riderLatitude,
+            riderLongitude: fresh.riderLongitude,
+            riderAt: fresh.riderAt,
+          )
         else
           o,
     ]);

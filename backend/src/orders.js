@@ -80,15 +80,29 @@ const ORDER_COLUMNS = `id, restaurant_id AS "restaurantId", restaurant_name AS "
   subtotal, delivery_fee AS "deliveryFee", service_fee AS "serviceFee", discount, total,
   payment_method AS "paymentMethod", payment_status AS "paymentStatus", customer, status,
   created_at AS "placedAt", access_token_hash AS "accessTokenHash", pay_key_hash AS "payKeyHash",
-  user_id AS "userId", scheduled_for AS "scheduledFor", status_changed_at AS "statusChangedAt"`;
+  user_id AS "userId", scheduled_for AS "scheduledFor", status_changed_at AS "statusChangedAt",
+  rider_lat AS "riderLat", rider_lng AS "riderLng", rider_at AS "riderAt"`;
 
 async function findOrder(db, id) {
   const { rows } = await db.query(`SELECT ${ORDER_COLUMNS} FROM orders WHERE id = $1`, [id]);
   return rows[0] ?? null;
 }
 
-/** What the app may see: no secret hashes, and the delivery address instead of all contact details. */
-const publicOrder = ({ accessTokenHash, payKeyHash, userId, customer, ...order }) => ({ ...order, address: customer.address });
+/** A rider position older than this is treated as unknown (the page stopped sharing). */
+export const RIDER_FRESH_MS = 60_000;
+
+/**
+ * What the app may see: no secret hashes, and the delivery address instead of all contact details.
+ * The rider's position is included only while the order is on the way and it is recent.
+ */
+const publicOrder = ({ accessTokenHash, payKeyHash, userId, customer, riderLat, riderLng, riderAt, ...order }) => {
+  const fresh = order.status === 'onTheWay' && riderAt != null && Date.now() - new Date(riderAt).getTime() < RIDER_FRESH_MS;
+  return {
+    ...order,
+    address: customer.address,
+    ...(fresh && { riderLatitude: riderLat, riderLongitude: riderLng, riderAt }),
+  };
+};
 
 export function orderRoutes(db, payhere) {
   const router = express.Router();

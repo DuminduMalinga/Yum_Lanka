@@ -17,6 +17,7 @@ export function bootApp(env, { poolSize = 5 } = {}) {
   const google = googleVerifier(env);
   const mailer = mailerConfig(env);
   const adminToken = validAdminToken(env.ADMIN_TOKEN) ? env.ADMIN_TOKEN : null;
-  const app = createApp(resilient(pool), { payhere, google, adminToken, mailer, supportEmail: validSupportEmail(env.SUPPORT_EMAIL) ? env.SUPPORT_EMAIL : null, trustProxy: env.TRUST_PROXY === '1' });
-  return { app, payhere, google, adminToken, mailer };
+  const riderToken = validAdminToken(env.RIDER_TOKEN) ? env.RIDER_TOKEN : null;
+  const app = createApp(resilient(pool), { payhere, google, adminToken, riderToken, mailer, supportEmail: validSupportEmail(env.SUPPORT_EMAIL) ? env.SUPPORT_EMAIL : null, trustProxy: env.TRUST_PROXY === '1' });
+  return { app, payhere, google, adminToken, riderToken, mailer };
 }

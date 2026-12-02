@@ -25,7 +25,7 @@ describe('terms and privacy pages', () => {
   it('are public, are plain HTML with a strict policy, and cover what the app really does', async () => {
     for (const [path, words] of [
       ['/terms', [/Terms of use/, /cancel in the app until the kitchen starts/i, /PayHere/]],
-      ['/privacy', [/Privacy policy/, /Delete account/, /Neon/, /Resend/, /never your Google password/]],
+      ['/privacy', [/Privacy policy/, /Delete account/, /Neon/, /Resend/, /never your Google password/, /Rider location/, /erased as soon as the order is delivered/]],
     ]) {
       const res = await fetch(plain.base + path);
       assert.equal(res.status, 200);

@@ -320,6 +320,9 @@ class Order {
     this.checkoutUrl,
     this.scheduledFor,
     this.statusChangedAt,
+    this.riderLatitude,
+    this.riderLongitude,
+    this.riderAt,
   });
 
   /// Reads both the server's order and the copy saved on this device.
@@ -345,6 +348,12 @@ class Order {
       _ => null,
     },
     statusChangedAt: switch (json['statusChangedAt']) {
+      final String time => DateTime.parse(time).toLocal(),
+      _ => null,
+    },
+    riderLatitude: (json['riderLatitude'] as num?)?.toDouble(),
+    riderLongitude: (json['riderLongitude'] as num?)?.toDouble(),
+    riderAt: switch (json['riderAt']) {
       final String time => DateTime.parse(time).toLocal(),
       _ => null,
     },
@@ -379,6 +388,12 @@ class Order {
   /// When the kitchen last moved the order along. It places the rider on the map.
   final DateTime? statusChangedAt;
 
+  /// Where the rider last shared their position, while the order is on the way. Live data: the
+  /// server sends it only when it is recent, and it is not saved on this device.
+  final double? riderLatitude;
+  final double? riderLongitude;
+  final DateTime? riderAt;
+
   /// An online order isn't confirmed until the server says it is paid. Demo orders never wait:
   /// their status stays [PaymentStatus.cod].
   bool get awaitingPayment =>
@@ -409,7 +424,18 @@ class Order {
   int get itemCount => lines.fold(0, (t, l) => t + l.qty);
   String get itemsLabel => lines.map((l) => l.qty > 1 ? '${l.name} ×${l.qty}' : l.name).join(', ');
 
-  Order copyWith({OrderStatus? status, PaymentStatus? paymentStatus, DateTime? statusChangedAt}) => Order(
+  /// The rider position is live data, so it comes only from the arguments and is never carried over.
+  Order copyWith({
+    OrderStatus? status,
+    PaymentStatus? paymentStatus,
+    DateTime? statusChangedAt,
+    double? riderLatitude,
+    double? riderLongitude,
+    DateTime? riderAt,
+  }) => Order(
+    riderLatitude: riderLatitude,
+    riderLongitude: riderLongitude,
+    riderAt: riderAt,
     statusChangedAt: statusChangedAt ?? this.statusChangedAt,
     paymentStatus: paymentStatus ?? this.paymentStatus,
     accessToken: accessToken,

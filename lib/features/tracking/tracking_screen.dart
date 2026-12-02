@@ -25,6 +25,18 @@ const _fallbackKitchen = LatLng(6.9147, 79.8486);
 /// provider you have a key for with `--dart-define=MAP_TILE_URL=https://.../{z}/{x}/{y}.png`.
 const _tileUrl = String.fromEnvironment('MAP_TILE_URL', defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
 
+/// Animates a map point smoothly between the rider's reported positions.
+class _LatLngTween extends Tween<LatLng> {
+  _LatLngTween({super.end});
+
+  @override
+  LatLng lerp(double t) {
+    final a = begin ?? end!;
+    final b = end!;
+    return LatLng(a.latitude + (b.latitude - a.latitude) * t, a.longitude + (b.longitude - a.longitude) * t);
+  }
+}
+
 /// How long the ride is assumed to take once the kitchen sends the order out. An estimate only.
 const _tripSeconds = 12 * 60;
 
@@ -40,6 +52,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   Timer? _timer;
   int _tick = 0;
   int _secs = _tripSeconds;
+  final _map = MapController();
+  bool _fittedToRider = false;
 
   Order? get _order => ref.read(ordersProvider.notifier).byId(widget.orderId);
 
@@ -108,7 +122,31 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _map.dispose();
     super.dispose();
+  }
+
+  /// The rider's position, only while the order is on the way. The server sends it only when recent.
+  LatLng? _riderOf(Order o) {
+    final lat = o.riderLatitude, lng = o.riderLongitude;
+    return o.status == OrderStatus.onTheWay && lat != null && lng != null ? LatLng(lat, lng) : null;
+  }
+
+  /// Shows the kitchen and the rider together the first time the rider appears, then leaves the
+  /// camera to the customer.
+  void _fitToRider(LatLng rider) {
+    if (_fittedToRider) return;
+    _fittedToRider = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _map.fitCamera(
+        CameraFit.bounds(
+          bounds: LatLngBounds.fromPoints([_kitchen, rider]),
+          padding: const EdgeInsets.fromLTRB(70, 200, 70, 110), // room for the top bar and for the markers that stand above their points
+          maxZoom: 16,
+        ),
+      );
+    });
   }
 
   Future<void> _call(String phone) async {
@@ -158,6 +196,15 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           ][step];
     final dark = Theme.of(context).brightness == Brightness.dark;
     final mapHeight = MediaQuery.sizeOf(context).height * .5;
+    final rider = _riderOf(order);
+    if (rider != null) _fitToRider(rider);
+    final kitchenMarker = Marker(
+      point: _kitchen,
+      width: 150,
+      height: 80,
+      alignment: Alignment.topCenter,
+      child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
+    );
 
     // Placing an order replaces the screens behind this one, so the system back button would leave
     // the app. When there is nothing to go back to, it goes to the orders list instead.
@@ -178,6 +225,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   children: [
                     Positioned.fill(child: ColoredBox(color: c.surface)),
                     FlutterMap(
+                      mapController: _map,
                       options: MapOptions(
                         backgroundColor: Colors.transparent,
                         // The kitchen sits a little above the middle, clear of the sheet.
@@ -191,17 +239,27 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           tileBuilder: dark ? darkModeTileBuilder : null,
                           userAgentPackageName: 'com.example.yum_lanka',
                         ),
-                        MarkerLayer(
-                          markers: [
-                            Marker(
-                              point: _kitchen,
-                              width: 150,
-                              height: 80,
-                              alignment: Alignment.topCenter,
-                              child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
+                        if (rider == null)
+                          MarkerLayer(markers: [kitchenMarker])
+                        else
+                          TweenAnimationBuilder<LatLng>(
+                            tween: _LatLngTween(end: rider),
+                            duration: const Duration(seconds: 2),
+                            curve: Curves.easeInOut,
+                            builder: (context, point, _) => MarkerLayer(
+                              markers: [
+                                kitchenMarker,
+                                Marker(
+                                  key: const ValueKey('rider-marker'),
+                                  point: point,
+                                  width: 150,
+                                  height: 80,
+                                  alignment: Alignment.topCenter,
+                                  child: const _PlaceMarker(label: 'Your rider', icon: Icons.delivery_dining_rounded),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
                         Align(
                           alignment: Alignment.bottomLeft,
                           child: Container(
@@ -318,6 +376,14 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                                     style: AppText.body(13, weight: FontWeight.w600, color: context.c.accent),
                                   ),
                                 ),
+                                if (_server && step == 2 && rider == null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4),
+                                    child: Text(
+                                      'The rider’s live location isn’t available right now',
+                                      style: AppText.body(12, color: c.textMuted),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),

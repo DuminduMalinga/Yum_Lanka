@@ -21,6 +21,8 @@ const _paradise = 'little-paradise-anuradhapura';
 class FakeKitchen implements OrderRepository {
   OrderStatus status = OrderStatus.placed;
   DateTime? changedAt;
+  double? riderLat;
+  double? riderLng;
   var asked = 0;
 
   @override
@@ -49,7 +51,13 @@ class FakeKitchen implements OrderRepository {
   @override
   Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
     asked++;
-    return order.copyWith(status: status, statusChangedAt: changedAt);
+    return order.copyWith(
+      status: status,
+      statusChangedAt: changedAt,
+      riderLatitude: riderLat,
+      riderLongitude: riderLng,
+      riderAt: riderLat == null ? null : DateTime.now(),
+    );
   }
 
   @override
@@ -98,6 +106,36 @@ void main() {
     expect((now.status, now.statusChangedAt), (OrderStatus.onTheWay, sent));
     expect(now.accessToken, 'token'); // what only this device has is kept
     expect(Order.fromJson(now.toJson()).statusChangedAt?.toUtc(), sent.toUtc());
+  });
+
+  test('the rider position follows what the kitchen server sends, and is never saved on the device', () async {
+    final (container, order) = await placed();
+    kitchen
+      ..status = OrderStatus.onTheWay
+      ..changedAt = DateTime.now()
+      ..riderLat = 6.93
+      ..riderLng = 79.85;
+    await container.read(ordersProvider.notifier).refresh(order.id);
+    var now = container.read(ordersProvider).first;
+    expect((now.riderLatitude, now.riderLongitude), (6.93, 79.85));
+    expect(now.toJson().containsKey('riderLatitude'), isFalse);
+
+    kitchen.riderLat = null; // the server stopped sending it: delivered, or the page stopped sharing
+    kitchen.riderLng = null;
+    await container.read(ordersProvider.notifier).refresh(order.id);
+    now = container.read(ordersProvider).first;
+    expect((now.riderLatitude, now.riderLongitude, now.riderAt), (null, null, null));
+  });
+
+  test('an order from the server carries the rider position when there is one', () {
+    final json = {
+      'id': 'YL-LIVE0001', 'restaurantId': _paradise, 'restaurantName': 'P', 'restaurantImage': 'x.svg',
+      'etaMinutes': 30, 'total': 100, 'lines': [], 'placedAt': '2026-12-02T10:00:00.000Z',
+      'status': 'onTheWay', 'paymentMethod': 'cash', 'paymentStatus': 'cod', 'address': 'Here',
+    };
+    expect(Order.fromJson(json).riderLatitude, isNull);
+    final live = Order.fromJson({...json, 'riderLatitude': 6.93, 'riderLongitude': 79.85, 'riderAt': '2026-12-02T10:06:00.000Z'});
+    expect((live.riderLatitude, live.riderLongitude, live.riderAt?.toUtc()), (6.93, 79.85, DateTime.utc(2026, 12, 2, 10, 6)));
   });
 
   test('an order can be cancelled until the kitchen starts on it, and the server has the last word', () async {
@@ -188,9 +226,24 @@ void main() {
     expect(find.textContaining(RegExp(r'^(10|11) min$')), findsOneWidget);
     expect(find.textContaining('Kasun'), findsNothing); // there is no made-up rider
 
+    // On the way but no position shared yet: say so, and show no rider on the map.
+    expect(find.text('Your rider'), findsNothing);
+    expect(find.textContaining('live location isn’t available'), findsOneWidget);
+
+    kitchen
+      ..riderLat = 6.93
+      ..riderLng = 79.85;
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 3)); // the marker glides to its place
+    expect(find.text('Your rider'), findsOneWidget);
+    expect(find.textContaining('live location isn’t available'), findsNothing);
+
     kitchen.status = OrderStatus.delivered;
+    kitchen.riderLat = null;
+    kitchen.riderLng = null;
     await tester.pump(const Duration(seconds: 5));
     expect(find.text('Your food has arrived'), findsOneWidget);
+    expect(find.text('Your rider'), findsNothing);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));

@@ -120,6 +120,12 @@ ALTER TABLE orders ADD COLUMN IF NOT EXISTS scheduled_for timestamptz;
 -- When the status last changed. The app uses it to place the rider on the map.
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS status_changed_at timestamptz NOT NULL DEFAULT now();
 
+-- The rider's last shared position while the order is on the way. One point, no history; it is
+-- cleared whenever the order's status changes.
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS rider_lat double precision;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS rider_lng double precision;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS rider_at timestamptz;
+
 -- Whether the user has shown they own their email: by Google, by an emailed code, or by resetting a password.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT false;
 UPDATE users SET email_verified = true WHERE google_sub IS NOT NULL AND NOT email_verified;
