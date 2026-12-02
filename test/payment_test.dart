@@ -57,6 +57,9 @@ class FakeOrders implements OrderRepository {
   OrderStatus kitchen = OrderStatus.placed;
 
   @override
+  Future<Order> cancelOrder(Order order, {String? sessionToken}) async => order.copyWith(status: OrderStatus.cancelled);
+
+  @override
   Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
     if (failure != null) throw failure!;
     return order.copyWith(paymentStatus: status, status: kitchen, statusChangedAt: DateTime.now());
