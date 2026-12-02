@@ -6,6 +6,10 @@ A Sri Lankan food delivery app built with Flutter. It covers restaurants in all 
 
 > **Sample data.** Restaurant names come from public web listings. Menus, prices, ratings, fees and delivery times are invented for demonstration. See [About the data](#about-the-data).
 
+![YumLanka: Home, a restaurant menu, the cart and order tracking](docs/screenshots.webp)
+
+Screenshots are from the Android emulator in demo mode: Home, a restaurant menu, the cart, and order tracking.
+
 ## What it does
 
 - Browse restaurants and menus from all 25 districts, search and filter by category.
