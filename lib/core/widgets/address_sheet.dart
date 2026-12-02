@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/auth_repository.dart';
 import '../../data/models.dart';
+import '../../state/app_state.dart';
 import '../../state/saved_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -230,8 +231,20 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
         },
       );
 
+  /// Kitchens deliver within their own district, so people pick the district instead of typing a city.
+  /// If the catalog hasn't loaded there is nothing to pick from, so a text field stands in.
+  Widget _district(List<String> districts) => DropdownButtonFormField<String>(
+    initialValue: districts.contains(_city.text) ? _city.text : null,
+    isExpanded: true,
+    decoration: const InputDecoration(labelText: 'District'),
+    items: [for (final d in districts) DropdownMenuItem(value: d, child: Text(d))],
+    onChanged: (value) => _city.text = value ?? '',
+    validator: (value) => value == null ? 'Choose the district.' : null,
+  );
+
   @override
   Widget build(BuildContext context) {
+    final districts = ref.watch(catalogProvider).value?.districts ?? const <String>[];
     return AlertDialog(
       title: Text(widget.existing == null ? 'New address' : 'Edit address', style: AppText.heading(20)),
       content: SingleChildScrollView(
@@ -242,7 +255,7 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
             children: [
               _field(_label, 'Label', 1, 30),
               _field(_line, 'Street address', 5, 200),
-              _field(_city, 'City', 2, 60, action: TextInputAction.done),
+              if (districts.isEmpty) _field(_city, 'City', 2, 60, action: TextInputAction.done) else _district(districts),
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),

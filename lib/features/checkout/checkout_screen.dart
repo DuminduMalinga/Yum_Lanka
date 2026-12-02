@@ -59,6 +59,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     return DateTime(now.year, now.month, now.day, t.hour, t.minute);
   }
 
+  /// A message if the chosen address is outside the kitchen's district, otherwise null. Without a
+  /// server the order is only a demo, so any address will do.
+  String? _outsideArea(CartState cart) {
+    final restaurant = cart.restaurant, address = ref.read(selectedAddressProvider);
+    if (restaurant == null || address == null || ref.read(orderRepositoryProvider) == null) return null;
+    return restaurant.delivers(address.city) ? null : '${restaurant.name} delivers only in ${restaurant.district}. Choose or add an address there.';
+  }
+
   Future<void> _place() async {
     final cart = ref.read(cartProvider);
     if (cart.isEmpty) return;
@@ -78,6 +86,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     }
     if (ref.read(selectedAddressProvider) == null) {
       if (!await showAddressForm(context) || !mounted) return;
+    }
+    final outside = _outsideArea(cart);
+    if (outside != null) {
+      showYLSnack(context, outside, icon: Icons.location_off_outlined, iconColor: Brand.dangerText);
+      return;
     }
     setState(() => _placing = true);
     HapticFeedback.mediumImpact();
@@ -182,6 +195,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           ],
                         ),
                       ),
+                      if (_outsideArea(cart) case final message?)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Text(message, style: AppText.body(13, weight: FontWeight.w600, color: Brand.dangerText)),
+                          ),
+                        ),
                       const SizedBox(height: 18),
                       // Time
                       const _SectionHeader('Delivery time'),

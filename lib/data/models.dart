@@ -83,6 +83,9 @@ class Restaurant {
   final int deliveryFee;
   final int priceLevel;
   final int minOrder;
+
+  /// Whether this kitchen delivers to [city]. It serves its own district; one without a district serves anywhere.
+  bool delivers(String city) => district.isEmpty || city.toLowerCase().contains(district.toLowerCase());
   final String area;
   /// Category chip ids, such as `kottu` or `desserts`.
   final Set<String> categories;
