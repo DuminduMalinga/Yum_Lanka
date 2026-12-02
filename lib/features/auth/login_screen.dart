@@ -69,7 +69,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           password: _password.text,
         );
       }
-      if (mounted) context.go(Routes.home);
+      if (mounted) {
+        ref.read(askLocationProvider.notifier).request();
+        context.go(Routes.home);
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -99,7 +102,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
       // Google doesn't share a phone number; checkout asks again if this is skipped.
       if (ref.read(authProvider)?.phone.isEmpty ?? false) await askForPhone(context);
-      if (mounted) context.go(Routes.home);
+      if (mounted) {
+        ref.read(askLocationProvider.notifier).request();
+        context.go(Routes.home);
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -124,6 +130,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// Without a server there are no accounts, so nothing is asked for.
   void _continueAsDemo() {
     ref.read(settingsProvider.notifier).logIn();
+    ref.read(askLocationProvider.notifier).request();
     context.go(Routes.home);
   }
 

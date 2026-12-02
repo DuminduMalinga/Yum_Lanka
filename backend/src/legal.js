@@ -54,6 +54,7 @@ export function privacyHtml(supportEmail) {
 <li><b>Your saved data:</b> delivery addresses and favorite restaurants.</li>
 <li><b>Your orders:</b> what you ordered, the amounts, the delivery address, the payment method, and the order's status.</li>
 <li><b>Codes and sessions:</b> the emailed codes for resetting a password or confirming your email, and the tokens that keep you signed in. Only hashes of these are stored.</li>
+<li><b>Your location (only if you allow it):</b> after you log in the app can ask your phone for your location once, to pick your district. It is read only while you use the app, it is not tracked in the background, and it is not sent to or stored on our server. You can say no, or change your mind in your phone's settings.</li>
 <li><b>Technical data:</b> your network address is used briefly to slow down repeated sign-in attempts, and our hosting providers keep ordinary server logs.</li>
 </ul>
 <h2>Why</h2>

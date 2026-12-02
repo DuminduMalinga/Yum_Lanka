@@ -15,6 +15,7 @@ import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/district_picker.dart';
+import '../../core/widgets/location_prompt.dart';
 import '../../data/mock_data.dart';
 import '../../data/models.dart';
 import '../../state/app_state.dart';
@@ -30,6 +31,17 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   String _cat = 'all';
+
+  @override
+  void initState() {
+    super.initState();
+    // Right after logging in, offer once to use the location (the person can say no).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !ref.read(askLocationProvider)) return;
+      ref.read(askLocationProvider.notifier).clear();
+      offerLocation(context, ref);
+    });
+  }
 
   List<Restaurant> _filter(List<Restaurant> all) => _cat == 'all' ? all : all.where((r) => r.categories.contains(_cat)).toList();
 
