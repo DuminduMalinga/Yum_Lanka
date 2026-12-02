@@ -10,8 +10,8 @@ import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
 import '../../core/utils/legal.dart';
 import '../../core/widgets/delete_account_dialog.dart';
+import '../../core/widgets/edit_profile_dialog.dart';
 import '../../core/widgets/email_dialogs.dart';
-import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
 import '../../state/saved_state.dart';
@@ -115,8 +115,7 @@ class ProfileScreen extends ConsumerWidget {
                           label: 'Edit profile',
                           excludeSemantics: true,
                           child: Pressable(
-                            // Only the phone number can be changed so far.
-                            onTap: () => ref.read(authProvider) == null ? soon('Editing your profile') : askForPhone(context),
+                            onTap: () => ref.read(authProvider) == null ? soon('Editing your profile') : editProfile(context),
                             child: Container(
                               width: 44,
                               height: 44,
