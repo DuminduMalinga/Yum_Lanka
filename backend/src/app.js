@@ -3,6 +3,7 @@ import { accountRoutes } from './account.js';
 import { adminRoutes } from './admin.js';
 import { AuthError, authRoutes } from './auth.js';
 import { findRestaurant, fullCatalog, listRestaurants } from './catalog.js';
+import { legalRoutes } from './legal.js';
 import { orderRoutes } from './orders.js';
 import { recoveryRoutes } from './recovery.js';
 import { OrderError } from './pricing.js';
@@ -11,7 +12,7 @@ import { OrderError } from './pricing.js';
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** @param db anything with a pg-style `query(sql, params)` method. */
-export function createApp(db, { logError = console.error, payhere = null, google = null, adminToken = null, adminLimiter, trustProxy = false, mailer = null } = {}) {
+export function createApp(db, { logError = console.error, payhere = null, google = null, adminToken = null, adminLimiter, trustProxy = false, mailer = null, supportEmail = null } = {}) {
   const app = express();
   app.disable('x-powered-by');
   // Behind a hosting proxy the real caller is in X-Forwarded-For; without this every caller shares one address.
@@ -56,6 +57,7 @@ export function createApp(db, { logError = console.error, payhere = null, google
 
   app.use(authRoutes(db, { google, mailer, logError }));
   app.use(recoveryRoutes(db, { mailer, logError }));
+  app.use(legalRoutes({ supportEmail }));
   app.use(accountRoutes(db));
   app.use(orderRoutes(db, payhere));
   app.use(adminRoutes(db, { adminToken, limiter: adminLimiter }));
