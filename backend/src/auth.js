@@ -3,6 +3,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
 import { sendCode } from './codes.js';
+import { normalizePhone } from './phone.js';
 import { ownsEmail } from './google.js';
 import { hashPassword, verifyPassword } from './passwords.js';
 import { bearerToken as bearer, findSessionUser, sha256 } from './session.js';
@@ -37,8 +38,8 @@ export function readPassword(value) {
 }
 
 function readPhone(value) {
-  const phone = field(value, 'Phone', { max: 20 });
-  if (!/^\+?[0-9 ]{9,19}$/.test(phone)) throw new AuthError('Phone number is not valid');
+  const phone = normalizePhone(value);
+  if (!phone) throw new AuthError('Enter a Sri Lankan phone number, like 077 123 4567');
   return phone;
 }
 
