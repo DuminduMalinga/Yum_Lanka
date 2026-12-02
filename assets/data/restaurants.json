@@ -13,7 +13,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/nuga-gama.webp",
       "rating": 4.5,
       "reviews": 1199,
       "etaMinutes": 30,
@@ -249,7 +249,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/kottu.svg",
+      "image": "assets/images/restaurants/green-view-gampaha.webp",
       "rating": 4.8,
       "reviews": 1130,
       "etaMinutes": 35,
@@ -550,7 +550,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/lucky-rabbit-kalutara.webp",
       "rating": 4.4,
       "reviews": 1246,
       "etaMinutes": 35,
@@ -840,7 +840,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/hoppers.svg",
+      "image": "assets/images/restaurants/balaji-dosai.webp",
       "rating": 4.7,
       "reviews": 1181,
       "etaMinutes": 30,
@@ -1052,7 +1052,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/ranweli-matale.webp",
       "rating": 4.6,
       "reviews": 264,
       "etaMinutes": 20,
@@ -1364,7 +1364,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/biryani.svg",
+      "image": "assets/images/restaurants/grand-indian-nuwara-eliya.webp",
       "rating": 4.5,
       "reviews": 1323,
       "etaMinutes": 20,
@@ -1617,7 +1617,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/burger.svg",
+      "image": "assets/images/restaurants/pedlars-inn-cafe.webp",
       "rating": 4.2,
       "reviews": 332,
       "etaMinutes": 40,
@@ -1841,7 +1841,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/burger.svg",
+      "image": "assets/images/restaurants/dutchmans-street.webp",
       "rating": 4.8,
       "reviews": 98,
       "etaMinutes": 40,
@@ -2063,7 +2063,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/cactus-lounge-tangalle.webp",
       "rating": 4.6,
       "reviews": 288,
       "etaMinutes": 35,
@@ -2309,7 +2309,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/hoppers.svg",
+      "image": "assets/images/restaurants/nallur-bhavan.webp",
       "rating": 4.8,
       "reviews": 758,
       "etaMinutes": 40,
@@ -2522,7 +2522,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/kottu.svg",
+      "image": "assets/images/restaurants/phoenix-kilinochchi.webp",
       "rating": 4.8,
       "reviews": 1390,
       "etaMinutes": 35,
@@ -2823,7 +2823,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/choice-mannar.webp",
       "rating": 4.4,
       "reviews": 806,
       "etaMinutes": 35,
@@ -3136,7 +3136,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/biryani.svg",
+      "image": "assets/images/restaurants/moju-vavuniya.webp",
       "rating": 4.8,
       "reviews": 382,
       "etaMinutes": 30,
@@ -3425,7 +3425,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/hoppers.svg",
+      "image": "assets/images/restaurants/ammachchi-mullaitivu.webp",
       "rating": 4.3,
       "reviews": 297,
       "etaMinutes": 30,
@@ -3637,7 +3637,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/tomato-batticaloa.webp",
       "rating": 4.4,
       "reviews": 1558,
       "etaMinutes": 30,
@@ -3928,7 +3928,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/burger.svg",
+      "image": "assets/images/restaurants/salty-swamis.webp",
       "rating": 4.5,
       "reviews": 1303,
       "etaMinutes": 20,
@@ -4150,7 +4150,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/trinco-lanka.webp",
       "rating": 4.2,
       "reviews": 1492,
       "etaMinutes": 40,
@@ -4396,7 +4396,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/saruketha-kurunegala.webp",
       "rating": 4.7,
       "reviews": 605,
       "etaMinutes": 20,
@@ -4707,7 +4707,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/tao-seafood-puttalam.webp",
       "rating": 4.8,
       "reviews": 346,
       "etaMinutes": 20,
@@ -4953,7 +4953,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/little-paradise-anuradhapura.webp",
       "rating": 4.2,
       "reviews": 964,
       "etaMinutes": 35,
@@ -5264,7 +5264,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/priyamali-gedara.webp",
       "rating": 4.8,
       "reviews": 1426,
       "etaMinutes": 20,
@@ -5499,7 +5499,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/burger.svg",
+      "image": "assets/images/restaurants/cafe-chill-ella.webp",
       "rating": 4.8,
       "reviews": 478,
       "etaMinutes": 40,
@@ -5722,7 +5722,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/rice_curry.svg",
+      "image": "assets/images/restaurants/key-ceylon-monaragala.webp",
       "rating": 4.9,
       "reviews": 163,
       "etaMinutes": 30,
@@ -6035,7 +6035,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/kottu.svg",
+      "image": "assets/images/restaurants/lily-ratnapura.webp",
       "rating": 4.2,
       "reviews": 608,
       "etaMinutes": 25,
@@ -6336,7 +6336,7 @@
         "desserts",
         "drinks"
       ],
-      "image": "assets/images/devilled.svg",
+      "image": "assets/images/restaurants/channa-kegalle.webp",
       "rating": 4.2,
       "reviews": 492,
       "etaMinutes": 40,
