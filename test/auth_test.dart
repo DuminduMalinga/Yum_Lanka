@@ -49,8 +49,11 @@ class FakeAuth implements AuthRepository {
   }
 
   @override
-  Future<User> updatePhone(String token, String phone) async =>
-      User(id: googleUser.id, name: googleUser.name, email: googleUser.email, phone: phone);
+  Future<User> updateProfile(String token, {String? name, String? phone}) async =>
+      _google = User(id: googleUser.id, name: name ?? _google.name, email: googleUser.email, phone: phone ?? _google.phone);
+
+  /// What the server holds for the Google account, so changes add up like they would for real.
+  User _google = googleUser;
 
   @override
   Future<User> currentUser(String token) async {
@@ -276,6 +279,32 @@ void main() {
     expect(container.read(authProvider)?.emailVerified, isFalse);
     await notifier.verifyEmail(FakeAuth.emailedCode);
     expect(container.read(authProvider)?.emailVerified, isTrue);
+  });
+
+  test('the name and phone number can be changed together or one at a time', () async {
+    final container = newContainer();
+    final notifier = container.read(authProvider.notifier);
+    await notifier.signInWithGoogle();
+    await notifier.updateProfile(name: 'Gayani Fernando');
+    expect(container.read(authProvider)?.name, 'Gayani Fernando');
+    await notifier.updateProfile(phone: '+94 77 333 4444');
+    expect((container.read(authProvider)?.name, container.read(authProvider)?.phone), ('Gayani Fernando', '+94 77 333 4444'));
+  });
+
+  test('the API client sends only what changed', () async {
+    final bodies = <String>[];
+    final repository = ApiAuthRepository(
+      'http://localhost:3000',
+      client: MockClient((request) async {
+        bodies.add(request.body);
+        expect((request.method, request.url.path), ('PATCH', '/auth/me'));
+        return http.Response('{"user":{"id":"u1","name":"New Name","email":"n@e.test","phone":"+94 77 111 2222"}}', 200);
+      }),
+    );
+    await repository.updateProfile('tok', name: 'New Name');
+    await repository.updateProfile('tok', phone: '0771112222');
+    await repository.updateProfile('tok', name: 'A B', phone: '0771112222');
+    expect(bodies, ['{"name":"New Name"}', '{"phone":"0771112222"}', '{"name":"A B","phone":"0771112222"}']);
   });
 
   test('deleting the account signs this device out, and a wrong password changes nothing', () async {

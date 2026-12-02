@@ -104,7 +104,7 @@ class FakeAuth implements AuthRepository {
   @override
   Future<AuthSession> google(String idToken) => throw UnimplementedError();
   @override
-  Future<User> updatePhone(String token, String phone) => throw UnimplementedError();
+  Future<User> updateProfile(String token, {String? name, String? phone}) => throw UnimplementedError();
   @override
   Future<AuthSession> signUp({required String name, required String email, required String phone, required String password}) =>
       throw UnimplementedError();
