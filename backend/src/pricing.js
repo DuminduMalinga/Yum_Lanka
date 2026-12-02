@@ -15,6 +15,21 @@ export class OrderError extends Error {
 const OUTDATED = 'cart_outdated';
 const outdated = (message) => new OrderError(message, 409, OUTDATED);
 
+/**
+ * A kitchen delivers within its own district. The address's city must name it (so "Colombo 03"
+ * counts as Colombo), which the app guarantees by letting people pick the district.
+ */
+export function checkDeliveryArea(restaurant, city) {
+  const district = (restaurant.district ?? '').trim().toLowerCase();
+  if (district && !String(city ?? '').toLowerCase().includes(district)) {
+    throw new OrderError(
+      `${restaurant.name} delivers only in ${restaurant.district}. Choose an address there.`,
+      400,
+      'out_of_area',
+    );
+  }
+}
+
 /** @param restaurant from findRestaurant(), with its menu. @param items [{dishId, qty, sizeId, addonIds, note}] */
 export function priceOrder(restaurant, items, promoCode) {
   const menu = new Map(restaurant.menu.map((dish) => [dish.id, dish]));
@@ -37,6 +52,13 @@ export function priceOrder(restaurant, items, promoCode) {
   });
 
   const subtotal = lines.reduce((total, line) => total + line.price * line.qty, 0);
+  if (subtotal < restaurant.minOrder) {
+    throw new OrderError(
+      `${restaurant.name} needs an order of at least Rs ${restaurant.minOrder}. Yours is Rs ${subtotal}.`,
+      400,
+      'below_minimum',
+    );
+  }
   const promo = promoCode === PROMO.code ? PROMO.code : null;
   const discount = promo ? Math.min(Math.round(subtotal * PROMO.rate), PROMO.cap) : 0;
   const deliveryFee = restaurant.deliveryFee;

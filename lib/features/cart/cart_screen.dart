@@ -108,6 +108,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
   Widget _content(BuildContext context, CartState cart) {
     final c = context.c;
     final r = cart.restaurant!;
+    final shortBy = r.minOrder - cart.subtotal;
     final promoColor = switch (_promo) {
       _PromoState.idle => c.textMuted,
       _PromoState.applied => Brand.success,
@@ -257,11 +258,28 @@ class _CartScreenState extends ConsumerState<CartScreen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: PrimaryButton(
-            label: 'Proceed to checkout',
-            height: 60,
-            trailing: const Icon(Icons.arrow_forward_rounded),
-            onPressed: () => context.push(Routes.checkout),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (shortBy > 0)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      'Add ${rs(shortBy)} more to reach ${r.name}’s minimum order of ${rs(r.minOrder)}.',
+                      textAlign: TextAlign.center,
+                      style: AppText.body(13, weight: FontWeight.w600, color: Brand.dangerText),
+                    ),
+                  ),
+                ),
+              PrimaryButton(
+                label: 'Proceed to checkout',
+                height: 60,
+                trailing: const Icon(Icons.arrow_forward_rounded),
+                onPressed: shortBy > 0 ? null : () => context.push(Routes.checkout),
+              ),
+            ],
           ),
         ),
       ],

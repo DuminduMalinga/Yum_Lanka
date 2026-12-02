@@ -5,7 +5,7 @@ import express from 'express';
 import { AuthError } from './auth.js';
 import { findRestaurant } from './catalog.js';
 import { checkoutPage, formatAmount, isGenuineNotification, page, paymentStatusFor, CURRENCY } from './payhere.js';
-import { OrderError, priceOrder } from './pricing.js';
+import { checkDeliveryArea, OrderError, priceOrder } from './pricing.js';
 
 // A scheduled delivery must leave the kitchen time to cook, and not be days away.
 const MIN_LEAD_MS = 15 * 60 * 1000;
@@ -114,6 +114,7 @@ export function orderRoutes(db, payhere) {
 
     const restaurant = await findRestaurant(db, request.restaurantId);
     if (!restaurant) throw new OrderError('This restaurant is no longer listed', 409);
+    checkDeliveryArea(restaurant, request.customer.city);
     const price = priceOrder(restaurant, request.items, request.promoCode);
     if (request.expectedTotal !== undefined && request.expectedTotal !== price.total) {
       throw new OrderError('Prices have changed. Your cart has been updated: please review it.', 409, 'cart_outdated');
