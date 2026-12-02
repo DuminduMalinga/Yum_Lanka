@@ -568,6 +568,21 @@ class _PromoCarouselState extends State<_PromoCarousel> {
                   child: Stack(
                     children: [
                       const Positioned(right: -80, top: -60, child: Glow(size: Size(260, 260), opacity: .45)),
+                      // The restaurant's picture fills the right half and fades into the banner on the left.
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 200,
+                        child: ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (rect) => const LinearGradient(
+                            colors: [Color(0x00000000), Color(0xFF000000)],
+                            stops: [0, .45],
+                          ).createShader(rect),
+                          child: FoodImage('assets/images/restaurants/${p.restaurantId}.webp', fill: true, fillFit: BoxFit.cover),
+                        ),
+                      ),
                       if (p.sticker != null)
                         Positioned(
                           right: 120,
