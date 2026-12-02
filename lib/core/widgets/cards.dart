@@ -39,7 +39,7 @@ class FeaturedRestaurantCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: 96,
+                height: 134,
                 child: Stack(
                   children: [
                     Positioned.fill(
@@ -53,13 +53,8 @@ class FeaturedRestaurantCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      top: 6,
-                      child: Center(
-                        child: Hero(tag: heroTag, child: FoodImage(r.image, size: 120)),
-                      ),
+                    Positioned.fill(
+                      child: Hero(tag: heroTag, child: FoodImage(r.image, fill: true, fillFit: BoxFit.cover)),
                     ),
                     if (r.badge != null)
                       Positioned(

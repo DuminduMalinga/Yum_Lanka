@@ -34,13 +34,16 @@ class Glow extends StatelessWidget {
 /// A photo of a dish or restaurant (PNG or WebP). The old cartoon drawings (SVG) are not shown any
 /// more: until a real photo is added, a plain placeholder icon stands in.
 class FoodImage extends StatelessWidget {
-  const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel, this.fill = false});
+  const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel, this.fill = false, this.fillFit = BoxFit.fitWidth});
   final String asset;
   final double size;
   final String? semanticLabel;
 
   /// Run edge to edge across the space it is given, instead of a square.
   final bool fill;
+
+  /// How a [fill] image is fitted: the whole width by default, or `cover` to crop the bottom.
+  final BoxFit fillFit;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +54,8 @@ class FoodImage extends StatelessWidget {
         width: double.infinity,
         height: double.infinity,
         // Full width, whole picture; the extra height below shows the page backdrop.
-        fit: BoxFit.fitWidth,
-        alignment: Alignment.topCenter,
+        fit: fillFit,
+        alignment: Alignment.topCenter, // the restaurant name sits at the top of each picture
         filterQuality: FilterQuality.medium,
         semanticLabel: semanticLabel,
         excludeFromSemantics: semanticLabel == null,
