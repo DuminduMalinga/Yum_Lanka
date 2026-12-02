@@ -378,13 +378,6 @@ class CategoryChip extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedScale(
-                scale: selected ? 1.1 : 1,
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutBack,
-                child: FoodImage(category.image, size: 38),
-              ),
-              const SizedBox(height: 6),
               Text(
                 category.label,
                 style: AppText.body(
@@ -490,14 +483,12 @@ class _Promo {
     required this.kicker,
     required this.title,
     required this.accent,
-    required this.image,
     required this.restaurantId,
     this.sticker,
   });
   final String kicker;
   final String title;
   final String accent;
-  final String image;
   final String restaurantId;
   final String? sticker;
 }
@@ -508,12 +499,11 @@ const _promos = [
     kicker: 'Tonight only',
     title: 'Kottu Night',
     accent: 'Combo',
-    image: FoodImages.kottu,
     restaurantId: 'little-paradise-anuradhapura',
     sticker: '20%',
   ),
-  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', image: FoodImages.hoppers, restaurantId: 'saruketha-kurunegala'),
-  _Promo(kicker: 'Use code YUM20', title: 'Something', accent: 'sweet', image: FoodImages.dessert, restaurantId: 'pedlars-inn-cafe'),
+  _Promo(kicker: 'Free delivery', title: 'Hoppers for', accent: 'breakfast', restaurantId: 'saruketha-kurunegala'),
+  _Promo(kicker: 'Use code YUM20', title: 'Something', accent: 'sweet', restaurantId: 'pedlars-inn-cafe'),
 ];
 
 class _PromoCarousel extends StatefulWidget {
@@ -578,14 +568,6 @@ class _PromoCarouselState extends State<_PromoCarousel> {
                   child: Stack(
                     children: [
                       const Positioned(right: -80, top: -60, child: Glow(size: Size(260, 260), opacity: .45)),
-                      Positioned(
-                        right: -26,
-                        top: -14,
-                        child: FoodImage(
-                          p.image,
-                          size: 168,
-                        ).animate(onPlay: (ctl) => ctl.repeat()).rotate(begin: 0, end: 1, duration: 40.seconds),
-                      ),
                       if (p.sticker != null)
                         Positioned(
                           right: 120,

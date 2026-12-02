@@ -10,7 +10,6 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
-import '../../data/models.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
 
@@ -47,7 +46,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
@@ -70,30 +68,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       ),
                     ),
                   ),
-                ),
-                // Slowly rotating dishes.
-                Positioned(
-                  left: -130,
-                  top: -96,
-                  child: Opacity(
-                    opacity: .95,
-                    child: const FoodImage(FoodImages.hoppers, size: 300),
-                  ).animate(onPlay: (c) => c.repeat()).rotate(duration: 60.seconds),
-                ),
-                Positioned(
-                  right: -150,
-                  bottom: -110,
-                  child: const FoodImage(
-                    FoodImages.kottu,
-                    size: 340,
-                  ).animate(onPlay: (c) => c.repeat()).rotate(duration: 60.seconds),
-                ),
-                Positioned(
-                  right: -34,
-                  top: size.height * .18,
-                  child: const Opacity(opacity: .9, child: FoodImage(FoodImages.dessert, size: 120))
-                      .animate(onPlay: (c) => c.repeat(reverse: true))
-                      .moveY(begin: -6, end: 6, duration: 2.seconds, curve: Curves.easeInOut),
                 ),
                 Align(
                   alignment: const Alignment(0, -.08),

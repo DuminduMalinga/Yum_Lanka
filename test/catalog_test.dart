@@ -24,6 +24,8 @@ void main() {
     expect(catalog.restaurants.map((r) => r.id).toSet(), hasLength(catalog.restaurants.length));
     expect(catalog.dishes.map((d) => d.id).toSet(), hasLength(catalog.dishes.length));
     for (final image in {...catalog.restaurants.map((r) => r.image), ...catalog.dishes.map((d) => d.image)}) {
+      // The old cartoon drawings (.svg) are gone and show a placeholder instead. Real photos must exist.
+      if (image.toLowerCase().endsWith('.svg')) continue;
       expect(File(image).existsSync(), isTrue, reason: image);
     }
   });

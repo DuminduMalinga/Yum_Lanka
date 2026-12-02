@@ -13,7 +13,6 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../data/auth_repository.dart';
-import '../../data/models.dart';
 import '../../state/app_state.dart';
 import '../../state/auth_state.dart';
 
@@ -136,7 +135,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: Stack(
         children: [
           const Positioned(right: -180, top: -120, child: Glow(size: Size(460, 360), opacity: .32)),
-          const Positioned(right: -54, top: 34, child: FoodImage(FoodImages.hoppers, size: 190)),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
