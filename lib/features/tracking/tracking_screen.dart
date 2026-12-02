@@ -21,11 +21,11 @@ import '../../state/app_state.dart';
 /// Used when a kitchen has no coordinates: Colombo 03.
 const _fallbackKitchen = LatLng(6.9147, 79.8486);
 
-/// An illustrative path from the kitchen. It does not follow real roads.
-const _routeOffsets = [(0.0, 0.0), (-0.0026, 0.0011), (-0.0033, 0.0042), (-0.0046, 0.0055), (-0.0050, 0.0081)];
+/// Map tiles. OpenStreetMap's own server is meant for light use, so before launch point this at a
+/// provider you have a key for with `--dart-define=MAP_TILE_URL=https://.../{z}/{x}/{y}.png`.
+const _tileUrl = String.fromEnvironment('MAP_TILE_URL', defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
 
-const _riderName = 'Kasun Perera';
-const _riderPhone = '+94771234567';
+/// How long the ride is assumed to take once the kitchen sends the order out. An estimate only.
 const _tripSeconds = 12 * 60;
 
 class TrackingScreen extends ConsumerStatefulWidget {
@@ -43,10 +43,9 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
 
   Order? get _order => ref.read(ordersProvider.notifier).byId(widget.orderId);
 
-  late final List<LatLng> _route = () {
+  late final LatLng _kitchen = () {
     final lat = _order?.latitude, lng = _order?.longitude;
-    final kitchen = lat == null || lng == null ? _fallbackKitchen : LatLng(lat, lng);
-    return [for (final (dLat, dLng) in _routeOffsets) LatLng(kitchen.latitude + dLat, kitchen.longitude + dLng)];
+    return lat == null || lng == null ? _fallbackKitchen : LatLng(lat, lng);
   }();
 
   bool get _server => ref.read(ordersProvider.notifier).followsServer;
@@ -112,24 +111,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     super.dispose();
   }
 
-  /// Rider position along the route for a 0..1 fraction.
-  LatLng _along(double f) {
-    final d = const Distance();
-    final segs = [for (var i = 1; i < _route.length; i++) d(_route[i - 1], _route[i])];
-    var left = f * segs.fold<double>(0, (a, b) => a + b);
-    for (var i = 0; i < segs.length; i++) {
-      if (left <= segs[i]) {
-        final t = segs[i] == 0 ? 0.0 : left / segs[i];
-        final a = _route[i], b = _route[i + 1];
-        return LatLng(a.latitude + (b.latitude - a.latitude) * t, a.longitude + (b.longitude - a.longitude) * t);
-      }
-      left -= segs[i];
-    }
-    return _route.last;
-  }
-
-  Future<void> _call() async {
-    final uri = Uri(scheme: 'tel', path: _riderPhone);
+  Future<void> _call(String phone) async {
+    final uri = Uri(scheme: 'tel', path: phone);
     if (!await launchUrl(uri) && mounted) {
       showYLSnack(context, 'Couldn’t open the dialer', icon: Icons.error_outline_rounded, iconColor: Brand.dangerText);
     }
@@ -162,17 +145,15 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       OrderStatus.delivered => 3,
     };
     final secs = _server ? _remaining(order) : _secs;
-    final frac = step < 2 ? 0.0 : (step >= 3 ? 1.0 : 1 - secs / _tripSeconds);
-    final rider = _along(frac);
-    final mm = secs ~/ 60, ss = (secs % 60).toString().padLeft(2, '0');
-    final etaLabel = cancelled ? 'Status' : (step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in' : 'Estimated arrival'));
-    final eta = cancelled ? 'Cancelled' : (step == 3 ? 'Enjoy!' : (step == 2 ? '$mm:$ss min' : order.etaLabel));
+    final minutesLeft = (secs / 60).ceil().clamp(1, _tripSeconds ~/ 60);
+    final etaLabel = cancelled ? 'Status' : (step == 3 ? 'Delivered' : (step == 2 ? 'Arriving in about' : 'Estimated arrival'));
+    final eta = cancelled ? 'Cancelled' : (step == 3 ? 'Enjoy!' : (step == 2 ? '$minutesLeft min' : order.etaLabel));
     final status = cancelled
         ? 'This order was cancelled'
         : [
             'We’ve received your order',
             'The kitchen is preparing your food',
-            '${_riderName.split(' ').first} is on the way to you',
+            'Your food is on its way to you',
             'Your food has arrived',
           ][step];
     final dark = Theme.of(context).brightness == Brightness.dark;
@@ -185,7 +166,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           SizedBox(
             height: mapHeight + 40,
             child: Semantics(
-              label: 'Map showing the rider on the way from ${order.restaurantName} to your home',
+              label: 'Map showing where ${order.restaurantName} is',
               child: Stack(
                 children: [
                   // Offline fallback art under the tiles.
@@ -193,46 +174,26 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   FlutterMap(
                     options: MapOptions(
                       backgroundColor: Colors.transparent,
-                      initialCameraFit: CameraFit.bounds(
-                        bounds: LatLngBounds.fromPoints(_route),
-                        padding: EdgeInsets.fromLTRB(50, MediaQuery.paddingOf(context).top + 90, 50, 80),
-                      ),
+                      // The kitchen sits a little above the middle, clear of the sheet.
+                      initialCenter: LatLng(_kitchen.latitude - 0.0009, _kitchen.longitude),
+                      initialZoom: 15,
                       interactionOptions: const InteractionOptions(flags: InteractiveFlag.pinchZoom | InteractiveFlag.drag),
                     ),
                     children: [
                       TileLayer(
-                        urlTemplate: 'https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png',
-                        subdomains: const ['a', 'b', 'c', 'd'],
-                        retinaMode: RetinaMode.isHighDensity(context),
+                        urlTemplate: _tileUrl,
+                        tileBuilder: dark ? darkModeTileBuilder : null,
                         userAgentPackageName: 'com.example.yum_lanka',
-                      ),
-                      PolylineLayer(
-                        polylines: [
-                          Polyline(points: _route, strokeWidth: 5, color: c.textMuted.withValues(alpha: .6)),
-                          Polyline(
-                            points: [..._route.where((p) => _isBefore(p, frac)), rider],
-                            strokeWidth: 5,
-                            color: Brand.orange,
-                          ),
-                        ],
                       ),
                       MarkerLayer(
                         markers: [
                           Marker(
-                            point: _route.first,
+                            point: _kitchen,
                             width: 150,
                             height: 80,
                             alignment: Alignment.topCenter,
                             child: _PlaceMarker(label: order.restaurantName, icon: Icons.storefront_rounded, filled: true),
                           ),
-                          Marker(
-                            point: _route.last,
-                            width: 150,
-                            height: 80,
-                            alignment: Alignment.topCenter,
-                            child: const _PlaceMarker(label: 'Home', icon: Icons.home_rounded),
-                          ),
-                          Marker(point: rider, width: 70, height: 70, child: const _RiderMarker()),
                         ],
                       ),
                       Align(
@@ -242,7 +203,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(color: Colors.white70, borderRadius: BorderRadius.circular(4)),
                           child: Text(
-                            '© OpenStreetMap · © CARTO',
+                            '© OpenStreetMap contributors',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.body(9, color: Colors.black87),
@@ -373,38 +334,6 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   const SizedBox(height: 20),
                   _Stepper(step: step),
                   const SizedBox(height: 20),
-                  // Rider
-                  CardBox(
-                    padding: const EdgeInsets.all(12),
-                    color: c.surfaceAlt,
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(colors: [Brand.peach, Brand.gradientBottom]),
-                          ),
-                          child: Text('KP', style: AppText.heading(17, color: Brand.onOrange)),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(_riderName, style: AppText.body(15, weight: FontWeight.w600)),
-                              const SizedBox(height: 2),
-                              Text('Your rider · Honda Dio · WP BHK-4521', style: AppText.body(12, color: c.textMuted)),
-                            ],
-                          ),
-                        ),
-                        CircleIconButton(icon: Icons.call_rounded, tooltip: 'Call rider', filled: true, onPressed: _call),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
                   CardBox(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     color: c.surfaceAlt,
@@ -433,22 +362,11 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     );
   }
 
-  /// True if [p] lies on the route before the rider's progress point.
-  bool _isBefore(LatLng p, double frac) {
-    final i = _route.indexOf(p);
-    if (i == 0) return true;
-    final d = const Distance();
-    var upTo = 0.0, total = 0.0;
-    for (var k = 1; k < _route.length; k++) {
-      final s = d(_route[k - 1], _route[k]);
-      total += s;
-      if (k <= i) upTo += s;
-    }
-    return upTo / total <= frac;
-  }
-
+  /// Help for this order. The only real contact the app has is the restaurant's own phone number.
   void _help(BuildContext context) {
     final c = context.c;
+    final order = _order;
+    final phone = order == null ? '' : ref.read(catalogProvider).value?.restaurant(order.restaurantId)?.phone ?? '';
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -461,23 +379,18 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
             children: [
               Text('How can we help?', style: AppText.heading(20, weight: FontWeight.w600)),
               const SizedBox(height: 12),
-              for (final (icon, label) in [
-                (Icons.call_outlined, 'Call the rider'),
-                (Icons.schedule_rounded, 'My order is late'),
-                (Icons.report_gmailerrorred_rounded, 'Something is missing'),
-              ])
+              if (phone.isEmpty)
+                Text('We don’t have a phone number for this restaurant yet.', style: AppText.body(14, color: c.textSecondary))
+              else
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(icon, color: context.c.accent),
-                  title: Text(label, style: AppText.body(15)),
+                  leading: Icon(Icons.call_outlined, color: context.c.accent),
+                  title: Text('Call ${order?.restaurantName ?? 'the restaurant'}', style: AppText.body(15)),
+                  subtitle: Text(phone, style: AppText.body(13, color: c.textMuted)),
                   trailing: Icon(Icons.chevron_right_rounded, color: c.textMuted),
                   onTap: () {
                     Navigator.pop(context);
-                    if (icon == Icons.call_outlined) {
-                      _call();
-                    } else {
-                      showYLSnack(this.context, 'Support will reach out shortly', icon: Icons.support_agent_rounded);
-                    }
+                    _call(phone);
                   },
                 ),
             ],
@@ -519,38 +432,6 @@ class _PlaceMarker extends StatelessWidget {
             border: Border.all(color: const Color(0xFF0E0B0A), width: 3),
           ),
           child: Icon(icon, size: 18, color: Brand.onOrange),
-        ),
-      ],
-    );
-  }
-}
-
-class _RiderMarker extends StatelessWidget {
-  const _RiderMarker();
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(color: Brand.orange.withValues(alpha: .5), shape: BoxShape.circle),
-            )
-            .animate(onPlay: (c) => c.repeat())
-            .scaleXY(begin: .6, end: 1.6, duration: 1600.ms, curve: Curves.easeOut)
-            .fadeOut(duration: 1600.ms),
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: Brand.orange,
-            shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFFF6EFE9), width: 3),
-            boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 18, offset: Offset(0, 6))],
-          ),
-          child: const Icon(Icons.delivery_dining_rounded, color: Brand.onOrange, size: 22),
         ),
       ],
     );
