@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
@@ -32,7 +31,8 @@ class Glow extends StatelessWidget {
   }
 }
 
-/// Cut-out dish picture: an SVG drawing, or a PNG or WebP photo.
+/// A photo of a dish or restaurant (PNG or WebP). The old cartoon drawings (SVG) are not shown any
+/// more: until a real photo is added, a plain placeholder icon stands in.
 class FoodImage extends StatelessWidget {
   const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel});
   final String asset;
@@ -41,21 +41,18 @@ class FoodImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (asset.toLowerCase().endsWith('.svg')) {
-      return SvgPicture.asset(
-        asset,
-        width: size,
-        height: size,
-        semanticsLabel: semanticLabel,
-        excludeFromSemantics: semanticLabel == null,
-      );
-    }
+    if (asset.toLowerCase().endsWith('.svg')) return _placeholder(context);
     // Photos may include their background, so soften the corners.
     return ClipRRect(
       borderRadius: BorderRadius.circular(size * .14),
       child: _photo(context),
     );
   }
+
+  Widget _placeholder(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: Icon(Icons.restaurant_rounded, size: size * .36, color: context.c.textMuted.withValues(alpha: .55)),
+  );
 
   Widget _photo(BuildContext context) {
     return Image.asset(

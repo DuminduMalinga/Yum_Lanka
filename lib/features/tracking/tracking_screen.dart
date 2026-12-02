@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
@@ -177,8 +176,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                 label: 'Map showing where ${order.restaurantName} is',
                 child: Stack(
                   children: [
-                    // Offline fallback art under the tiles.
-                    Positioned.fill(child: SvgPicture.asset(FoodImages.map, fit: BoxFit.cover, excludeFromSemantics: true)),
+                    Positioned.fill(child: ColoredBox(color: c.surface)),
                     FlutterMap(
                       options: MapOptions(
                         backgroundColor: Colors.transparent,

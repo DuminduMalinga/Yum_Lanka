@@ -8,12 +8,11 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
-import '../../data/models.dart';
 import '../../state/app_state.dart';
 
 class _Slide {
-  const _Slide(this.image, this.alt, this.kicker, this.title, this.body);
-  final String image;
+  const _Slide(this.icon, this.alt, this.kicker, this.title, this.body);
+  final IconData icon;
   final String alt;
   final String kicker;
   final String title;
@@ -22,22 +21,22 @@ class _Slide {
 
 const _slides = [
   _Slide(
-    FoodImages.riceCurry,
-    'Rice and curry on a banana leaf',
+    Icons.restaurant_menu_rounded,
+    'Menu',
     'Choose',
     'Choose your favourite food',
     'Kottu, hoppers, rice & curry and more from the best kitchens near you.',
   ),
   _Slide(
-    FoodImages.kottu,
-    'Chicken kottu on a plate',
+    Icons.delivery_dining_rounded,
+    'Delivery',
     'Deliver',
     'Fast delivery to your door',
     'Riders across the city bring your order hot and fresh, right when you want it.',
   ),
   _Slide(
-    FoodImages.biryani,
-    'A bowl of chicken biryani',
+    Icons.location_on_rounded,
+    'Tracking',
     'Track',
     'Track your order live',
     'Follow every step, from the kitchen to your doorstep, in real time.',
@@ -228,7 +227,7 @@ class _SlideView extends StatelessWidget {
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: FoodImage(slide.image, size: circle * .87, semanticLabel: slide.alt)
+                    child: Icon(slide.icon, size: circle * .42, color: Brand.orange, semanticLabel: slide.alt)
                         .animate(onPlay: (ctl) => ctl.repeat(reverse: true))
                         .moveY(begin: -4, end: 4, duration: 2400.ms, curve: Curves.easeInOut),
                   ),
