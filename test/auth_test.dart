@@ -395,7 +395,7 @@ void main() {
     await tester.enterText(find.byType(TextField).last, '12');
     await tester.tap(find.text('Save'));
     await settle();
-    expect(find.text('Enter a valid phone number.'), findsOneWidget);
+    expect(find.text('Enter a Sri Lankan number, like 077 123 4567.'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).last, '0772222222');
     await tester.tap(find.text('Save'));

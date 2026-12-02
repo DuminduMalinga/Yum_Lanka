@@ -8,6 +8,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/legal.dart';
+import '../../core/utils/phone.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
@@ -221,7 +222,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           textInputAction: TextInputAction.next,
                           autofillHints: const [AutofillHints.telephoneNumber],
                           validator: (v) =>
-                              RegExp(r'^\+?[0-9 ]{9,19}$').hasMatch((v ?? '').trim()) ? null : 'Enter a valid phone number.',
+                              isSriLankanPhone(v ?? '') ? null : phoneHint,
                         ),
                         const SizedBox(height: 14),
                       ],
