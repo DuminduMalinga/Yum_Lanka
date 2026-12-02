@@ -3,7 +3,8 @@
 // Each change answers with the full list, so the app never has to guess the result.
 import { randomUUID } from 'node:crypto';
 import express from 'express';
-import { AuthError } from './auth.js';
+import { AuthError, createLimiter } from './auth.js';
+import { verifyPassword } from './passwords.js';
 import { bearerToken, findSessionUser } from './session.js';
 
 const MAX_ADDRESSES = 10;
@@ -117,6 +118,34 @@ export function accountRoutes(db) {
     const user = await userId(req);
     await db.query('DELETE FROM favorites WHERE user_id = $1 AND restaurant_id = $2', [user, req.params.restaurantId]);
     await favorites(res, user);
+  });
+
+  // Deleting the account removes the user, their sessions, addresses, favorites and codes (the
+  // database cascades). Their past orders stay for the restaurant's records, but lose every personal
+  // detail. One statement, so the orders are never scrubbed without the account going, or the reverse.
+  // An account with a password must give it, so a stolen session alone can't erase it.
+  const wrongPasswords = createLimiter({ limit: 5 });
+  router.delete('/me', json, async (req, res) => {
+    const user = await findSessionUser(db, bearerToken(req));
+    if (!user) throw new AuthError('Please log in again', 401);
+    const { rows } = await db.query('SELECT password_hash AS "passwordHash" FROM users WHERE id = $1', [user.id]);
+    const hash = rows[0]?.passwordHash;
+    if (hash) {
+      if (!wrongPasswords(`delete ${user.id}`)) throw new AuthError('Too many attempts. Wait 15 minutes and try again.', 429);
+      const given = typeof req.body?.password === 'string' ? req.body.password : '';
+      if (!(await verifyPassword(given, hash))) throw new AuthError('That password isn’t right', 403);
+    }
+    await db.query(
+      `WITH scrub AS (
+         UPDATE orders
+         SET customer = jsonb_build_object('name', 'Deleted customer', 'email', '', 'phone', '', 'address', '', 'city', customer->>'city'),
+             user_id = NULL
+         WHERE user_id = $1
+       )
+       DELETE FROM users WHERE id = $1`,
+      [user.id],
+    );
+    res.set('Cache-Control', 'no-store').sendStatus(204);
   });
 
   return router;

@@ -80,7 +80,7 @@ describe('auth routes', () => {
   it('signs up, hiding the hash and storing only a hashed token', async () => {
     const { status, body } = await call('/auth/signup', { body: account });
     assert.equal(status, 201);
-    assert.deepEqual(Object.keys(body.user).sort(), ['email', 'emailVerified', 'id', 'name', 'phone']);
+    assert.deepEqual(Object.keys(body.user).sort(), ['email', 'emailVerified', 'hasPassword', 'id', 'name', 'phone']);
     assert.equal(body.user.emailVerified, false);
     assert.equal(body.user.email, 'test@example.test');
     assert.ok(!sessions.has(body.token) && sessions.size === 1);
