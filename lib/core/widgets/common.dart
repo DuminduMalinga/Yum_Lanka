@@ -34,14 +34,31 @@ class Glow extends StatelessWidget {
 /// A photo of a dish or restaurant (PNG or WebP). The old cartoon drawings (SVG) are not shown any
 /// more: until a real photo is added, a plain placeholder icon stands in.
 class FoodImage extends StatelessWidget {
-  const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel});
+  const FoodImage(this.asset, {super.key, this.size = 100, this.semanticLabel, this.fill = false});
   final String asset;
   final double size;
   final String? semanticLabel;
 
+  /// Run edge to edge across the space it is given, instead of a square.
+  final bool fill;
+
   @override
   Widget build(BuildContext context) {
     if (asset.toLowerCase().endsWith('.svg')) return _placeholder(context);
+    if (fill) {
+      return Image.asset(
+        asset,
+        width: double.infinity,
+        height: double.infinity,
+        // Full width, whole picture; the extra height below shows the page backdrop.
+        fit: BoxFit.fitWidth,
+        alignment: Alignment.topCenter,
+        filterQuality: FilterQuality.medium,
+        semanticLabel: semanticLabel,
+        excludeFromSemantics: semanticLabel == null,
+        errorBuilder: (context, _, _) => _placeholder(context),
+      );
+    }
     // Photos may include their background, so soften the corners.
     return ClipRRect(
       borderRadius: BorderRadius.circular(size * .14),
