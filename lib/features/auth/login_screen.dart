@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/legal.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
@@ -32,9 +34,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _obscure = true;
   bool _submitted = false;
   bool _busy = false;
+  late final _termsTap = TapGestureRecognizer()..onTap = () => openLegal(context, 'terms');
+  late final _privacyTap = TapGestureRecognizer()..onTap = () => openLegal(context, 'privacy');
 
   @override
   void dispose() {
+    _termsTap.dispose();
+    _privacyTap.dispose();
     _name.dispose();
     _email.dispose();
     _password.dispose();
@@ -334,12 +340,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         children: [
                           TextSpan(
                             text: 'Terms',
-                            style: AppText.body(12, weight: FontWeight.w600, color: context.c.accent),
+                            recognizer: _termsTap,
+                            style: AppText.body(12, weight: FontWeight.w600, color: context.c.accent)
+                                .copyWith(decoration: TextDecoration.underline),
                           ),
                           const TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
-                            style: AppText.body(12, weight: FontWeight.w600, color: context.c.accent),
+                            recognizer: _privacyTap,
+                            style: AppText.body(12, weight: FontWeight.w600, color: context.c.accent)
+                                .copyWith(decoration: TextDecoration.underline),
                           ),
                           const TextSpan(text: '.'),
                         ],
