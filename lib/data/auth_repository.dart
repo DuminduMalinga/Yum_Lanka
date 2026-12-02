@@ -64,7 +64,8 @@ abstract interface class AuthRepository {
   Future<AuthSession> logIn({required String email, required String password});
   Future<AuthSession> google(String idToken);
   Future<User> currentUser(String token);
-  Future<User> updatePhone(String token, String phone);
+  /// Changes the name and/or phone number; only what is given is changed. The server tidies both.
+  Future<User> updateProfile(String token, {String? name, String? phone});
   Future<void> logOut(String token);
 
   /// Emails a code for choosing a new password. The server answers the same for unknown addresses.
@@ -100,12 +101,12 @@ class ApiAuthRepository implements AuthRepository {
   Future<AuthSession> google(String idToken) => _session('/auth/google', {'idToken': idToken});
 
   @override
-  Future<User> updatePhone(String token, String phone) async {
+  Future<User> updateProfile(String token, {String? name, String? phone}) async {
     final body = await _send(
       () => _client.patch(
         Uri.parse('$_base/auth/me'),
         headers: {..._bearer(token), 'Content-Type': 'application/json'},
-        body: jsonEncode({'phone': phone}),
+        body: jsonEncode({'name': ?name, 'phone': ?phone}),
       ),
     );
     return User.fromJson(body['user'] as Map<String, dynamic>);
