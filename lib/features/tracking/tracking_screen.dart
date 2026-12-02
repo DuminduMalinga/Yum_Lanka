@@ -231,6 +231,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   ),
                   Expanded(
                     child: Center(
+                      // Without this the Center would fill the screen's height and push the whole row down.
+                      heightFactor: 1,
                       child: Container(
                         height: 44,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
