@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/address_sheet.dart';
 import '../../core/widgets/common.dart';
 import '../../core/utils/legal.dart';
+import '../../core/widgets/delete_account_dialog.dart';
 import '../../core/widgets/email_dialogs.dart';
 import '../../core/widgets/phone_dialog.dart';
 import '../../state/app_state.dart';
@@ -40,6 +41,13 @@ class ProfileScreen extends ConsumerWidget {
     ref.read(settingsProvider.notifier).logOut();
     await ref.read(authProvider.notifier).logOut();
     if (!context.mounted) return;
+    context.go(Routes.login);
+  }
+
+  Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+    if (!await confirmDeleteAccount(context) || !context.mounted) return;
+    ref.read(settingsProvider.notifier).logOut();
+    showYLSnack(context, 'Your account was deleted', icon: Icons.check_circle_outline_rounded);
     context.go(Routes.login);
   }
 
@@ -235,6 +243,11 @@ class ProfileScreen extends ConsumerWidget {
                   borderColor: Brand.danger.withValues(alpha: .5),
                   onPressed: () => _logout(context, ref),
                 ),
+                if (ref.watch(authProvider) != null)
+                  TextButton(
+                    onPressed: () => _deleteAccount(context, ref),
+                    child: Text('Delete account', style: AppText.body(13, color: c.textMuted)),
+                  ),
               ].animate(interval: 50.ms).fadeIn(duration: 350.ms).slideY(begin: .08, end: 0),
             ),
           ),

@@ -6,7 +6,14 @@ import 'package:http/http.dart' as http;
 
 @immutable
 class User {
-  const User({required this.id, required this.name, required this.email, required this.phone, this.emailVerified = false});
+  const User({
+    required this.id,
+    required this.name,
+    required this.email,
+    required this.phone,
+    this.emailVerified = false,
+    this.hasPassword = true,
+  });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
     id: json['id'] as String,
@@ -14,6 +21,7 @@ class User {
     email: json['email'] as String,
     phone: json['phone'] as String,
     emailVerified: json['emailVerified'] == true,
+    hasPassword: json['hasPassword'] != false,
   );
 
   final String id;
@@ -24,7 +32,17 @@ class User {
   /// Whether the user has shown they own this address, by Google or an emailed code.
   final bool emailVerified;
 
-  Map<String, Object?> toJson() => {'id': id, 'name': name, 'email': email, 'phone': phone, 'emailVerified': emailVerified};
+  /// False for an account made with Google, which has no password to ask for.
+  final bool hasPassword;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'emailVerified': emailVerified,
+    'hasPassword': hasPassword,
+  };
 }
 
 typedef AuthSession = ({String token, User user});
@@ -56,6 +74,9 @@ abstract interface class AuthRepository {
   /// Emails the signed-in user a code, then confirms the address with it.
   Future<void> sendVerification(String token);
   Future<User> verifyEmail(String token, String code);
+
+  /// Permanently deletes the account. An account with a password must give it.
+  Future<void> deleteAccount(String token, {String? password});
 }
 
 class ApiAuthRepository implements AuthRepository {
@@ -123,17 +144,18 @@ class ApiAuthRepository implements AuthRepository {
     return User.fromJson(body['user'] as Map<String, dynamic>);
   }
 
+  @override
+  Future<void> deleteAccount(String token, {String? password}) =>
+      _post('/me', {'password': password ?? ''}, token: token, method: 'DELETE');
+
   /// A request the server answers with 204 and no body.
-  Future<void> _post(String path, Map<String, Object?>? fields, {String? token}) async {
+  Future<void> _post(String path, Map<String, Object?>? fields, {String? token, String method = 'POST'}) async {
     final http.Response response;
     try {
-      response = await _client
-          .post(
-            Uri.parse('$_base$path'),
-            headers: {if (token != null) ..._bearer(token), if (fields != null) 'Content-Type': 'application/json'},
-            body: fields == null ? null : jsonEncode(fields),
-          )
-          .timeout(timeout);
+      final request = http.Request(method, Uri.parse('$_base$path'))
+        ..headers.addAll({if (token != null) ..._bearer(token), if (fields != null) 'Content-Type': 'application/json'});
+      if (fields != null) request.body = jsonEncode(fields);
+      response = await http.Response.fromStream(await _client.send(request)).timeout(timeout);
     } catch (_) {
       throw const AuthException('Couldn’t reach the server. Check your connection and try again.');
     }
