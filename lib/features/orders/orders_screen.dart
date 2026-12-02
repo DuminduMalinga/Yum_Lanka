@@ -275,21 +275,29 @@ class _OrderCard extends StatelessWidget {
                   ],
                 ),
               ),
+              // PrimaryButton fills the width it is given, so inside this row it needs a width of its own.
+              // Without one the layout fails and the whole card of an active order is never drawn.
               if (order.status.isActive && order.awaitingPayment)
-                PrimaryButton(
-                  label: 'Pay',
-                  icon: Icons.lock_outline_rounded,
-                  height: 42,
-                  fontSize: 14,
-                  onPressed: () => context.push(Routes.confirmed(order.id)),
+                SizedBox(
+                  width: 144,
+                  child: PrimaryButton(
+                    label: 'Pay',
+                    icon: Icons.lock_outline_rounded,
+                    height: 42,
+                    fontSize: 14,
+                    onPressed: () => context.push(Routes.confirmed(order.id)),
+                  ),
                 )
               else if (order.status.isActive)
-                PrimaryButton(
-                  label: 'Track',
-                  icon: Icons.location_on_outlined,
-                  height: 42,
-                  fontSize: 14,
-                  onPressed: () => context.push(Routes.tracking(order.id)),
+                SizedBox(
+                  width: 144,
+                  child: PrimaryButton(
+                    label: 'Track',
+                    icon: Icons.location_on_outlined,
+                    height: 42,
+                    fontSize: 14,
+                    onPressed: () => context.push(Routes.tracking(order.id)),
+                  ),
                 )
               else ...[
                 OutlinePill(label: 'Details', height: 42, fontSize: 14, onPressed: () => _details(context)),
