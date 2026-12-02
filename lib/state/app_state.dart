@@ -11,6 +11,7 @@ import '../data/account_repository.dart';
 import '../data/auth_repository.dart';
 import '../data/catalog.dart';
 import '../data/catalog_repository.dart';
+import '../data/location_service.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../data/order_repository.dart';
@@ -107,6 +108,36 @@ class DistrictNotifier extends Notifier<String?> {
 }
 
 final districtProvider = NotifierProvider<DistrictNotifier, String?>(DistrictNotifier.new);
+
+/// Overridden in tests so nothing asks a real phone for its location.
+final locationServiceProvider = Provider<LocationService>((ref) => const GeolocatorLocationService());
+
+/// Set right after someone logs in, so Home offers to use their location once. Home clears it.
+final askLocationProvider = NotifierProvider<AskLocationNotifier, bool>(AskLocationNotifier.new);
+
+class AskLocationNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  /// Only if they haven't already answered the question.
+  void request() => state = ref.read(prefsProvider).getString('locationChoice') == null;
+  void clear() => state = false;
+}
+
+/// What the person chose when asked about location: 'allowed' or 'declined'. Null until asked.
+final locationChoiceProvider = NotifierProvider<LocationChoiceNotifier, String?>(LocationChoiceNotifier.new);
+
+class LocationChoiceNotifier extends Notifier<String?> {
+  SharedPreferences get _p => ref.read(prefsProvider);
+
+  @override
+  String? build() => _p.getString('locationChoice');
+
+  void set(String choice) {
+    state = choice;
+    _p.setString('locationChoice', choice);
+  }
+}
 
 /// Restaurants in the chosen district. To reload, refresh or invalidate [catalogProvider].
 final restaurantsProvider = Provider<AsyncValue<List<Restaurant>>>((ref) {

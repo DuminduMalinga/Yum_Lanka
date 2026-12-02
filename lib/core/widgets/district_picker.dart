@@ -5,6 +5,7 @@ import '../../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'common.dart';
+import 'location_prompt.dart';
 
 const allDistrictsLabel = 'All of Sri Lanka';
 
@@ -59,8 +60,19 @@ class DistrictPill extends ConsumerWidget {
       builder: (sheetContext) => SizedBox(
         height: MediaQuery.sizeOf(sheetContext).height * .7,
         child: ListView.builder(
-          itemCount: districts.length + 1,
+          itemCount: districts.length + 2,
           itemBuilder: (context, i) {
+            if (i == 0) {
+              return ListTile(
+                leading: const Icon(Icons.my_location_rounded, color: Brand.orange),
+                title: Text('Use my location', style: AppText.body(15, weight: FontWeight.w600, color: context.c.accent)),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  useMyLocation(context, ref);
+                },
+              );
+            }
+            i -= 1;
             final district = i == 0 ? null : districts[i - 1];
             final isSelected = district == selected;
             return ListTile(
