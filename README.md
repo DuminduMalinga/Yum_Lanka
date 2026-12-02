@@ -82,6 +82,7 @@ npm test                  # runs without a database
 | `DATABASE_URL` | Everything. Your Neon connection string. |
 | `GOOGLE_CLIENT_ID` | Google sign-in (the **Web** client id; not a secret) |
 | `ADMIN_TOKEN` | The kitchen page. At least 24 random characters. |
+| `RIDER_TOKEN` | The rider page, for live position on the tracking map. At least 24 random characters, different from `ADMIN_TOKEN`. |
 | `RESEND_API_KEY`, `MAIL_FROM` | Emailed codes. Both must be set. |
 | `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PUBLIC_URL` | Online payment. All three must be set. |
 | `SUPPORT_EMAIL` | Optional. Shown on the Terms and Privacy pages as the contact address |
@@ -113,6 +114,7 @@ The server prints which features are on when it starts. It listens on `127.0.0.1
 | DELETE | `/me` | Deletes the account (`{ password }` if it has one) and erases personal details from its orders |
 | GET | `/terms`, `/privacy` | The public Terms of use and Privacy policy pages |
 | GET, POST | `/admin`, `/admin/api/...` | The kitchen page (needs `ADMIN_TOKEN`) |
+| GET, POST | `/rider`, `/rider/api/...` | The rider page: orders on the way, and `POST /rider/api/orders/:id/location` `{ lat, lng }` (needs `RIDER_TOKEN`) |
 
 `/me` routes need `Authorization: Bearer <session token>`. Send it with `POST /orders` too, so the order joins the account's history. A cart that is out of date is refused with HTTP 409 and `"code": "cart_outdated"`. A cart below the kitchen's minimum order is refused with 400 `below_minimum`, and a delivery address outside the kitchen's district with 400 `out_of_area` (a kitchen delivers within its own district; the app has people pick the district).
 
@@ -151,7 +153,7 @@ Sandbox test cards (any name, CVV and future expiry): success `4916217501611292`
 
 ## Live order tracking
 
-Orders move placed, preparing, on the way, delivered (or cancelled), and only the kitchen moves them. Set `ADMIN_TOKEN` (24+ random characters), restart, and open `/admin`. Paste the token once (it stays in that browser tab). The page lists active orders and moves each one; an online order can't be cooked until it is paid, and cancelling a paid one warns about the refund. Wrong tokens are rate limited. The app polls every few seconds. The tracking map shows only the kitchen's location, and "arriving in about N min" is an estimate counted from when the kitchen sent the order out; there are no riders or live positions yet. A customer can cancel in the app until the kitchen starts on an order. Without `API_URL` the app simulates delivery on the device.
+Orders move placed, preparing, on the way, delivered (or cancelled), and only the kitchen moves them. Set `ADMIN_TOKEN` (24+ random characters), restart, and open `/admin`. Paste the token once (it stays in that browser tab). The page lists active orders and moves each one; an online order can't be cooked until it is paid, and cancelling a paid one warns about the refund. Wrong tokens are rate limited. The app polls every few seconds. The tracking map shows the kitchen, and "arriving in about N min" is an estimate counted from when the kitchen sent the order out. Live rider position is optional: set `RIDER_TOKEN` (24+ random characters, not the kitchen's), restart, and a rider opens `/rider` on their phone, pastes the token, and taps **Share my location** on the order they are delivering (the browser asks them first). The position is sent every 8 seconds, only the last point is kept (never a trail), it is shown only to that order's customer while it is on the way and is hidden if older than a minute, and it is erased when the kitchen marks the order delivered or cancelled. It works only while the page is open with the screen on; a rider app with background location is a separate, larger job. There is no distance-based ETA, because orders store only a text address, not a destination point. A customer can cancel in the app until the kitchen starts on an order. Without `API_URL` the app simulates delivery on the device.
 
 ## Hosting
 
