@@ -155,6 +155,25 @@ export function orderRoutes(db, payhere) {
     res.set('Cache-Control', 'no-store').json({ orders: rows.map(publicOrder) });
   });
 
+  // The customer may cancel until the kitchen starts on the order. The update is conditional, so a
+  // cancel and the kitchen's "preparing" at the same moment can't both win. Paying online and then
+  // cancelling needs a refund by hand, so the app sends that customer to the restaurant instead.
+  router.post('/orders/:id/cancel', async (req, res) => {
+    const order = await readableOrder(req);
+    if (!order) return res.status(404).json({ error: 'Order not found' });
+    if (order.status === 'cancelled') return res.set('Cache-Control', 'no-store').json({ order: publicOrder(order) });
+    if (order.paymentMethod === 'online' && order.paymentStatus === 'paid') {
+      throw new OrderError('This order is already paid. Call the restaurant to cancel it and arrange a refund.', 409, 'paid');
+    }
+    const { rows } = await db.query(
+      `UPDATE orders SET status = 'cancelled', status_changed_at = now()
+       WHERE id = $1 AND status = 'placed' RETURNING id`,
+      [order.id],
+    );
+    if (rows.length === 0) throw new OrderError('The kitchen has already started on this order, so it can’t be cancelled here.', 409, 'started');
+    res.set('Cache-Control', 'no-store').json({ order: publicOrder(await findOrder(db, order.id)) });
+  });
+
   // A fresh payment link, for example on another device. It replaces any earlier link.
   router.post('/orders/:id/pay-link', async (req, res) => {
     const order = await readableOrder(req);
@@ -181,6 +200,7 @@ export function orderRoutes(db, payhere) {
     if (!payhere || !order || !matches(req.query.key, order.payKeyHash)) {
       return res.status(404).send(page('Not found', '<h1>Payment link not found</h1>'));
     }
+    if (order.status === 'cancelled') return res.send(page('Order cancelled', '<h1>This order was cancelled</h1><p>Return to the YumLanka app.</p>'));
     if (order.paymentStatus === 'paid') return res.send(page('Already paid', '<h1>This order is already paid</h1>'));
     // PayHere checks the Referer header; "origin" sends our domain without the pay key.
     res.set({ 'Referrer-Policy': 'origin', 'Cache-Control': 'no-store' }).send(checkoutPage(payhere, order, req.query.key));

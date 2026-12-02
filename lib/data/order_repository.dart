@@ -35,6 +35,9 @@ abstract interface class OrderRepository {
 
   /// A fresh address of the payment page. It replaces any earlier link.
   Future<String> paymentLink(Order order, {String? sessionToken});
+
+  /// Cancels the order if the kitchen hasn't started on it. Throws an [OrderException] saying why not.
+  Future<Order> cancelOrder(Order order, {String? sessionToken});
 }
 
 class ApiOrderRepository implements OrderRepository {
@@ -98,6 +101,15 @@ class ApiOrderRepository implements OrderRepository {
   Future<Order> fetchOrder(Order order, {String? sessionToken}) async {
     final body = await _send(
       () => _client.get(Uri.parse('$_base/orders/${order.id}'), headers: _auth(order, sessionToken)),
+      expected: 200,
+    );
+    return Order.fromJson(body['order'] as Map<String, dynamic>);
+  }
+
+  @override
+  Future<Order> cancelOrder(Order order, {String? sessionToken}) async {
+    final body = await _send(
+      () => _client.post(Uri.parse('$_base/orders/${order.id}/cancel'), headers: _auth(order, sessionToken)),
       expected: 200,
     );
     return Order.fromJson(body['order'] as Map<String, dynamic>);

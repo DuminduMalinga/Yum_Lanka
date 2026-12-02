@@ -54,6 +54,15 @@ class FakeKitchen implements OrderRepository {
 
   @override
   Future<String> paymentLink(Order order, {String? sessionToken}) async => throw UnimplementedError();
+
+  @override
+  Future<Order> cancelOrder(Order order, {String? sessionToken}) async {
+    if (status != OrderStatus.placed) {
+      throw const OrderException('The kitchen has already started on this order, so it can’t be cancelled here.', code: 'started');
+    }
+    status = OrderStatus.cancelled;
+    return order.copyWith(status: OrderStatus.cancelled);
+  }
 }
 
 void main() {
@@ -89,6 +98,20 @@ void main() {
     expect((now.status, now.statusChangedAt), (OrderStatus.onTheWay, sent));
     expect(now.accessToken, 'token'); // what only this device has is kept
     expect(Order.fromJson(now.toJson()).statusChangedAt?.toUtc(), sent.toUtc());
+  });
+
+  test('an order can be cancelled until the kitchen starts on it, and the server has the last word', () async {
+    final (container, order) = await placed();
+    await container.read(ordersProvider.notifier).cancel(order.id);
+    expect(container.read(ordersProvider).first.status, OrderStatus.cancelled);
+
+    kitchen.status = OrderStatus.preparing; // the kitchen got there first
+    final (second, late) = await placed();
+    await expectLater(
+      second.read(ordersProvider.notifier).cancel(late.id),
+      throwsA(isA<OrderException>().having((e) => e.code, 'code', 'started')),
+    );
+    expect(second.read(ordersProvider).first.status, OrderStatus.placed, reason: 'a refused cancel changes nothing here');
   });
 
   test('without a server nothing is asked, because the order is simulated here', () async {
