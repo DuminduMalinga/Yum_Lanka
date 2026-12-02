@@ -142,7 +142,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       _map.fitCamera(
         CameraFit.bounds(
           bounds: LatLngBounds.fromPoints([_kitchen, rider]),
-          padding: const EdgeInsets.fromLTRB(60, 120, 60, 130),
+          padding: const EdgeInsets.fromLTRB(70, 200, 70, 110), // room for the top bar and for the markers that stand above their points
           maxZoom: 16,
         ),
       );
