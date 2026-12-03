@@ -8,6 +8,7 @@ A Sri Lankan food delivery app built with Flutter. It covers restaurants in all 
 
 <table>
 <tr>
+<td align="center"><img src="docs/screenshots/00-splash.webp" width="200" alt="Splash"><br><sub>Splash</sub></td>
 <td align="center"><img src="docs/screenshots/01-home.webp" width="200" alt="Home"><br><sub>Home</sub></td>
 <td align="center"><img src="docs/screenshots/02-menu.webp" width="200" alt="Restaurant menu"><br><sub>Restaurant menu</sub></td>
 <td align="center"><img src="docs/screenshots/03-dish.webp" width="200" alt="Dish and size"><br><sub>Dish and size</sub></td>
