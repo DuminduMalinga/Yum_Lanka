@@ -119,6 +119,13 @@ class MemoryTokenStore implements TokenStore {
 }
 
 void main() {
+  test('Google sign-in is on by default on Android, without a --dart-define', () {
+    expect(googleClientId, endsWith('.apps.googleusercontent.com'));
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(container.read(googleIdentityProvider), isNotNull);
+  });
+
   GoogleFonts.config.allowRuntimeFetching = false;
   late SharedPreferences prefs;
   late FakeAuth auth;
