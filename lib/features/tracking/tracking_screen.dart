@@ -21,7 +21,8 @@ import '../../state/app_state.dart';
 /// Used when a kitchen has no coordinates: Colombo 03.
 const _fallbackKitchen = LatLng(6.9147, 79.8486);
 
-/// Map tiles. OpenStreetMap's own server is meant for light use, so before launch point this at a
+/// Map tiles: OpenStreetMap's standard light style, used unfiltered in both themes so roads and
+/// labels stay clear. Its own server is meant for light use, so before launch point this at a
 /// provider you have a key for with `--dart-define=MAP_TILE_URL=https://.../{z}/{x}/{y}.png`.
 const _tileUrl = String.fromEnvironment('MAP_TILE_URL', defaultValue: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
 
@@ -194,7 +195,6 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
             'Your food is on its way to you',
             'Your food has arrived',
           ][step];
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final mapHeight = MediaQuery.sizeOf(context).height * .5;
     final rider = _riderOf(order);
     if (rider != null) _fitToRider(rider);
@@ -236,7 +236,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                       children: [
                         TileLayer(
                           urlTemplate: _tileUrl,
-                          tileBuilder: dark ? darkModeTileBuilder : null,
+                          retinaMode: RetinaMode.isHighDensity(context),
                           userAgentPackageName: 'com.example.yum_lanka',
                         ),
                         if (rider == null)
