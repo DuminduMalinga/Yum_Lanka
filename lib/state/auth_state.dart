@@ -19,8 +19,12 @@ final authRepositoryProvider = Provider<AuthRepository?>((ref) {
   return repository;
 });
 
-/// Set with `--dart-define=GOOGLE_CLIENT_ID=...` (the Web client ID; it isn't a secret).
-const googleClientId = String.fromEnvironment('GOOGLE_CLIENT_ID');
+/// The Web client ID of the Google Cloud project. It isn't a secret: every build of the app carries it.
+/// A build can use another project's ID with `--dart-define=GOOGLE_CLIENT_ID=...`.
+const googleClientId = String.fromEnvironment(
+  'GOOGLE_CLIENT_ID',
+  defaultValue: '667523779730-evdn4kpkm1ts1rp0ftdpi714m5o6fmtp.apps.googleusercontent.com',
+);
 
 /// Null when this build can't offer Google sign-in. Only Android is set up so far.
 final googleIdentityProvider = Provider<GoogleIdentity?>(
