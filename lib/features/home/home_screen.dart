@@ -230,9 +230,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   // Categories
                   SliverToBoxAdapter(
                     child: SizedBox(
-                      height: 86 + 36,
+                      height: 44 + 32,
                       child: ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
                         scrollDirection: Axis.horizontal,
                         itemCount: MockData.categories.length,
                         separatorBuilder: (_, _) => const SizedBox(width: 10),
@@ -368,37 +368,24 @@ class CategoryChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeOut,
-          width: 74,
-          height: 86,
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            gradient: selected
-                ? LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: Theme.of(context).brightness == Brightness.dark
-                        ? const [Color(0xFF3A2414), Color(0xFF241812)]
-                        : const [Color(0xFFFFE6D3), Color(0xFFFFF4EB)],
-                  )
-                : null,
-            color: selected ? null : c.surface,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: selected ? Brand.orange : c.border, width: selected ? 1.5 : 1),
+            color: selected ? Brand.orange : c.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: selected ? Brand.orange : c.border),
             boxShadow: selected
-                ? [BoxShadow(color: Brand.orange.withValues(alpha: .25), blurRadius: 22, offset: const Offset(0, 8))]
+                ? [BoxShadow(color: Brand.orange.withValues(alpha: .35), blurRadius: 14, offset: const Offset(0, 5))]
                 : null,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                category.label,
-                style: AppText.body(
-                  12,
-                  weight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? c.text : c.textSecondary,
-                ),
-              ),
-            ],
+          child: Text(
+            category.label,
+            style: AppText.body(
+              13,
+              weight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? Colors.white : c.textSecondary,
+            ),
           ),
         ),
       ),

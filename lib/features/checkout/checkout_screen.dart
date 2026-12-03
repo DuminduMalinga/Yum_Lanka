@@ -31,24 +31,89 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   bool _placing = false;
 
   Future<void> _pickTime() async {
-    final now = TimeOfDay.now();
-    final t = await showTimePicker(
+    final firstHour = DateTime.now().hour + 1;
+    final hours = [for (var h = firstHour; h < 24; h++) h];
+    final c = context.c;
+    final picked = await showModalBottomSheet<int>(
       context: context,
-      initialTime: _scheduled ?? TimeOfDay(hour: (now.hour + 1) % 24, minute: 0),
-      helpText: 'Schedule delivery',
-      builder: (context, child) => Theme(
-        data: Theme.of(context).copyWith(
-          colorScheme: Theme.of(context).colorScheme.copyWith(primary: Brand.orange, onPrimary: Brand.onOrange),
+      backgroundColor: c.sheet,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Schedule delivery',
+                style: AppText.body(16, weight: FontWeight.w700, color: c.text),
+              ),
+              const SizedBox(height: 4),
+              Text('Pick a delivery window for today', style: AppText.body(13, color: c.textSecondary)),
+              const SizedBox(height: 16),
+              if (hours.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Text('No more time slots today. Choose ASAP.', style: AppText.body(14, color: c.textSecondary)),
+                )
+              else
+                Flexible(
+                  child: GridView.count(
+                    shrinkWrap: true,
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 2.2,
+                    physics: const ClampingScrollPhysics(),
+                    children: [
+                      for (final h in hours)
+                        Pressable(
+                          onTap: () => Navigator.pop(ctx, h),
+                          child: Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: _scheduled?.hour == h ? Brand.orange : c.surfaceAlt,
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: _scheduled?.hour == h ? Brand.orange : c.border),
+                            ),
+                            child: Text(
+                              _slotLabel(h),
+                              style: AppText.body(
+                                13,
+                                weight: FontWeight.w600,
+                                color: _scheduled?.hour == h ? Brand.onOrange : c.text,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ),
-        child: child!,
       ),
     );
-    if (t != null) {
+    if (picked != null) {
       setState(() {
-        _scheduled = t;
+        _scheduled = TimeOfDay(hour: picked, minute: 0);
         _asap = false;
       });
     }
+  }
+
+  static String _hourLabel(int h) {
+    final h12 = h % 12 == 0 ? 12 : h % 12;
+    return '$h12 ${h < 12 ? 'AM' : 'PM'}';
+  }
+
+  /// "10 – 11 AM" style label for the one-hour window starting at [h].
+  static String _slotLabel(int h) {
+    final end = (h + 1) % 24;
+    final start12 = h % 12 == 0 ? 12 : h % 12;
+    final samePeriod = (h < 12) == (end < 12) && h != 23;
+    return samePeriod ? '$start12 – ${_hourLabel(end)}' : '${_hourLabel(h)} – ${_hourLabel(end)}';
   }
 
   /// The chosen time today, or null for as soon as possible.
@@ -64,7 +129,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   String? _outsideArea(CartState cart) {
     final restaurant = cart.restaurant, address = ref.read(selectedAddressProvider);
     if (restaurant == null || address == null || ref.read(orderRepositoryProvider) == null) return null;
-    return restaurant.delivers(address.city) ? null : '${restaurant.name} delivers only in ${restaurant.district}. Choose or add an address there.';
+    return restaurant.delivers(address.city)
+        ? null
+        : '${restaurant.name} delivers only in ${restaurant.district}. Choose or add an address there.';
   }
 
   Future<void> _place() async {
@@ -200,7 +267,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           padding: const EdgeInsets.only(top: 10),
                           child: Semantics(
                             liveRegion: true,
-                            child: Text(message, style: AppText.body(13, weight: FontWeight.w600, color: Brand.dangerText)),
+                            child: Text(
+                              message,
+                              style: AppText.body(13, weight: FontWeight.w600, color: Brand.dangerText),
+                            ),
                           ),
                         ),
                       const SizedBox(height: 18),
@@ -220,7 +290,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           Expanded(
                             child: _ChoiceCard(
                               title: 'Schedule',
-                              subtitle: _scheduled == null ? 'Pick a time' : _scheduled!.format(context),
+                              subtitle: _scheduled == null ? 'Pick a time slot' : _slotLabel(_scheduled!.hour),
                               selected: !_asap,
                               onTap: _pickTime,
                             ),
@@ -509,4 +579,3 @@ class _Line extends StatelessWidget {
     );
   }
 }
-
