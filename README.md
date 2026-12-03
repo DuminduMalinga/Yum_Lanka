@@ -40,27 +40,31 @@ The app talks only to the API, so no database connection string ships inside it.
 
 ## Run it
 
-**Demo mode** (no server needed):
+With one device connected (an emulator or a phone), no device flag is needed.
+
+**Demo mode** (no server; sample data, delivery is simulated on the device):
 
 ```
 flutter pub get
 flutter run
 ```
 
-**With the API.** Set it up first (next section), then:
+**With the API** (accounts, real orders, live tracking). Fill in `backend/.env` first (see "Set up the API"). In one terminal:
 
 ```
-flutter run -d chrome --dart-define=API_URL=http://127.0.0.1:3000
+cd backend
+npm install
+npm run db:load
+npm start
 ```
 
-**Android emulator.** Inside an emulator `127.0.0.1` is the emulator itself, so use `10.0.2.2` to reach the API on your computer:
+In a second terminal, from the project folder:
 
 ```
-flutter emulators --launch Pixel_9_Pro
-flutter run -d emulator-5554 --dart-define=API_URL=http://10.0.2.2:3000
+flutter run --dart-define=API_URL=http://10.0.2.2:3000
 ```
 
-Use your own emulator name and id (`flutter emulators`, `flutter devices`). A real phone can't use `10.0.2.2`. If the API can't be reached, the app shows an error with a Retry button; it does not fall back to sample data.
+A plain `flutter run` never uses the API; `API_URL` is what points the app at it. `10.0.2.2` is how an Android emulator reaches your computer. A real phone can't use it: use your computer's Wi-Fi address, and start the API with `HOST=0.0.0.0`. In Chrome use `flutter run -d chrome --dart-define=API_URL=http://127.0.0.1:3000`. With more than one device connected, add `-d <device id>` (`flutter devices` lists them). If the API can't be reached, the app shows an error with a Retry button; it does not fall back to sample data.
 
 ## Set up the API
 
