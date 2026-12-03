@@ -131,7 +131,7 @@ Passwords are hashed with scrypt. Sessions last 30 days and only a hash of each 
 1. In [Google Cloud Console](https://console.cloud.google.com/), set up the consent screen (External; add yourself as a test user while in Testing).
 2. Create an OAuth client of type **Web application** (no redirect URIs) and copy its client ID.
 3. Create an OAuth client of type **Android** with package `com.example.yum_lanka` and your debug SHA-1 (`cd android && ./gradlew :app:signingReport`, line `SHA1` under `Variant: debug`). A release build needs its own Android client.
-4. Put the Web client ID in `backend/.env` as `GOOGLE_CLIENT_ID`, restart the API (it prints `Google sign-in: on`), and run the app with `--dart-define=GOOGLE_CLIENT_ID=<same id>`. The emulator needs a Google Play image with a Google account.
+4. Put the Web client ID in `backend/.env` as `GOOGLE_CLIENT_ID`, restart the API (it prints `Google sign-in: on`), and put the same ID as the default of `googleClientId` in `lib/state/auth_state.dart` (it is already set to this project's ID; the ID isn't a secret). `--dart-define=GOOGLE_CLIENT_ID=<id>` overrides it for one run. The Android build also needs an Android OAuth client with the app's package name and signing key's SHA-1 in Google Cloud, and the emulator needs a Google Play image with a Google account.
 
 When Google proves ownership of a Gmail or Workspace address that already has an unconfirmed password account, the server links Google to it, **removes the old password**, ends its sessions and clears the phone number. For other addresses it doesn't link, and asks the user to log in with the password. Only Android is set up; web and iOS need more work.
 
