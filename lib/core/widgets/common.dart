@@ -85,11 +85,9 @@ class FoodImage extends StatelessWidget {
       filterQuality: FilterQuality.medium,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
-      // For example, a catalog from the API that names a picture this build doesn't include.
-      errorBuilder: (context, _, _) => SizedBox.square(
-        dimension: size,
-        child: Icon(Icons.restaurant_rounded, size: size * .4, color: context.c.textMuted),
-      ),
+      // A kitchen whose picture hasn't been added yet, or a catalog from the API that names a picture
+      // this build doesn't include: the same plain placeholder as a missing photo.
+      errorBuilder: (context, _, _) => _placeholder(context),
     );
   }
 }
