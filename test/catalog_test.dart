@@ -12,22 +12,49 @@ void main() {
   final raw = File(AssetCatalogRepository.path).readAsStringSync();
   final catalog = Catalog.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 
-  test('the sample file covers 25 districts with a menu for each restaurant', () {
-    expect(catalog.restaurants, hasLength(25));
+  test('the sample file has 4 kitchens in each of the 25 districts, each with a menu', () {
+    expect(catalog.restaurants, hasLength(100));
     expect(catalog.districts, hasLength(25));
+    for (final district in catalog.districts) {
+      expect(catalog.restaurants.where((r) => r.district == district), hasLength(4), reason: district);
+    }
     for (final r in catalog.restaurants) {
-      expect(catalog.menuFor(r.id), isNotEmpty, reason: r.id);
+      expect(catalog.menuFor(r.id), hasLength(12), reason: r.id);
     }
   });
 
-  test('ids are unique and every asset image exists', () {
+  test('a kitchen is listed under every category its menu offers', () {
+    // Parotta and pol roti share the "Hoppers & roti" section but aren't hoppers, so go by the dish.
+    const byDish = {
+      'plain-hoppers': 'hoppers', 'egg-hoppers': 'hoppers', 'string-hoppers': 'hoppers',
+      'chicken-kottu': 'kottu', 'cheese-kottu': 'kottu', 'veg-kottu': 'kottu',
+      'chicken-biryani': 'biryani', 'mutton-biryani': 'biryani', 'veg-biryani': 'biryani',
+      'burger': 'burgers', 'beef-burger': 'burgers', 'pizza': 'pizza', 'veg-pizza': 'pizza',
+    };
+    const bySection = {'Desserts': 'desserts', 'Drinks': 'drinks'};
+    for (final r in catalog.restaurants) {
+      for (final d in catalog.menuFor(r.id)) {
+        final category = byDish[d.id.split('--').last] ?? bySection[d.section];
+        if (category != null) expect(r.categories, contains(category), reason: '${r.id}: ${d.name}');
+      }
+    }
+  });
+
+  test('ids are unique and every dish photo exists', () {
     expect(catalog.restaurants.map((r) => r.id).toSet(), hasLength(catalog.restaurants.length));
     expect(catalog.dishes.map((d) => d.id).toSet(), hasLength(catalog.dishes.length));
-    for (final image in {...catalog.restaurants.map((r) => r.image), ...catalog.dishes.map((d) => d.image)}) {
-      // The old cartoon drawings (.svg) are gone and show a placeholder instead. Real photos must exist.
-      if (image.toLowerCase().endsWith('.svg')) continue;
+    for (final image in catalog.dishes.map((d) => d.image).toSet()) {
       expect(File(image).existsSync(), isTrue, reason: image);
     }
+  });
+
+  test('each kitchen picture is named after its id; one not added yet shows a placeholder', () {
+    for (final r in catalog.restaurants) {
+      expect(r.image, 'assets/images/restaurants/${r.id}.webp', reason: r.id);
+    }
+    // The 25 kitchens that have pictures keep them.
+    final withPicture = catalog.restaurants.where((r) => File(r.image).existsSync());
+    expect(withPicture.length, greaterThanOrEqualTo(25));
   });
 
   test('unknown ids return null', () {

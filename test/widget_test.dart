@@ -138,11 +138,14 @@ void main() {
 
   test('choosing a district filters restaurants and is remembered', () async {
     await container.read(catalogProvider.future);
-    expect(container.read(restaurantsProvider).value, hasLength(25));
+    expect(container.read(restaurantsProvider).value, hasLength(100));
     container.read(districtProvider.notifier).select('Kandy');
-    expect(container.read(restaurantsProvider).value?.single.id, 'balaji-dosai');
+    final kandy = container.read(restaurantsProvider).value!;
+    expect(kandy, hasLength(4));
+    expect(kandy.map((r) => r.district).toSet(), {'Kandy'});
+    expect(kandy.map((r) => r.id), contains('balaji-dosai'));
     expect(prefs.getString('district'), 'Kandy');
     container.read(districtProvider.notifier).select(null);
-    expect(container.read(restaurantsProvider).value, hasLength(25));
+    expect(container.read(restaurantsProvider).value, hasLength(100));
   });
 }
