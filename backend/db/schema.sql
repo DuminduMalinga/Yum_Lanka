@@ -26,6 +26,11 @@ CREATE TABLE IF NOT EXISTS restaurants (
 
 CREATE INDEX IF NOT EXISTS restaurants_district_idx ON restaurants (district);
 
+-- 'fictional' marks a made-up sample kitchen. Replaced (not added) so it can run more than once.
+ALTER TABLE restaurants DROP CONSTRAINT IF EXISTS restaurants_confidence_check;
+ALTER TABLE restaurants ADD CONSTRAINT restaurants_confidence_check
+  CHECK (confidence IN ('high', 'medium', 'low', 'fictional'));
+
 CREATE TABLE IF NOT EXISTS menu_items (
   id            text PRIMARY KEY,
   restaurant_id text NOT NULL REFERENCES restaurants (id) ON DELETE CASCADE,
