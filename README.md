@@ -101,16 +101,18 @@ The API also runs as a Vercel function (`backend/api/index.js`, with `backend/ve
 
 ## About the data
 
-`assets/data/restaurants.json` holds one restaurant for each of the 25 districts. It is **sample data**.
+`assets/data/restaurants.json` holds 100 restaurants, 4 in each of the 25 districts, with 12 dishes each. It is **sample data**. In each district the first kitchen is named after a public web listing (`confidence` high, medium or low). The other 75 are **made up** (`confidence: "fictional"`, no address, phone or `sourceUrl`); any likeness to a real business is a coincidence.
 
 | Field | Source |
 |---|---|
-| Name, area, address, phone | Web search result summaries (the pages weren't opened one by one); empty where nothing was found |
+| Name, area, address, phone | Listed kitchens: web search result summaries (the pages weren't opened one by one); empty where nothing was found. Made-up kitchens: invented name, a real nearby town as the area, no address or phone |
 | `sourceUrl` | A page from the search results. Check it before relying on the entry. |
 | Latitude and longitude | Approximate town-level points |
 | Menus, descriptions, prices, ratings, fees, delivery times | **Invented** |
 
-The picks are not a verified "best in district" ranking, and opening status wasn't checked. Confidence in each name and location: high for Colombo, Kandy, Galle and Anuradhapura; medium for Kalutara, Matale, Nuwara Eliya, Matara, Hambantota, Jaffna, Vavuniya, Ampara, Trincomalee, Kurunegala, Polonnaruwa and Badulla; **low** (replace with a place you know) for Gampaha, Kilinochchi, Mannar, Mullaitivu, Batticaloa, Puttalam, Monaragala, Ratnapura and Kegalle. Prices are whole rupees; `categories` are the app's category ids (`kottu`, `hoppers`, `biryani`, `burgers`, `pizza`, `desserts`, `drinks`).
+The listed picks are not a verified "best in district" ranking, and opening status wasn't checked. Confidence in each name and location: high for Colombo, Kandy, Galle and Anuradhapura; medium for Kalutara, Matale, Nuwara Eliya, Matara, Hambantota, Jaffna, Vavuniya, Ampara, Trincomalee, Kurunegala, Polonnaruwa and Badulla; **low** (replace with a place you know) for Gampaha, Kilinochchi, Mannar, Mullaitivu, Batticaloa, Puttalam, Monaragala, Ratnapura and Kegalle. Prices are whole rupees; `categories` are the app's category ids (`kottu`, `hoppers`, `biryani`, `burgers`, `pizza`, `desserts`, `drinks`), set from the dishes each kitchen actually serves.
+
+**Kitchen pictures.** Each kitchen's picture is `assets/images/restaurants/<id>.webp`. The 25 listed kitchens have one; until a made-up kitchen's file is added, the app shows a plain placeholder. To add one, save a square WebP (at least 1024 x 1024) under that name and restart the app; no code change is needed.
 
 **Dish images.** The 54 dish pictures in `assets/images/dishes/` were generated with Google Gemini by the project owner (November 2026) and cropped to 800 x 800 WebP. They are illustrations, not photos of the listed restaurants' food. To replace one, save a square WebP or PNG (under about 150 KB, whole dish inside the middle 85%) under the same name, run `npm --prefix backend run images:apply`, restart the app, and `npm --prefix backend run db:load` to update the database (this replaces the catalog tables).
 
